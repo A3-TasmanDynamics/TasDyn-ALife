@@ -13,6 +13,10 @@
         ["mining", true / false]        - mining began / ended (ALife_mining;
                                           Windows then stops it). Ending it
                                           clears the bar straight away.
+
+    While mining, with CfgMiningLook >> moves[] set, you swing those moves
+    in turn (synced to everyone: ALife_fnc_animSync) instead of kneeling;
+    your weapon is put away first (Left Shift + H gets it back).
 */
 
 params [["_mode", "", [""]]];
@@ -22,6 +26,11 @@ if (!hasInterface) exitWith {};
 if (_mode == "mining") exitWith {
     ALife_mining = _this param [1, false, [false]];
     if (!ALife_mining) then { ALife_progressJob = nil; };
+    // Hands free for the tool: put the weapon away (as Left Shift + H does).
+    if (ALife_mining && { currentWeapon player != "" } && { vehicle player == player }) then {
+        ALife_holstered = currentWeapon player;
+        player action ["SwitchWeapon", player, player, 100];
+    };
 };
 if (_mode != "start") exitWith {};
 
@@ -34,6 +43,11 @@ if (dialog) then { closeDialog 0; };
     ALife_using = true;
     private _outSince = -1;
     private _anim = ALife_progressJob select 3;
+    // Mining swings (CfgMiningLook): one move after another, every moveTime s.
+    private _moves = (getArray (missionConfigFile >> "CfgMiningLook" >> "moves")) select { _x isEqualType "" };
+    private _swingEvery = getNumber (missionConfigFile >> "CfgMiningLook" >> "moveTime") max 0.5;
+    private _nextSwing = 0;
+    private _swings = 0;
     "ALife_progress" cutRsc ["ALife_Progress", "PLAIN", 0, false];
     if (_anim != "" && { vehicle player == player }) then { player playMoveNow _anim; };
     while { !isNil "ALife_progressJob" && { alive player } } do {
@@ -50,17 +64,35 @@ if (dialog) then { closeDialog 0; };
             (_display displayCtrl 9201) ctrlSetText _label;
             (_display displayCtrl 9202) progressSetPosition (_done min 1);
         };
-        // Keep working (re-started only after 2 s out of the move).
-        if (_anim != "" && { vehicle player == player }) then {
-            if ((animationState player) find "ainvpknlmstpsnonwnondnon_medic" == 0) then { _outSince = -1; } else {
-                if (_outSince < 0) then { _outSince = diag_tickTime; };
-                if (diag_tickTime - _outSince > 2) then { player playMoveNow _anim; _outSince = diag_tickTime; };
+        // Mining: swing. Otherwise keep working (re-started only after 2 s out of the move).
+        if ((missionNamespace getVariable ["ALife_mining", false]) && { _moves isNotEqualTo [] } && { vehicle player == player }) then {
+            if (diag_tickTime >= _nextSwing) then {
+                private _move = _moves select (_swings mod count _moves);
+                _swings = _swings + 1;
+                player switchMove _move;
+                [player, _move] remoteExecCall ["ALife_fnc_animSync", 2];
+                _nextSwing = diag_tickTime + _swingEvery;
+            };
+        } else {
+            if (_anim != "" && { vehicle player == player }) then {
+                if ((animationState player) find "ainvpknlmstpsnonwnondnon_medic" == 0) then { _outSince = -1; } else {
+                    if (_outSince < 0) then { _outSince = diag_tickTime; };
+                    if (diag_tickTime - _outSince > 2) then { player playMoveNow _anim; _outSince = diag_tickTime; };
+                };
             };
         };
         sleep 0.1;
     };
     "ALife_progress" cutText ["", "PLAIN"];
-    if (_anim != "" && { alive player } && { vehicle player == player }) then { player playMoveNow "AinvPknlMstpSnonWnonDnon_medicEnd"; };
+    if (alive player && { vehicle player == player }) then {
+        if (_swings > 0) then {
+            // Out of the swing, standing (and the same for everyone else).
+            player switchMove "AmovPercMstpSnonWnonDnon";
+            [player, "AmovPercMstpSnonWnonDnon"] remoteExecCall ["ALife_fnc_animSync", 2];
+        } else {
+            if (_anim != "") then { player playMoveNow "AinvPknlMstpSnonWnonDnon_medicEnd"; };
+        };
+    };
     ALife_progressJob = nil;
     ALife_using = nil;
 };

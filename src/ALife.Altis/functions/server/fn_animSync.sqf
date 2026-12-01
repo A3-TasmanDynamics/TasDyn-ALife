@@ -2,7 +2,7 @@
     ALife_fnc_animSync (server, called by the client)
 
     switchMove only changes an animation on the machine that runs it, so a
-    player's own switch (e.g. the move out of the surrender pose) is passed
+    player's own switch (the move out of the surrender pose, a mining swing) is passed
     on to everyone else here (ALife_fnc_animApply). Only listed moves, and
     only for the caller's own unit.
 
@@ -15,6 +15,7 @@ params [["_unit", objNull, [objNull]], ["_move", "", [""]]];
 
 if (!isServer || { isNull _unit } || { !alive _unit }) exitWith {};
 if (isRemoteExecuted && { remoteExecutedOwner != owner _unit }) exitWith {};
-if !(_move in ["AmovPercMstpSsurWnonDnon_AmovPercMstpSnonWnonDnon", "AmovPercMstpSnonWnonDnon"]) exitWith {};
+// The surrender exit, standing, and the mining swings (CfgMiningLook >> moves).
+if !(_move in (["AmovPercMstpSsurWnonDnon_AmovPercMstpSnonWnonDnon", "AmovPercMstpSnonWnonDnon"] + getArray (missionConfigFile >> "CfgMiningLook" >> "moves"))) exitWith {};
 
 [_unit, _move] remoteExecCall ["ALife_fnc_animApply", -2];
