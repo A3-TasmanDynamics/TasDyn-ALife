@@ -29,50 +29,50 @@ class CfgGathering
     //   finds[]  -- {{item, chance %}, ...}; chances add up to 100
     //   rare     -- the valuable find ("" = none): Prospector makes it likelier
     //   xp[]     -- {XP for a common find, XP for the rare find}
-    //   zones[]  -- area markers (ellipse / rectangle). List as many as you
-    //               like: markers not placed in Eden yet are skipped.
+    //   zones[]  -- its area marker (ellipse / rectangle) in Eden: one mine of
+    //               each. More markers here would make more mines of that kind.
     class rock
     {
         name = "Stone Quarry"; tool = "pickaxe"; time = 4; skill = "mining";
         finds[] = { { "rock", 100 } }; rare = ""; xp[] = { 3, 3 };
-        zones[] = { "mine_rock", "mine_rock_2" };
+        zones[] = { "mine_rock" };
     };
     class sand
     {
         name = "Sand Pit"; tool = "pickaxe"; time = 3; skill = "mining";
         finds[] = { { "sand", 100 } }; rare = ""; xp[] = { 2, 2 };
-        zones[] = { "mine_sand", "mine_sand_2" };
+        zones[] = { "mine_sand" };
     };
     class oil
     {
         name = "Oil Field"; tool = "pickaxe"; time = 5; skill = "mining";
         finds[] = { { "oil_raw", 100 } }; rare = ""; xp[] = { 4, 4 };
-        zones[] = { "mine_oil", "mine_oil_2" };
+        zones[] = { "mine_oil" };
     };
     class salt
     {
         name = "Salt Flats"; tool = "pickaxe"; time = 3; skill = "mining";
         finds[] = { { "salt_raw", 80 }, { "sand", 20 } }; rare = "salt_raw"; xp[] = { 2, 4 };
-        zones[] = { "mine_salt", "mine_salt_2" };
+        zones[] = { "mine_salt" };
     };
     class copper
     {
         name = "Copper Mine"; tool = "pickaxe"; time = 4; skill = "mining";
         finds[] = { { "copper_ore", 60 }, { "rock", 40 } }; rare = "copper_ore"; xp[] = { 3, 6 };
-        zones[] = { "mine_copper", "mine_copper_2", "mine_copper_3" };
+        zones[] = { "mine_copper" };
     };
     class iron
     {
         name = "Iron Mine"; tool = "pickaxe"; time = 4; skill = "mining";
         finds[] = { { "iron_ore", 60 }, { "rock", 40 } }; rare = "iron_ore"; xp[] = { 3, 6 };
-        zones[] = { "mine_iron", "mine_iron_2", "mine_iron_3" };
+        zones[] = { "mine_iron" };
     };
     class diamond
     {
         // ~4% a swing at 6 s: about 12 diamonds in 30 minutes, give or take.
         name = "Diamond Mine"; tool = "pickaxe"; time = 6; skill = "mining";
         finds[] = { { "diamond_raw", 4 }, { "rock", 96 } }; rare = "diamond_raw"; xp[] = { 3, 30 };
-        zones[] = { "mine_diamond", "mine_diamond_2" };
+        zones[] = { "mine_diamond" };
     };
 };
 
