@@ -14,9 +14,15 @@
     (ALife_fnc_shopSell; paid in cash). A shop with both (the Resource
     Trader) opens whichever way you picked in its Windows menu.
 
+    Columns: Item (with its icon), Weight, Price (what it pays, at a
+    trader), You have, Legal (CfgItems illegal = 1: "Illegal", in red). The
+    search box filters by name; the footer shows how much you carry of how
+    much you can (ALife_fnc_carryWeight: backpack and Strong Back included).
+
     Modes:
         ["open", shopClass(, "buy" | "sell")]
         ["onLoad", display]
+        ["fill"]            - (re)build the rows, matching the search box
         ["refresh"]
         ["select"]          - show the selected item's description
         ["buy", "cash"|"bank"]  - a trader: "cash" = Sell (the quantity), "bank" = Sell all
@@ -26,6 +32,9 @@
 #define IDC_TITLE    5101
 #define IDC_BALANCE  5102
 #define IDC_DESC     5103
+#define IDC_SEARCH   5104
+#define IDC_CARRY    5106
+#define IDC_HEADPRICE 5107
 #define IDC_LIST     5110
 #define IDC_QTY      5120
 
@@ -64,21 +73,50 @@ switch (_mode) do {
     case "onLoad": {
         _display = _arg;
         (_display displayCtrl IDC_TITLE) ctrlSetText toUpper (getText (_cfg >> "name") + (if (_hasItems && { _hasBuys }) then { [": BUY", ": SELL"] select _selling } else { "" }));
-        private _list = _display displayCtrl IDC_LIST;
-        lnbClear _list;
         if (_selling) then {
             (_display displayCtrl 5130) ctrlSetText "Sell";
             (_display displayCtrl 5131) ctrlSetText "Sell all";
+            (_display displayCtrl IDC_HEADPRICE) ctrlSetText "Pays";
         };
+        ["fill"] call ALife_fnc_shop;
+        [] spawn { ["refresh"] call ALife_fnc_shop; }; // after the dialog has finished opening
+    };
+
+    case "fill": {
+        if (isNull _display) exitWith {};
+        private _list = _display displayCtrl IDC_LIST;
+        private _search = toLower ctrlText (_display displayCtrl IDC_SEARCH);
+        private _keep = if (lnbCurSelRow _list >= 0) then { _list lnbData [lnbCurSelRow _list, 0] } else { "" };
+        private _owned = createHashMapFromArray ((_data getOrDefault ["items", []]) select { _x isEqualTypeParams ["", 0] });
+        lnbClear _list;
         {
             private _class = _x;
-            private _row = _list lnbAddRow [getText (missionConfigFile >> "CfgItems" >> _class >> "displayName"), ([_class, _selling, _fixed] call ALife_fnc_marketPrice) call _fnc_money, ""];
-            _list lnbSetData [[_row, 0], _class];
-            _list lnbSetPicture [[_row, 0], getText (missionConfigFile >> "CfgItems" >> _class >> "icon")];
-            if (((missionConfigFile >> "CfgMarket" >> _class) call _fnc_missing) != "") then { _list lnbSetColor [[_row, 0], [1, 1, 1, 0.4]]; };
+            private _item = missionConfigFile >> "CfgItems" >> _class;
+            private _name = getText (_item >> "displayName");
+            if (_search == "" || { (toLower _name) find _search >= 0 }) then {
+                private _illegal = getNumber (_item >> "illegal") == 1;
+                private _row = _list lnbAddRow [
+                    _name,
+                    str getNumber (_item >> "weight"),
+                    ([_class, _selling, _fixed] call ALife_fnc_marketPrice) call _fnc_money,
+                    format ["x%1", _owned getOrDefault [_class, 0]],
+                    ["Legal", "Illegal"] select _illegal
+                ];
+                _list lnbSetData [[_row, 0], _class];
+                _list lnbSetPicture [[_row, 0], getText (_item >> "icon")];
+                _list lnbSetColor [[_row, 1], [0.75, 0.78, 0.82, 1]];
+                _list lnbSetColor [[_row, 4], [[0.29, 0.87, 0.5, 1], [0.97, 0.44, 0.41, 1]] select _illegal];
+                // Locked for you (licence / rank): greyed out.
+                if (((missionConfigFile >> "CfgMarket" >> _class) call _fnc_missing) != "") then {
+                    { _list lnbSetColor [[_row, _x], [1, 1, 1, 0.4]]; } forEach [0, 2, 3];
+                };
+                if (_class == _keep) then { _list lnbSetCurSelRow _row; };
+            };
         } forEach (getArray (_cfg >> (["items", "buys"] select _selling)) select { isClass (missionConfigFile >> "CfgMarket" >> _x) });
-        if ((lnbSize _list) select 0 > 0) then { _list lnbSetCurSelRow 0; };
-        [] spawn { ["refresh"] call ALife_fnc_shop; }; // after the dialog has finished opening
+        if (lnbCurSelRow _list < 0 && { (lnbSize _list) select 0 > 0 }) then { _list lnbSetCurSelRow 0; };
+        if ((lnbSize _list) select 0 == 0) then {
+            (_display displayCtrl IDC_DESC) ctrlSetStructuredText parseText "<t size='0.95' color='#8b98b3'>Nothing matches your search.</t>";
+        };
     };
 
     case "refresh": {
@@ -87,13 +125,20 @@ switch (_mode) do {
             "<t align='right'><t color='#8b98b3'>Bank </t><t font='RobotoCondensedBold'>%1</t><t color='#8b98b3'>   Cash </t><t font='RobotoCondensedBold'>%2</t></t>",
             (_data getOrDefault ["bank", 0]) call _fnc_money, (_data getOrDefault ["cash", 0]) call _fnc_money];
 
-        private _owned = createHashMapFromArray ((_data getOrDefault ["items", []]) select { _x isEqualTypeParams ["", 0] });
+        private _items = (_data getOrDefault ["items", []]) select { _x isEqualTypeParams ["", 0] };
+        private _owned = createHashMapFromArray _items;
         private _list = _display displayCtrl IDC_LIST;
         for "_row" from 0 to ((lnbSize _list) select 0) - 1 do {
             private _class = _list lnbData [_row, 0];
-            _list lnbSetText [[_row, 1], ([_class, _selling, _fixed] call ALife_fnc_marketPrice) call _fnc_money]; // prices move (civilian shops)
-            _list lnbSetText [[_row, 2], format ["x%1", _owned getOrDefault [_class, 0]]];
+            _list lnbSetText [[_row, 2], ([_class, _selling, _fixed] call ALife_fnc_marketPrice) call _fnc_money]; // prices move (civilian shops)
+            _list lnbSetText [[_row, 3], format ["x%1", _owned getOrDefault [_class, 0]]];
         };
+        // How much you carry, of how much you can (backpack, Strong Back).
+        private _carried = [_items] call ALife_fnc_itemsWeight;
+        private _limit = [_data getOrDefault ["perks", []], player] call ALife_fnc_carryWeight;
+        (_display displayCtrl IDC_CARRY) ctrlSetStructuredText parseText format [
+            "<t color='#8b98b3'>Carrying </t><t font='RobotoCondensedBold' color='%3'>%1</t><t color='#8b98b3'> / %2</t>",
+            _carried, _limit, ["#ffffff", "#fbbf24"] select (_carried >= _limit)];
         ["select"] call ALife_fnc_shop;
     };
 
@@ -104,8 +149,10 @@ switch (_mode) do {
         if (_row < 0) exitWith {};
         private _class = _list lnbData [_row, 0];
         private _missing = (missionConfigFile >> "CfgMarket" >> _class) call _fnc_missing;
+        private _item = missionConfigFile >> "CfgItems" >> _class;
         (_display displayCtrl IDC_DESC) ctrlSetStructuredText parseText format [
-            "<t size='0.95' color='#8b98b3'>%1</t>%2", getText (missionConfigFile >> "CfgItems" >> _class >> "description"),
+            "<t size='0.95' color='#8b98b3'>%1</t>%2%3", getText (_item >> "description"),
+            ["", "<br/><t size='0.95' color='#f87168'>Illegal to carry.</t>"] select (getNumber (_item >> "illegal") == 1),
             ["", format ["<br/><t size='0.95' color='#fbbf24'>%1 needed.</t>", _missing]] select (_missing != "")];
     };
 

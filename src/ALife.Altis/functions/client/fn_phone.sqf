@@ -739,11 +739,16 @@ switch (_mode) do {
             { if ((_x select 0) == _class) then { _have = _x select 1; }; } forEach (_data getOrDefault ["items", []]);
             private _change = round ((_buy / (getNumber (_cfg >> "buyPrice") max 1) - 1) * 100);
             (_display displayCtrl IDC_INFO) ctrlSetStructuredText parseText format [
-                "<t size='%7' font='RobotoCondensedBold'>%1</t><br/><t size='%8' color='#8b98b3'>Shops sell </t><t size='%8'>%2</t><t size='%8' color='#8b98b3'>   Traders pay </t><t size='%8'>%3</t><br/><t size='%8' color='#8b98b3'>%4 base price</t><br/><t size='%8' color='#8b98b3'>You carry </t><t size='%8'>%5</t>%6",
+                "<t size='%7' font='RobotoCondensedBold'>%1</t>%9<br/><t size='%8' color='#8b98b3'>Shops sell </t><t size='%8'>%2</t><t size='%8' color='#8b98b3'>   Traders pay </t><t size='%8'>%3</t><br/><t size='%8' color='#8b98b3'>%4 base price</t><br/><t size='%8' color='#8b98b3'>You carry </t><t size='%8'>%5</t>%6",
                 getText (missionConfigFile >> "CfgItems" >> _class >> "displayName") call _fnc_safe, _buy call _fnc_money, _sell call _fnc_money,
                 if (_change == 0) then { "At the" } else { format ["<t color='%1'>%2%3%%</t> on the", ["#fca5a5", "#4ade80"] select (_change > 0), ["", "+"] select (_change > 0), _change] },
                 _have, if (_have > 0) then { format ["<t size='%2' color='#8b98b3'> (worth %1)</t>", (_sell * _have) call _fnc_money, 22 call _fnc_px] } else { "" },
-                26 call _fnc_px, 22 call _fnc_px];
+                26 call _fnc_px, 22 call _fnc_px,
+                // Weight and whether it's legal, beside the name.
+                format ["<t size='%1' color='#8b98b3'>   weight %2   </t><t size='%1' color='%4'>%3</t>", 22 call _fnc_px,
+                    getNumber (missionConfigFile >> "CfgItems" >> _class >> "weight"),
+                    ["Legal", "Illegal"] select (getNumber (missionConfigFile >> "CfgItems" >> _class >> "illegal") == 1),
+                    ["#4ade80", "#f87168"] select (getNumber (missionConfigFile >> "CfgItems" >> _class >> "illegal") == 1)]];
         };
         if (_idc == IDC_COMBO) exitWith {
             if (missionNamespace getVariable ["ALife_phoneFilling", false]) exitWith {};
