@@ -139,6 +139,9 @@ Set in `config\CfgResources.hpp` (mines) and `config\CfgSkills.hpp` (skills and 
   chance in `finds[]`: a Diamond Mine is 96% stone and 4% diamond, so 30 minutes gives about 12
   diamonds, sometimes 8, sometimes 16. Where a mine has more than one find you choose: keep
   everything, or only the rare find (the rest is left behind).
+- **The look** (`CfgMiningLook` in the same file): an axe in your right hand -- vanilla Arma has no
+  pickaxe model -- and a forehand / backhand swing (`Acts_Executioner_*`), synced to everyone; your
+  weapon is put away first. The tool's position in the hand, the model and the moves are all config.
 - **Skills and perks** (phone > Perks): every swing earns Mining XP, more for the rare find. Each
   Mining level (up to 15) gives a point to spend: Prospector (rare find more likely), Quick Hands
   (faster), Lucky Strike (double finds; needs Prospector 2) and Strong Back (carry more; needs

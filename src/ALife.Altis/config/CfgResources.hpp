@@ -76,6 +76,25 @@ class CfgGathering
     };
 };
 
+// How mining looks: a tool in your hand and a swing. Vanilla Arma has no
+// pickaxe model, so the tool is the woodcutting axe (Land_Axe_F); a shovel
+// (Land_Shovel_F) or hammer (Land_Hammer_F) also work. tool = "" hides it.
+// The server makes the tool (everyone sees it) and attaches it to your
+// right hand for as long as you mine. offset / vectorDir / vectorUp place it
+// in the hand -- tune them in game (they're relative to the hand bone).
+// moves[] are swung in turn every moveTime seconds; moves[] = {} goes back to
+// the old kneeling work move.
+class CfgMiningLook
+{
+    tool = "Land_Axe_F";
+    memoryPoint = "righthand";
+    offset[] = { 0, 0, 0 };
+    vectorDir[] = { 0, 1, 0 };
+    vectorUp[] = { 0, 0, 1 };
+    moves[] = { "Acts_Executioner_Forehand", "Acts_Executioner_Backhand" };
+    moveTime = 1.6;
+};
+
 class CfgProcessing
 {
     npcClass = "C_Man_ConstructionWorker_01_Black_F"; // the worker at each processor

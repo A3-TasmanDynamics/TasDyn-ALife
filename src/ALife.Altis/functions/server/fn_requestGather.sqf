@@ -84,13 +84,27 @@ if (_bestRoom < 1) exitWith { "Your pockets are full." call _fnc_reply; };
 
 ALife_busy set [_uid, true];
 ALife_mining set [_uid, true];
+
+// The look (CfgMiningLook): a tool in the right hand -- made here so every
+// player sees it -- and, with swing moves set, no kneeling work move (the
+// client swings instead: ALife_fnc_resourceProgress).
+private _look = missionConfigFile >> "CfgMiningLook";
+private _prop = objNull;
+private _toolModel = getText (_look >> "tool");
+if (_toolModel != "") then {
+    _prop = createVehicle [_toolModel, getPosATL _unit, [], 0, "CAN_COLLIDE"];
+    _prop allowDamage false;
+    _prop attachTo [_unit, getArray (_look >> "offset"), getText (_look >> "memoryPoint"), true];
+    _prop setVectorDirAndUp [getArray (_look >> "vectorDir"), getArray (_look >> "vectorUp")];
+};
+private _anim = ["AinvPknlMstpSnonWnonDnon_medic0", ""] select ((getArray (_look >> "moves")) isNotEqualTo []);
 ["mining", true] remoteExecCall ["ALife_fnc_resourceProgress", _owner];
 [format ["Mining at the %1. Press Windows again to stop.", getText (_cfg >> "name")], "info"] call _fnc_reply;
 
 // The helpers above read _record, _faction, _carry, _tool and _fnc_items:
 // a spawned script only sees what it's given, so they go along too.
-[_unit, _uid, _owner, _cfg, _weights, _rare, _keepAll, _time, _double, _fnc_room, _fnc_inZone, _fnc_hasTool, _fnc_reply, _faction, _record, _carry, _tool, _fnc_items] spawn {
-    params ["_unit", "_uid", "_owner", "_cfg", "_weights", "_rare", "_keepAll", "_time", "_double", "_fnc_room", "_fnc_inZone", "_fnc_hasTool", "_fnc_reply", "_faction", "_record", "_carry", "_tool", "_fnc_items"];
+[_unit, _uid, _owner, _cfg, _weights, _rare, _keepAll, _time, _double, _fnc_room, _fnc_inZone, _fnc_hasTool, _fnc_reply, _faction, _record, _carry, _tool, _fnc_items, _prop, _anim] spawn {
+    params ["_unit", "_uid", "_owner", "_cfg", "_weights", "_rare", "_keepAll", "_time", "_double", "_fnc_room", "_fnc_inZone", "_fnc_hasTool", "_fnc_reply", "_faction", "_record", "_carry", "_tool", "_fnc_items", "_prop", "_anim"];
     private _skill = getText (_cfg >> "skill");
     getArray (_cfg >> "xp") params [["_xpCommon", 1], ["_xpRare", 1]];
     private _found = createHashMap; // item -> how many kept this run
@@ -98,7 +112,7 @@ ALife_mining set [_uid, true];
     private _label = format ["Mining at the %1", getText (_cfg >> "name")];
 
     while { _why == "" } do {
-        ["start", _label, _time, "AinvPknlMstpSnonWnonDnon_medic0"] remoteExecCall ["ALife_fnc_resourceProgress", _owner];
+        ["start", _label, _time, _anim] remoteExecCall ["ALife_fnc_resourceProgress", _owner];
         // Wait out the swing in small steps, so "stop" or walking off ends it now.
         private _end = time + _time;
         while { time < _end && { _why == "" } } do {
@@ -137,6 +151,7 @@ ALife_mining set [_uid, true];
 
     ALife_busy deleteAt _uid;
     ALife_mining deleteAt _uid;
+    if (!isNull _prop) then { deleteVehicle _prop; };
     ["mining", false] remoteExecCall ["ALife_fnc_resourceProgress", _owner];
     private _total = ((keys _found) apply { format ["%1 %2", _found get _x, getText (missionConfigFile >> "CfgItems" >> _x >> "displayName")] }) joinString ", ";
     private _summary = [", nothing kept.", format [": %1.", _total]] select (_total != "");
