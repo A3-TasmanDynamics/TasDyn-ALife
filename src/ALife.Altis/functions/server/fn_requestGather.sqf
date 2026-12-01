@@ -72,7 +72,7 @@ private _keepAll = _mode != "rare" || { _rare == "" };
 private _speed = 1 - ([_perks, "quickHands"] call ALife_fnc_perkRank) * getNumber (missionConfigFile >> "CfgPerks" >> "quickHands" >> "perRank") / 100;
 private _time = (getNumber (_cfg >> "time") max 1) * (_speed max 0.25);
 private _double = ([_perks, "luckyStrike"] call ALife_fnc_perkRank) * getNumber (missionConfigFile >> "CfgPerks" >> "luckyStrike" >> "perRank") / 100;
-private _carry = [_perks] call ALife_fnc_carryWeight;
+private _carry = [_perks, _unit] call ALife_fnc_carryWeight; // with Strong Back and their backpack
 private _fnc_room = {
     params ["_item"];
     private _carried = [(_record getOrDefault [_faction + "_items", []]) select { _x isEqualTypeParams ["", 0] }] call ALife_fnc_itemsWeight;
