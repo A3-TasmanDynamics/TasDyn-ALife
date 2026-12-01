@@ -197,3 +197,21 @@ class UniformTextures
         };
     };
 };
+
+// Extra carry weight from the backpack you're wearing, on top of
+// CfgALife >> carryWeight (and the Strong Back perk): ALife_fnc_carryWeight.
+// One line per backpack class -- wherever it came from (a shop, a locker,
+// the ground). A backpack not listed here adds nothing.
+class BackpackCarry
+{
+    B_Messenger_Gray_F = 4;   // Messenger Bag (Gray)
+    B_AssaultPack_cbr = 6;    // Assault Pack (Coyote)
+    B_AssaultPack_blk = 6;    // Assault Pack (Black)
+    B_FieldPack_cbr = 10;     // Field Pack (Coyote)
+    B_FieldPack_oli = 10;     // Field Pack (Olive)
+    B_FieldPack_blk = 10;     // Field Pack (Black)
+    B_Kitbag_cbr = 14;        // Kitbag (Coyote)
+    B_Carryall_cbr = 20;      // Carryall Backpack (Coyote)
+    B_Carryall_oli = 20;      // Carryall Backpack (Olive)
+    B_Carryall_blk = 20;      // Carryall Backpack (Black)
+};

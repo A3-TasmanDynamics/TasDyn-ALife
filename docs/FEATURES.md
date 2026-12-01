@@ -37,7 +37,8 @@ column, *In progress* is **In progress**, *Ideas* is **To do**. Update both when
 - Food and water with a HUD; you lose health when either runs out.
 - Interaction and radial menus, player tags, group markers, notifications, jump, holster,
   surrender and synced animations.
-- Virtual inventory with weight, giving items, dropping gear, bags and containers.
+- Virtual inventory with weight, giving items, dropping gear, bags and containers. Backpacks add
+  carry weight (+4 Messenger Bag up to +20 Carryall).
 
 **Phone** (Y)
 - Messages, Bank, Inventory, Player ID, Settings (wallpapers), Market (live prices), Perks (the

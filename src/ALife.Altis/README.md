@@ -102,7 +102,8 @@ bag/trunk on the left, you on the right, with weights.
 - **Cash** is a row like any item (also in the phone's Inventory, where you can give it to someone
   within 5 m or drop it): physical money you carry (`<faction>_cash`), moved with the same
   idempotent delta save as purchases.
-- **Limits:** what you carry is capped at `carryWeight` (24), trunks by vehicle type
+- **Limits:** what you carry is capped at `carryWeight` (24), plus your backpack (`BackpackCarry` in
+  `CfgClothing.hpp`: +4 Messenger Bag up to +20 Carryall) and the Strong Back perk; trunks by vehicle type
   (CfgVehicles `trunk`, or `CfgVehicles >> TrunkDefaults` by type for unlisted vehicles), using each item's `weight`.
 - The server does all the moving (`ALife_fnc_containerTransfer`, run with `remoteExecCall` so two
   players can't race each other) and checks distance, what each side has, and space.
