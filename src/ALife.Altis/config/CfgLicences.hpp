@@ -34,6 +34,7 @@ class CfgLicences
 
     // Police
     class cAir    { displayName = "Police Air Unit"; };
+    class csrg    { displayName = "Special Response Group"; };
     class cg      { displayName = "Coast Guard"; };
 
     // EMS

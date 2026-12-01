@@ -108,10 +108,20 @@ class WeaponShops
             {"hgun_P07_F"     , "", 1500, 750, "", 0},  // P07 9 mm
             {"SMG_05_F"       , "", 12000, 6000, "", 1},  // Protector 9 mm -- DLC: Apex (Protector)
             {"SMG_02_F"       , "", 15000, 7500, "", 2},  // Sting 9 mm -- Sting
-            {"arifle_MXC_F"   , "", 30000, 15000, "", 3},  // MXC 6.5 mm
-            {"arifle_MX_F"    , "", 35000, 17500, "", 4},  // MX 6.5 mm
-            {"arifle_MXM_F"   , "", 45000, 22500, "", 5},  // MXM 6.5 mm
-            // Kit (was Police Supplies)
+            {"arifle_SPAR_01_blk_F", "", 20000, 10000, "", 2},  // SPAR-16 5.56 mm (Black)
+            {"arifle_SPAR_02_blk_F", "", 25000, 12500, "", 3},  // SPAR-16S 5.56 mm (Black)
+            {"arifle_SPAR_03_blk_F", "", 30000, 15000, "", 4},  // SPAR-17 7.62 mm (Black)
+            {"arifle_MXC_Black_F"   , "", 30000, 15000, "", 3},  // MXC 6.5 mm
+            {"arifle_MX_Black_F"    , "", 35000, 17500, "", 4},  // MX 6.5 mm
+            {"arifle_MXM_Black_F"   , "", 45000, 22500, "", 5},  // MXM 6.5 mm
+            {"arifle_MX_SW_Black_F", "", 50000, 25000, "", 4},   // MX SW 6.5 mm
+            {"srifle_DMR_03_F", "", 50000, 25000, "", 6},     // Mk-I EMR 7.62 mm (Black)
+            {"LMG_Mk200_black_F", "", 50000, 25000, "", 6},    // Mk200 6.5 mm
+            {"srifle_DMR_02_F", "", 50000, 25000, "", 6},     // MAR-10 .338 (Black)
+            {"SmokeShell", "", 50, 25, "", 2},  // Smoke Shell (White)
+            {"SmokeShellBlue", "", 50, 25, "", 2},  // Smoke Shell (Blue)
+
+            // Kit
             {"ItemMap"    , "", 50, 25, "", 0},  // Map
             {"ItemCompass", "", 50, 25, "", 0},  // Compass
             {"ItemWatch"  , "", 50, 25, "", 0},  // Watch
@@ -119,23 +129,38 @@ class WeaponShops
             {"ItemGPS"    , "", 100, 50, "", 0},  // GPS
             {"Binocular"  , "", 150, 75, "", 0},  // Binoculars
             {"Rangefinder", "", 500, 250, "", 2},  // Rangefinder
-            {"NVGoggles"  , "", 1200, 600, "", 1}  // NV Goggles (Brown)
+            {"NVGoggles_OPFOR"  , "", 1200, 600, "", 1}  // NV Goggles (Black)
         };
         mags[] = {
             {"16Rnd_9x21_Mag"          , "", 25, 12, "", 0},  // 9 mm 16Rnd Mag
             {"16Rnd_9x21_yellow_Mag"   , "Taser Cartridges (Pistol)", 40, 20, "", 0},  // 9 mm 16Rnd Reload Tracer (Yellow) Mag
             {"30Rnd_556x45_Stanag_Tracer_Yellow", "Taser Cartridges (Rifle)", 80, 40, "", 0},  // 5.56 mm 30rnd Tracer (Yellow) Mag
             {"30Rnd_9x21_Mag_SMG_02"   , "", 75, 37, "", 1},  // 9 mm 30Rnd Mag
-            {"30Rnd_65x39_caseless_mag", "", 130, 65, "", 3}  // 6.5 mm 30Rnd Sand Mag
+            {"30Rnd_556x45_Stanag"     , "", 80, 40, "", 0},  // 5.56 mm 30rnd Mag
+            {"150Rnd_556x45_Drum_Mag_F", "", 150, 75, "", 3},  // 5.56 mm 150rnd Drum Mag
+            {"20Rnd_762x51_Mag", "", 100, 50, "", 4},  // 7.62 mm 20rnd Mag
+            {"30Rnd_65x39_caseless_black_mag", "", 130, 65, "", 3},  // 6.5 mm 30Rnd Black Mag
+            {"100Rnd_65x39_caseless_black_mag", "", 200, 100, "", 4},  // 6.5 mm 100Rnd Black Mag
+            {"200Rnd_65x39_cased_Box", "", 400, 200, "", 6},  // 6.5 mm 200Rnd Cased Box
+            {"10Rnd_338_Mag", "", 150, 75, "", 6}  // .338 10Rnd Mag
         };
         accs[] = {
             {"muzzle_snds_L"        , "", 650, 325, "", 0},  // Sound Suppressor (9 mm)
             {"acc_flashlight"       , "", 750, 375, "", 1},  // Flashlight
             {"acc_flashlight_pistol", "", 500, 250, "", 0},  // Pistol Flashlight
             {"optic_Holosight_blk_F", "", 1200, 600, "", 1},  // Mk17 Holosight (Black)
-            {"optic_MRCO"           , "", 2500, 1250, "", 3},  // MRCO
-            {"optic_Arco"           , "", 2500, 1250, "", 3},  // ARCO
-            {"optic_Hamr"           , "", 3500, 1750, "", 4}  // RCO
+            {"optic_Aco"            , "", 1500, 750, "", 2},  // ACO
+            {"optic_MRD_black"      , "", 2000, 1000, "", 2},  // MRD (Black)
+            {"optic_MRCO"           , "", 2500, 1250, "", 2},  // MRCO
+            {"optic_Arco_blk_F"     , "", 2500, 1250, "", 2},  // ARCO (Black)
+            {"optic_Hamr"           , "", 3500, 1750, "", 2},  // RCO
+            {"optic_ERCO_blk_F"     , "", 3000, 1500, "", 2},  // ECO (Black)
+            {"optic_AMS"            , "", 4000, 2000, "", 4},  // AMS
+            {"optic_DMS"            , "", 4500, 2250, "", 4},  // DMS
+            {"optic_KHS_blk"        , "", 3500, 1750, "", 4},  // KHS (Black)
+            {"optic_LRPS"           , "", 5000, 2500, "", 4},  // LRPS
+            {"bipod_01_F_blk"       , "", 800, 400, "", 2}   // Bipod (Black)
+            
         };
     };
 
