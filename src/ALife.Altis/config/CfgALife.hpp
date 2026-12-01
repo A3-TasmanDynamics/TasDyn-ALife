@@ -123,7 +123,7 @@ class CfgALife
         vehicleRange = 12;        // metres from the vehicle (you can stand by it)
         robTime = 90;             // seconds to empty the till
         robRange = 15;            // metres: walk further away and it fails
-        minCops = 2;              // police online to rob one
+        minCops = 1;              // police online to rob one
         cooldown = 1200;          // seconds before the same station can be robbed again
         payoutMin = 4000;
         payoutMax = 12000;

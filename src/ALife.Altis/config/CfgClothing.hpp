@@ -111,27 +111,44 @@ class ClothingShops
         level = 0;
         uniforms[] = {
             {"U_Rangemaster"      , "", 25, "", 0},  // Rangemaster Suit
-            {"U_B_GEN_Soldier_F"  , "", 150, "", 1},  // Gendarmerie Uniform -- DLC: Apex (Gendarmerie)
-            {"U_B_GEN_Commander_F", "", 250, "", 3}  // Gendarmerie Commander Uniform -- DLC: Apex
+            {"U_B_HeliPilotCoveralls", "", 100, "cAir", 1},  // Heli Pilot Coveralls
+            {"U_B_Wetsuit", "", 100, "cg", 1},  // Wetsuit
+            {"U_B_CombatUniform_mcam_tshirt"  , "csrg", 150, "", 2},  // Combat Fatigues (MTP) (Tee)
+            {"U_B_CombatUniform_mcam", "", 250, "csrg", 2},  // Combat Fatigues (MTP)
+            {"U_B_CombatUniform_mcam_vest", "csrg", 350, "", 2} // Recon Fatigues (MTP)
         };
         headgear[] = {
             {"H_Cap_police"  , "", 25, "", 0},  // Cap (Police)
-            {"H_MilCap_gen_F", "", 50, "", 1},  // Military Cap (Gendarmerie) -- DLC: Apex
-            {"H_Beret_gen_F" , "", 75, "", 3}  // Beret (Gendarmerie) -- DLC: Apex
+            {"H_Cap_blk_Syndikat_F", "", 25, "", 0},  // Cap (Black)
+            {"H_Watchcap_blk", "", 25, "", 0},  // Beanie (Black)
+            {"H_Beret_blk", "", 50, "", 1},  // Beret (Black)
+            {"H_Beret_02" , "", 75, "", 5},  // Beret [NATO] - Command
+            {"H_Beret_Colonel", "", 100, "", 8}, // Beret [NATO] (Colonel) - Cabinet
+            {"H_CrewHelmetHeli_B", "", 200, "", 4},  // Heli Crew Helmet [NATO]
+            {"H_PilotHelmetFighter_B", "", 300, "", 6},  // Pilot Helmet [NATO]
+            {"H_PilotHelmetHeli_B", "", 300, "", 2}  // Heli Pilot Helmet [NATO]
         };
         goggles[] = {
             {"G_Aviator"     , "", 50, "", 0},  // Aviator Glasses
-            {"G_Shades_Black", "", 50, "", 0}  // Shades (Black)
+            {"G_Shades_Black", "", 50, "", 0},  // Shades (Black)
+            {"G_Spectacles", "", 50, "", 0}, // Spectacle Glasses
+            {"G_Spectacles_Tinted", "", 50, "", 0}, // Spectacle Glasses (Tinted)
+            {"G_Squares", "", 50, "", 0}, // Square Spectacles
+            {"G_Squares_Tinted", "", 50, "", 0}, // Square Shades 
+            {"G_Tactical_Black", "", 50, "", 0},  // Tactical Glasses (Black)
+            {"G_B_Diving", "", 100, "", 1},  // Diving Goggles
+            {"G_Balaclava_TI_blk_F", "", 150, "", 2}  // Stealth Balaclava (Black)
         };
         vests[] = {
             {"V_Rangemaster_belt"  , "", 800, "", 0},  // Rangemaster Belt
             {"V_TacVest_blk_POLICE", "", 1500, "", 1},  // Tactical Vest (Police)
-            {"V_TacVest_gen_F"     , "", 2000, "", 2},  // Gendarmerie Vest -- DLC: Apex
-            {"V_PlateCarrier1_blk" , "", 3500, "", 4}  // Carrier Lite (Black)
+            {"V_RebreatherB"     , "", 2000, "", 2},  // Rebreather (Black)
+            {"V_PlateCarrier1_blk", "", 3500, "", 1},  // Carrier Lite (Black)
+            {"V_PlateCarrier2_blk" , "", 3500, "", 3},  // Carrier Rig (Black)
+            {"V_PlateCarrierGL_blk", "", 4000, "", 6},  // Carrier GL Rig (Black)
+            {"V_PlateCarrierSpec_blk", "", 5000, "", 6}  // Carrier Special Rig (Black)
         };
         backpacks[] = {
-            {"B_AssaultPack_blk", "", 500, "", 0},  // Assault Pack (Black)
-            {"B_FieldPack_blk"  , "", 1000, "", 1},  // Field Pack (Black)
             {"B_Carryall_blk"   , "", 1500, "", 3}  // Carryall Backpack (Black)
         };
     };
