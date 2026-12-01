@@ -83,7 +83,9 @@ switch (_use) do {
             _heal = (_heal * (1 + ([_perks, "fieldMedic"] call ALife_fnc_perkValue) / 100)) min 1;
             ["xp", _unit, "medical", 5] call ALife_fnc_skills;
         };
-        ["heal", _unit, _heal, getNumber (_cfg >> "energy") == 1, getNumber (_cfg >> "food"), getNumber (_cfg >> "water")] remoteExecCall ["ALife_fnc_itemUsed", _owner];
+        // Fresh Produce (Farming perk): crops and farm products fill you up more.
+        private _fill = [1, 1 + ([_perks, "freshProduce"] call ALife_fnc_perkValue) / 100] select (getNumber (_cfg >> "produce") == 1);
+        ["heal", _unit, _heal, getNumber (_cfg >> "energy") == 1, round (getNumber (_cfg >> "food") * _fill), round (getNumber (_cfg >> "water") * _fill)] remoteExecCall ["ALife_fnc_itemUsed", _owner];
         _message = ["You feel better.", format ["You had the %1.", _name]] select (_use == "consume");
     };
     case "repair": {

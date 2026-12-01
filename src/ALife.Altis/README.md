@@ -140,9 +140,28 @@ Set in `config\CfgResources.hpp` (mines) and `config\CfgSkills.hpp` (skills and 
   chance in `finds[]`: a Diamond Mine is 96% stone and 4% diamond, so 30 minutes gives about 12
   diamonds, sometimes 8, sometimes 16. Where a mine has more than one find you choose: keep
   everything, or only the rare find (the rest is left behind).
-- **The look** (`CfgMiningLook` in the same file): an axe in your right hand -- vanilla Arma has no
-  pickaxe model -- and a forehand / backhand swing (`Acts_Executioner_*`), synced to everyone; your
-  weapon is put away first. The tool's position in the hand, the model and the moves are all config.
+- **The look** (`CfgGatheringLooks` in the same file, per place): mining is an axe in your right hand
+  -- vanilla Arma has no pickaxe model -- and a forehand / backhand swing (`Acts_Executioner_*`);
+  picking is empty hands reaching down and up. Synced to everyone; your weapon is put away first.
+  The tool, its position in the hand and the moves are all config.
+- **Farming**: orchards work like mines -- no tool, press Windows, keep picking until you stop or your
+  pockets fill. Each grows one crop; presses turn crops into goods worth more (one Food Processing
+  licence, `produce`, covers them all; without it, a fee per batch). Everything sells at the Resource
+  Trader. Farming XP from every pick; perks Quick Picker, Green Thumb (double picks) and Fresh Produce
+  (produce fills you up more).
+
+  | Orchard (marker) | Crop | Press (marker) | Makes |
+  |---|---|---|---|
+  | Apple Orchard (`farm_apple`) | apples | Cider Press (`process_cider`) | cider from 2 apples |
+  | Pear Orchard (`farm_pear`) | pears | Preserves Kitchen (`process_jam`) | jam from a pear and a peach |
+  | Peach Orchard (`farm_peach`) | peaches | (the Preserves Kitchen) | |
+  | Orange Grove (`farm_orange`) | oranges | Juice Press (`process_juice`) | orange juice from 2 oranges |
+  | Lemon Grove (`farm_lemon`) | lemons | Lemonade Stand (`process_lemonade`) | lemonade from 2 lemons |
+  | Olive Grove (`farm_olive`) | olives | Olive Mill (`process_olive_oil`) | olive oil from 3 olives |
+  | Vineyard (`farm_grapes`) | grapes | Winery (`process_wine`) | wine from 3 grapes |
+
+  Place the orchards as area markers (ellipse / rectangle) and the presses as point markers in Eden;
+  ones not placed yet are skipped.
 - **Skills and perks** (phone > Perks, pick a branch at the top): every skill levels up as you do it,
   and each level gives a point for that branch (`config\CfgSkills.hpp`):
 

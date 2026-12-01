@@ -19,6 +19,8 @@
 //                               spikes = 1: it pops the tyres of vehicles driving over it
 //                  useTime: seconds with a progress bar (moving cancels). No `use`
 //                  = not usable from the inventory.
+//   produce     -- 1: a crop or a farm product (the Fresh Produce perk makes eating /
+//                  drinking it fill you up more)
 //   anim        -- the looped kneeling move played while using it (one the
 //                  game blends into, so everyone sees it smoothly: the
 //                  AinvPknlMstpSnonWnonDnon_medic0..5 loops), "" = none (vanilla
@@ -57,7 +59,7 @@ class CfgItems
         description = "Fresh from an Altis orchard.";
         icon = "ui\items\apple_ca.paa";
         weight = 1;
-        use = "consume"; useTime = 2; food = 15; water = 5;
+        use = "consume"; useTime = 2; food = 15; water = 5; produce = 1;
     };
     class tbacon
     {
@@ -310,5 +312,103 @@ class CfgItems
         description = "A bag of cement, made from rock.";
         icon = "ui\items\cement_ca.paa";
         weight = 5;
+    };
+
+    // ---- Farming: crops picked at orchards (CfgResources >> CfgGathering)
+    // and what the presses make of them (CfgProcessing). produce = 1: the
+    // Fresh Produce perk makes it fill you up more when you eat / drink it.
+    class pear
+    {
+        displayName = "Pear";
+        description = "Picked at the pear orchard. Eat it, sell it, or press it into jam with a peach.";
+        icon = "ui\items\pear_ca.paa";
+        weight = 1;
+        use = "consume"; useTime = 2; food = 15; water = 5; produce = 1;
+    };
+    class peach
+    {
+        displayName = "Peach";
+        description = "Picked at the peach orchard. Eat it, sell it, or press it into jam with a pear.";
+        icon = "ui\items\peach_ca.paa";
+        weight = 1;
+        use = "consume"; useTime = 2; food = 15; water = 8; produce = 1;
+    };
+    class orange
+    {
+        displayName = "Orange";
+        description = "Picked at the orange grove. Eat it, sell it, or press it into juice.";
+        icon = "ui\items\orange_ca.paa";
+        weight = 1;
+        use = "consume"; useTime = 2; food = 10; water = 10; produce = 1;
+    };
+    class lemon
+    {
+        displayName = "Lemon";
+        description = "Picked at the lemon grove. Sour on its own: press it into lemonade.";
+        icon = "ui\items\lemon_ca.paa";
+        weight = 1;
+        use = "consume"; useTime = 2; food = 5; water = 8; produce = 1;
+    };
+    class olive
+    {
+        displayName = "Olives";
+        description = "A handful from the olive grove. Press them into olive oil.";
+        icon = "ui\items\olive_ca.paa";
+        weight = 1;
+        use = "consume"; useTime = 2; food = 8; produce = 1;
+    };
+    class grapes
+    {
+        displayName = "Grapes";
+        description = "A bunch from the vineyard. Eat them, or make wine.";
+        icon = "ui\items\grapes_ca.paa";
+        weight = 1;
+        use = "consume"; useTime = 2; food = 10; water = 8; produce = 1;
+    };
+    class cider
+    {
+        displayName = "Cider";
+        description = "Pressed from apples at the cider press.";
+        icon = "ui\items\cider_ca.paa";
+        weight = 2;
+        use = "consume"; useTime = 3; water = 25; food = 5; produce = 1;
+    };
+    class jam
+    {
+        displayName = "Fruit Jam";
+        description = "Pear and peach jam from the preserves kitchen.";
+        icon = "ui\items\jam_ca.paa";
+        weight = 2;
+        use = "consume"; useTime = 3; food = 35; produce = 1;
+    };
+    class orange_juice
+    {
+        displayName = "Orange Juice";
+        description = "Fresh-squeezed at the juice press.";
+        icon = "ui\items\orange_juice_ca.paa";
+        weight = 2;
+        use = "consume"; useTime = 2; water = 40; food = 5; produce = 1;
+    };
+    class lemonade
+    {
+        displayName = "Lemonade";
+        description = "Made from lemons at the lemonade stand.";
+        icon = "ui\items\lemonade_ca.paa";
+        weight = 2;
+        use = "consume"; useTime = 2; water = 35; food = 5; produce = 1;
+    };
+    class olive_oil
+    {
+        displayName = "Olive Oil";
+        description = "Pressed at the olive mill. Sells well.";
+        icon = "ui\items\olive_oil_ca.paa";
+        weight = 2;
+    };
+    class wine
+    {
+        displayName = "Wine";
+        description = "Made from grapes at the winery. The best money in farming.";
+        icon = "ui\items\wine_ca.paa";
+        weight = 2;
     };
 };

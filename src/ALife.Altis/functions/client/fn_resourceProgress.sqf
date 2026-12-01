@@ -10,11 +10,12 @@
                                           each swing sends a new "start":
                                           the bar restarts in place and you
                                           stay kneeling between swings.
-        ["mining", true / false]        - mining began / ended (ALife_mining;
+        ["mining", true / false, look]  - mining / picking began / ended (ALife_mining;
+                                          look: CfgGatheringLooks class;
                                           Windows then stops it). Ending it
                                           clears the bar straight away.
 
-    While mining, with CfgMiningLook >> moves[] set, you swing those moves
+    While working, with that look's moves[] set (CfgGatheringLooks), you play those moves
     in turn (synced to everyone: ALife_fnc_animSync) instead of kneeling;
     your weapon is put away first (Left Shift + H gets it back).
 */
@@ -25,8 +26,9 @@ if (!hasInterface) exitWith {};
 
 if (_mode == "mining") exitWith {
     ALife_mining = _this param [1, false, [false]];
+    ALife_miningLook = _this param [2, "", [""]];
     if (!ALife_mining) then { ALife_progressJob = nil; };
-    // Hands free for the tool: put the weapon away (as Left Shift + H does).
+    // Hands free: put the weapon away (as Left Shift + H does).
     if (ALife_mining && { currentWeapon player != "" } && { vehicle player == player }) then {
         ALife_holstered = currentWeapon player;
         player action ["SwitchWeapon", player, player, 100];
@@ -43,9 +45,10 @@ if (dialog) then { closeDialog 0; };
     ALife_using = true;
     private _outSince = -1;
     private _anim = ALife_progressJob select 3;
-    // Mining swings (CfgMiningLook): one move after another, every moveTime s.
-    private _moves = (getArray (missionConfigFile >> "CfgMiningLook" >> "moves")) select { _x isEqualType "" };
-    private _swingEvery = getNumber (missionConfigFile >> "CfgMiningLook" >> "moveTime") max 0.5;
+    // The look's moves (CfgGatheringLooks): one after another, every moveTime s.
+    private _lookCfg = missionConfigFile >> "CfgGatheringLooks" >> (missionNamespace getVariable ["ALife_miningLook", ""]);
+    private _moves = (getArray (_lookCfg >> "moves")) select { _x isEqualType "" };
+    private _swingEvery = getNumber (_lookCfg >> "moveTime") max 0.5;
     private _nextSwing = 0;
     private _swings = 0;
     "ALife_progress" cutRsc ["ALife_Progress", "PLAIN", 0, false];

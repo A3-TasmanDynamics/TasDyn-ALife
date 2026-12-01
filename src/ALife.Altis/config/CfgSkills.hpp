@@ -7,6 +7,7 @@
 //   mechanic    a repair (25 XP) or a refuel (10 XP)
 //   medical     first aid on yourself (5), treating someone (15), CPR (5 a
 //               try, 30 if it brings them back), a defibrillator revive (40)
+//   farming     every pick at an orchard (2 XP)
 //   fitness     distance on foot, checked by the server every 30 s (1 XP per
 //               50 m; vehicles, teleports and standing still don't count) Saved per player in the
 // database (player_skills, player_perks) through the extension's "skills"
@@ -26,6 +27,7 @@ class CfgSkills
     class mechanic { name = "Mechanic"; maxLevel = 10; xpPerLevel = 30; };       // ~100 repairs
     class medical { name = "Medical"; maxLevel = 10; xpPerLevel = 35; };         // ~70 revives
     class fitness { name = "Fitness"; maxLevel = 10; xpPerLevel = 60; };         // ~13 h on foot
+    class farming { name = "Farming"; maxLevel = 10; xpPerLevel = 30; };         // ~10 h of picking
 };
 
 class CfgPerks
@@ -160,5 +162,28 @@ class CfgPerks
         description = "You get your breath back faster.";
         maxRank = 3; perRank = 15; effect = "% faster stamina recovery";
         requires[] = { "endurance", 1 };
+    };
+
+    // ---- Farming ----
+    class quickPicker
+    {
+        skill = "farming"; name = "Quick Picker";
+        description = "You pick faster at the orchards.";
+        maxRank = 3; perRank = 10; effect = "% faster picking";
+        requires[] = {};
+    };
+    class greenThumb
+    {
+        skill = "farming"; name = "Green Thumb";
+        description = "Sometimes you come away with two instead of one.";
+        maxRank = 3; perRank = 8; effect = "% chance of a double pick";
+        requires[] = {};
+    };
+    class freshProduce
+    {
+        skill = "farming"; name = "Fresh Produce";
+        description = "Fruit, juice, cider and jam fill you up more when you eat or drink them.";
+        maxRank = 3; perRank = 20; effect = "% more food and water from produce";
+        requires[] = { "quickPicker", 1 };
     };
 };

@@ -52,6 +52,8 @@ column, *In progress* is **In progress**, *Ideas* is **To do**. Update both when
   levelled by doing it, with three or four perks per branch.
 - Processing oil, copper, iron, salt, sand into glass, diamonds, rock into cement, sold at the
   resource trader.
+- Farming: orchards for apples, pears, peaches, oranges, lemons, olives and grapes; presses make
+  cider, jam, orange juice, lemonade, olive oil and wine. Farming skill with its own perks.
 - Licences: driver, truck, pilot, boat, dive, gun, hunting, home, rebel, and one per processing
   route.
 
@@ -150,6 +152,9 @@ column, *In progress* is **In progress**, *Ideas* is **To do**. Update both when
 - **Gangs**: managed on the website (invite, ranks, remove), with gang leaderboards and an admin
   board, but creating, leaving and disbanding a gang in game isn't built yet.
 - **Phone apps**: Gang, Keys and Admin show as "coming soon".
+- **Farming, part 2: plant and grow**: seeds, farm plots and growth over time, on top of the
+  public orchards. Needs design decisions first.
+- **Farm markers**: the 7 orchards (`farm_*`) and 6 presses (`process_cider` ...) need placing in Eden.
 - **More skills**: the talent tree takes more branches easily (driving, police, crime, ...).
 - **Live map terrain**: the export script is ready (`feat/map-export`); waiting on an export from
   the game to draw the map tiles.

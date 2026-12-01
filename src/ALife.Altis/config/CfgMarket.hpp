@@ -20,9 +20,11 @@ class VirtualShops
         level = 0;
         // Buys and sells the same resources (the Windows menu asks which).
         items[] = { "oil_raw", "oil_refined", "copper_ore", "copper_bar", "iron_ore", "iron_bar", "salt_raw", "salt",
-                    "sand", "glass", "diamond_raw", "diamond", "rock", "cement" };
+                    "sand", "glass", "diamond_raw", "diamond", "rock", "cement",
+                    "pear", "peach", "orange", "lemon", "olive", "grapes", "cider", "jam", "orange_juice", "lemonade", "olive_oil", "wine" };
         buys[] = { "oil_raw", "oil_refined", "copper_ore", "copper_bar", "iron_ore", "iron_bar", "salt_raw", "salt",
-                   "sand", "glass", "diamond_raw", "diamond", "rock", "cement" };
+                   "sand", "glass", "diamond_raw", "diamond", "rock", "cement",
+                   "apple", "pear", "peach", "orange", "lemon", "olive", "grapes", "cider", "jam", "orange_juice", "lemonade", "olive_oil", "wine" };
     };
 
     //   name     -- shown in the shop window
@@ -127,4 +129,18 @@ class CfgMarket
     class diamond     { buyPrice = 7000; sellPrice = 3500; min = 2800; max = 14000; };  // Cut Diamond
     class rock        { buyPrice = 300; sellPrice = 150; min = 120; max = 600; };  // Rock
     class cement      { buyPrice = 3900; sellPrice = 1950; min = 1560; max = 7800; };  // Cement Bag
+
+    // Farming: crops (orchards) and what the presses make of them.
+    class pear         { buyPrice = 120; sellPrice = 60; min = 48; max = 240; };  // Pear
+    class peach        { buyPrice = 140; sellPrice = 70; min = 56; max = 280; };  // Peach
+    class orange       { buyPrice = 120; sellPrice = 60; min = 48; max = 240; };  // Orange
+    class lemon        { buyPrice = 110; sellPrice = 55; min = 44; max = 220; };  // Lemon
+    class olive        { buyPrice = 80; sellPrice = 40; min = 32; max = 160; };  // Olives
+    class grapes       { buyPrice = 100; sellPrice = 50; min = 40; max = 200; };  // Grapes
+    class cider        { buyPrice = 400; sellPrice = 200; min = 160; max = 800; };  // Cider (2 apples)
+    class jam          { buyPrice = 700; sellPrice = 350; min = 280; max = 1400; };  // Fruit Jam (pear + peach)
+    class orange_juice { buyPrice = 520; sellPrice = 260; min = 208; max = 1040; };  // Orange Juice (2 oranges)
+    class lemonade     { buyPrice = 480; sellPrice = 240; min = 192; max = 960; };  // Lemonade (2 lemons)
+    class olive_oil    { buyPrice = 760; sellPrice = 380; min = 304; max = 1520; };  // Olive Oil (3 olives)
+    class wine         { buyPrice = 1100; sellPrice = 550; min = 440; max = 2200; };  // Wine (3 grapes)
 };
