@@ -153,18 +153,17 @@ Set in `config\CfgResources.hpp` (mines) and `config\CfgSkills.hpp` (skills and 
   drops as people sell and recovers over time.
 
 Shop NPCs and workers stand still and can't be hurt. Markers in Eden (mines: area markers --
-ellipse or rectangle; processors: point markers). Mines marked *(to place)* are in the config but not
-on the map yet: drop an area marker with that name in Eden and it works.
+ellipse or rectangle; processors: point markers). One mine of each kind.
 
-| Mine | Finds | Markers | Process into | Processor |
+| Mine | Finds | Marker | Process into | Processor |
 |---|---|---|---|---|
-| Oil Field | oil | `mine_oil`, `mine_oil_2` *(to place)* | Refined Oil | `process_oil` |
-| Copper Mine | copper 60%, stone 40% | `mine_copper`, `mine_copper_2`, `mine_copper_3` *(to place)* | Copper Bar | `process_copper` |
-| Iron Mine | iron 60%, stone 40% | `mine_iron`, `mine_iron_2`, `mine_iron_3` *(to place)* | Iron Bar | `process_iron` |
-| Salt Flats | salt 80%, sand 20% | `mine_salt`, `mine_salt_2` *(to place)* | Refined Salt | `process_salt` |
-| Sand Pit | sand | `mine_sand`, `mine_sand_2` *(to place)* | Glass | `process_glass` |
-| Diamond Mine | diamond 4%, stone 96% | `mine_diamond`, `mine_diamond_2` *(to place)* | Cut Diamond | `process_diamond` |
-| Stone Quarry | stone | `mine_rock`, `mine_rock_2` *(to place)* | Cement | `process_cement` |
+| Oil Field | oil | `mine_oil` | Refined Oil | `process_oil` |
+| Copper Mine | copper 60%, stone 40% | `mine_copper` | Copper Bar | `process_copper` |
+| Iron Mine | iron 60%, stone 40% | `mine_iron` | Iron Bar | `process_iron` |
+| Salt Flats | salt 80%, sand 20% | `mine_salt` | Refined Salt | `process_salt` |
+| Sand Pit | sand | `mine_sand` | Glass | `process_glass` |
+| Diamond Mine | diamond 4%, stone 96% | `mine_diamond` | Cut Diamond | `process_diamond` |
+| Stone Quarry | stone | `mine_rock` | Cement | `process_cement` |
 
 More spots for one resource: add markers to its `zones[]` / `markers[]`; more traders: add units to
 `npcs[]`.
