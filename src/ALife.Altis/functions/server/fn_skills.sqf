@@ -12,6 +12,11 @@
                                          Returns the new total (or -1)
         ["learn", unit, perk]          - spend a point on a perk: checked
                                          here (rank, requirement, points)
+        ["fitnessLoop"]                - (once, at server start) Fitness XP:
+                                         every 30 s, each spawned player on
+                                         foot gets 1 XP per 50 m moved since
+                                         the last check. Over 300 m (a
+                                         teleport) or in a vehicle: nothing.
 */
 
 params [["_mode", "", [""]]];
@@ -63,6 +68,37 @@ switch (_mode) do {
             [_unit] call ALife_fnc_requestPhoneData;
         };
         _after
+    };
+
+    case "fitnessLoop": {
+        if (!isNil "ALife_fitnessRunning") exitWith {};
+        ALife_fitnessRunning = true;
+        [] spawn {
+            private _last = createHashMap; // uid -> where they were last check
+            while { true } do {
+                sleep 30;
+                private _seen = [];
+                {
+                    private _unit = _x;
+                    private _uid = getPlayerUID _unit;
+                    private _record = ALife_sessions getOrDefault [_uid, createHashMap];
+                    if (_uid != "" && { alive _unit } && { (_record getOrDefault ["status", ""]) == "OK" }) then {
+                        _seen pushBack _uid;
+                        private _pos = getPosATL _unit;
+                        private _before = _last getOrDefault [_uid, []];
+                        _last set [_uid, _pos];
+                        if (_before isNotEqualTo [] && { vehicle _unit == _unit } && { !(_unit getVariable ["alife_restrained", false]) }) then {
+                            private _moved = _before distance2D _pos;
+                            if (_moved >= 50 && { _moved <= 300 }) then {
+                                ["xp", _unit, "fitness", floor (_moved / 50)] call ALife_fnc_skills;
+                            };
+                        };
+                    };
+                } forEach allPlayers;
+                // Forget people who've left.
+                { if !(_x in _seen) then { _last deleteAt _x; }; } forEach (keys _last);
+            };
+        };
     };
 
     case "learn": {

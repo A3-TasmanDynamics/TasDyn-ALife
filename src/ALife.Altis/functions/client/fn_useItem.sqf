@@ -76,6 +76,10 @@ private _label = switch (_use) do {
     case "place": { format ["Putting down the %1...", _name] };
 };
 private _duration = getNumber (_cfg >> "useTime") max 0.5;
+// Quick Fix (Mechanic perk): repairs and refuelling go faster.
+if (_use in ["repair", "refuel"]) then {
+    _duration = (_duration * (1 - ([(missionNamespace getVariable ["ALife_phone", createHashMap]) getOrDefault ["perks", []], "quickFix"] call ALife_fnc_perkValue) / 100)) max 0.5;
+};
 private _still = _use != "consume"; // eating and drinking you can do on the move
 private _anim = getText (_cfg >> "anim"); // CfgItems: a looped kneeling move, "" = none
 private _start = getPosATL player;

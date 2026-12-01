@@ -339,11 +339,12 @@ switch (_mode) do {
                 ALife_phoneFilling = false;
             };
             case "perks": {
-                // The talent tree: the skill's level and points, its perks,
-                // the selected perk's details, and Learn.
-                [0, "", 0] call _fnc_label;
-                [1, "", 0.05] call _fnc_label;
-                [IDC_LIST, 0.11, 0.44] call _fnc_place;
+                // The talent tree: pick a branch (skill); its level and points,
+                // its perks, the selected perk's details, and Learn.
+                [IDC_COMBO, 0, 0.065] call _fnc_place;
+                [0, "", 0.08] call _fnc_label;
+                [1, "", 0.125] call _fnc_label;
+                [IDC_LIST, 0.18, 0.38] call _fnc_place;
                 (_display displayCtrl IDC_LIST) lnbSetColumnsPos [0.04, 0.78];
                 [0, 0.58, 0.28] call _fnc_card;
                 [IDC_INFO, 0.59, 0.26, 0.04, 0.92] call _fnc_place;
@@ -578,12 +579,33 @@ switch (_mode) do {
             };
 
             case "perks": {
-                // One branch for now (Mining); more skills later get their own.
-                private _skill = "mining";
+                // The branch picked in the combo (ALife_perkSkill), first one by default.
+                private _skillClasses = ("true" configClasses (missionConfigFile >> "CfgSkills")) apply { configName _x };
+                private _skill = missionNamespace getVariable ["ALife_perkSkill", _skillClasses param [0, "mining"]];
+                if !(_skill in _skillClasses) then { _skill = _skillClasses param [0, "mining"]; ALife_perkSkill = _skill; };
                 private _scfg = missionConfigFile >> "CfgSkills" >> _skill;
                 private _perks = _data getOrDefault ["perks", []];
-                private _xp = 0;
-                { if (_x isEqualTypeParams ["", 0] && { (_x select 0) == _skill }) then { _xp = _x select 1; }; } forEach (_data getOrDefault ["skills", []]);
+                private _fnc_xpOf = {
+                    private _want = _this;
+                    private _found = 0;
+                    { if (_x isEqualTypeParams ["", 0] && { (_x select 0) == _want }) then { _found = _x select 1; }; } forEach (_data getOrDefault ["skills", []]);
+                    _found
+                };
+                private _xp = _skill call _fnc_xpOf;
+                // The picker: every branch with its level and unspent points.
+                private _combo = _display displayCtrl IDC_COMBO;
+                ALife_phoneFilling = true;
+                lbClear _combo;
+                {
+                    private _sx = _x call _fnc_xpOf;
+                    private _sl = ([_x, _sx] call ALife_fnc_skillLevel) select 0;
+                    private _sp = [_x, _sx, _perks] call ALife_fnc_perkPoints;
+                    private _i = _combo lbAdd format ["%1  (level %2%3)", getText (missionConfigFile >> "CfgSkills" >> _x >> "name"), _sl,
+                        if (_sp > 0) then { format [", %1 point%2", _sp, ["s", ""] select (_sp == 1)] } else { "" }];
+                    _combo lbSetData [_i, _x];
+                } forEach _skillClasses;
+                _combo lbSetCurSel ((_skillClasses find _skill) max 0);
+                ALife_phoneFilling = false;
                 ([_skill, _xp] call ALife_fnc_skillLevel) params ["_level", "_start", "_next"];
                 private _points = [_skill, _xp, _perks] call ALife_fnc_perkPoints;
                 (_display displayCtrl IDC_LABEL0) ctrlSetText format ["%1  |  LEVEL %2 OF %3", toUpper getText (_scfg >> "name"), _level, getNumber (_scfg >> "maxLevel")];
@@ -697,6 +719,12 @@ switch (_mode) do {
         if (ALife_phoneApp == "wanted" && { _idc == IDC_LIST }) exitWith { ["refresh"] call ALife_fnc_phone; };
         if (ALife_phoneApp == "perks" && { _idc == IDC_LIST }) exitWith {
             if (!(missionNamespace getVariable ["ALife_phoneFilling", false])) then { ["refresh"] call ALife_fnc_phone; };
+        };
+        if (ALife_phoneApp == "perks" && { _idc == IDC_COMBO }) exitWith {
+            if (missionNamespace getVariable ["ALife_phoneFilling", false]) exitWith {};
+            ALife_perkSkill = (_display displayCtrl IDC_COMBO) lbData _row;
+            (_display displayCtrl IDC_LIST) lnbSetCurSelRow 0;
+            ["refresh"] call ALife_fnc_phone;
         };
         if (ALife_phoneApp == "keys" && { _idc == IDC_LIST }) exitWith {
             if (!(missionNamespace getVariable ["ALife_phoneFilling", false])) then { ["refresh"] call ALife_fnc_phone; };

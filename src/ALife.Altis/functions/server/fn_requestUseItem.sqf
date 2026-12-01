@@ -63,7 +63,12 @@ private _refuse = switch (_use) do {
 };
 if (_refuse != "") exitWith { _refuse call _fnc_reply; };
 
-if (!([_uid, _faction, _class, -1] call ALife_fnc_itemsChange)) exitWith {
+// Skill perks (CfgPerks): Thrifty may save the toolkit on a repair.
+private _perks = _record getOrDefault ["perks", createHashMap];
+private _kept = _use == "repair" && { random 100 < ([_perks, "thrifty"] call ALife_fnc_perkValue) };
+private _have = createHashMapFromArray ((_record getOrDefault [_faction + "_items", []]) select { _x isEqualTypeParams ["", 0] });
+if (_kept && { (_have getOrDefault [_class, 0]) < 1 }) then { _kept = false; };
+if (!_kept && { !([_uid, _faction, _class, -1] call ALife_fnc_itemsChange) }) exitWith {
     format ["You don't have a %1.", _name] call _fnc_reply;
 };
 
@@ -72,15 +77,24 @@ private _message = "";
 switch (_use) do {
     case "consume";
     case "heal": {
-        ["heal", _unit, getNumber (_cfg >> "heal"), getNumber (_cfg >> "energy") == 1, getNumber (_cfg >> "food"), getNumber (_cfg >> "water")] remoteExecCall ["ALife_fnc_itemUsed", _owner];
+        // Field Medic: healing items heal more (eating and drinking don't change).
+        private _heal = getNumber (_cfg >> "heal");
+        if (_use == "heal") then {
+            _heal = (_heal * (1 + ([_perks, "fieldMedic"] call ALife_fnc_perkValue) / 100)) min 1;
+            ["xp", _unit, "medical", 5] call ALife_fnc_skills;
+        };
+        ["heal", _unit, _heal, getNumber (_cfg >> "energy") == 1, getNumber (_cfg >> "food"), getNumber (_cfg >> "water")] remoteExecCall ["ALife_fnc_itemUsed", _owner];
         _message = ["You feel better.", format ["You had the %1.", _name]] select (_use == "consume");
     };
     case "repair": {
         _target setDamage 0;
-        _message = format ["Repaired the %1.", _vehName];
+        _message = format ["Repaired the %1.%2", _vehName, ["", " Your toolkit held up (Thrifty)."] select _kept];
+        ["xp", _unit, "mechanic", 25] call ALife_fnc_skills;
     };
     case "refuel": {
-        private _amount = getNumber (_cfg >> "fuel");
+        // Extra Can: perRank % more of a tank per rank, on top of the can's own.
+        private _amount = getNumber (_cfg >> "fuel") + ([_perks, "extraCan"] call ALife_fnc_perkValue) / 100;
+        ["xp", _unit, "mechanic", 10] call ALife_fnc_skills;
         if (local _target) then { _target setFuel ((fuel _target + _amount) min 1); } else { ["fuel", _target, _amount] remoteExecCall ["ALife_fnc_itemUsed", _target]; };
         _message = format ["Refuelled the %1.", _vehName];
     };

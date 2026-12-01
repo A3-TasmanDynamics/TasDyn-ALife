@@ -8,25 +8,32 @@
     which isn't used up)
     (ALife_fnc_requestRevive).
 
+    CPR is the same action for anyone, no Defibrillator: CfgALife >> cprTime
+    seconds, and the server rolls whether it works (cprChance %, plus the
+    CPR Training perk). The Steady Hands perk makes both faster.
+
     Arguments:
-        ["start", body]
+        ["start", body]   - a medic's Revive (Defibrillator)
+        ["cpr", body]     - CPR (anyone)
 */
 
 params ["_mode", ["_body", objNull]];
 
-if (_mode != "start" || { isNull _body } || { !isNil "ALife_reviving" }) exitWith {};
+if (!(_mode in ["start", "cpr"]) || { isNull _body } || { !isNil "ALife_reviving" }) exitWith {};
+private _cpr = _mode == "cpr";
 
 private _defibs = 0;
 {
     if ((_x select 0) == "defib") then { _defibs = _x select 1; };
 } forEach ((missionNamespace getVariable ["ALife_phone", createHashMap]) getOrDefault ["items", []]);
-if (_defibs < 1) exitWith {
+if (!_cpr && { _defibs < 1 }) exitWith {
     ["You need a Defibrillator. Buy one at the hospital (Medical Supplies).", "warning"] call ALife_fnc_toast;
 };
 
 ALife_reviving = true;
 private _name = _body getVariable ["alife_name", "them"];
-private _duration = getNumber (missionConfigFile >> "CfgALife" >> "reviveTime") max 1;
+private _steady = ([(missionNamespace getVariable ["ALife_phone", createHashMap]) getOrDefault ["perks", []], "steadyHands"] call ALife_fnc_perkValue) / 100;
+private _duration = ((getNumber (missionConfigFile >> "CfgALife" >> (["reviveTime", "cprTime"] select _cpr))) * (1 - _steady)) max 1;
 private _start = getPosATL player;
 private _began = diag_tickTime;
 private _done = false;
@@ -38,7 +45,7 @@ while { true } do {
     private _elapsed = diag_tickTime - _began;
     private _display = uiNamespace getVariable ["ALife_Progress", displayNull];
     if (!isNull _display) then {
-        (_display displayCtrl 9201) ctrlSetText format ["Reviving %1...", _name];
+        (_display displayCtrl 9201) ctrlSetText format [["Reviving %1...", "CPR on %1..."] select _cpr, _name];
         (_display displayCtrl 9202) progressSetPosition (_elapsed / _duration);
     };
 
@@ -58,7 +65,7 @@ if (alive player) then { player switchMove ""; };
 ALife_reviving = nil;
 
 if (_done) then {
-    [player, _body] remoteExec ["ALife_fnc_requestRevive", 2];
+    [player, _body, _cpr] remoteExec ["ALife_fnc_requestRevive", 2];
 } else {
-    ["Revive cancelled.", "warning"] call ALife_fnc_toast;
+    [["Revive cancelled.", "CPR stopped."] select _cpr, "warning"] call ALife_fnc_toast;
 };
