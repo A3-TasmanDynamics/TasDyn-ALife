@@ -19,6 +19,7 @@
 //                               spikes = 1: it pops the tyres of vehicles driving over it
 //                  useTime: seconds with a progress bar (moving cancels). No `use`
 //                  = not usable from the inventory.
+//   illegal     -- 1: against the law to carry (shown in red in the shops and phone)
 //   produce     -- 1: a crop or a farm product (the Fresh Produce perk makes eating /
 //                  drinking it fill you up more)
 //   anim        -- the looped kneeling move played while using it (one the
@@ -101,6 +102,7 @@ class CfgItems
         description = "Opens locked vehicles. Illegal to use.";
         icon = "ui\items\lockpick_ca.paa";
         weight = 1;
+        illegal = 1;
         use = "lockpick"; useTime = 10; chance = 0.35; // used up either way
         anim = "AinvPknlMstpSnonWnonDnon_medic1";
     };
@@ -121,6 +123,7 @@ class CfgItems
         description = "Cuts through the evidence building's door. Used up. Illegal.";
         icon = "ui\items\boltcutter_ca.paa";
         weight = 4;
+        illegal = 1;
     };
     class blastingcharge
     {
@@ -128,6 +131,7 @@ class CfgItems
         description = "Blows the evidence vault room door. Stand well back. Illegal.";
         icon = "ui\items\blastingcharge_ca.paa";
         weight = 5;
+        illegal = 1;
     };
     class keypaddecoder
     {
@@ -135,6 +139,7 @@ class CfgItems
         description = "Reads the evidence vault keypad so you can crack its code. Illegal.";
         icon = "ui\items\keypaddecoder_ca.paa";
         weight = 2;
+        illegal = 1;
     };
     class zipties
     {
