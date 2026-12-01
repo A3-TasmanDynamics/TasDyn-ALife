@@ -31,6 +31,7 @@ class CfgLicences
     class sand    { displayName = "Sand Processing";    price = 14500; payment = "bank"; };
     class diamond { displayName = "Diamond Processing"; price = 35000; payment = "bank"; };
     class cement  { displayName = "Cement Mixing";      price = 6500;  payment = "bank"; };
+    class produce { displayName = "Food Processing";    price = 7500;  payment = "bank"; };  // every farm press
 
     // Police
     class cAir    { displayName = "Police Air Unit"; };

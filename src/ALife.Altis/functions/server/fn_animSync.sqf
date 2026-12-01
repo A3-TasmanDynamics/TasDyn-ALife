@@ -15,7 +15,9 @@ params [["_unit", objNull, [objNull]], ["_move", "", [""]]];
 
 if (!isServer || { isNull _unit } || { !alive _unit }) exitWith {};
 if (isRemoteExecuted && { remoteExecutedOwner != owner _unit }) exitWith {};
-// The surrender exit, standing, and the mining swings (CfgMiningLook >> moves).
-if !(_move in (["AmovPercMstpSsurWnonDnon_AmovPercMstpSnonWnonDnon", "AmovPercMstpSnonWnonDnon"] + getArray (missionConfigFile >> "CfgMiningLook" >> "moves"))) exitWith {};
+// The surrender exit, standing, and the mining / picking moves (CfgGatheringLooks).
+private _allowed = ["AmovPercMstpSsurWnonDnon_AmovPercMstpSnonWnonDnon", "AmovPercMstpSnonWnonDnon"];
+{ _allowed append getArray (_x >> "moves"); } forEach ("true" configClasses (missionConfigFile >> "CfgGatheringLooks"));
+if !(_move in _allowed) exitWith {};
 
 [_unit, _move] remoteExecCall ["ALife_fnc_animApply", -2];

@@ -1,7 +1,9 @@
 /*
-    ALife_fnc_requestGather (server, called by the client: Windows in a mine)
+    ALife_fnc_requestGather (server, called by the client: Windows in a mine
+    or an orchard)
 
-    Mining (CfgResources.hpp >> CfgGathering). One request starts it; the
+    Mining and picking (CfgResources.hpp >> CfgGathering: each place names
+    its verb, look and perks). One request starts it; the
     server then keeps swinging until the player stops (Windows again), walks
     out of the mine, dies, is restrained, drops the tool, or has no room:
 
@@ -44,7 +46,7 @@ if (_unit getVariable ["alife_restrained", false]) exitWith {};
 if (ALife_busy getOrDefault [_uid, false]) exitWith {};
 
 private _fnc_inZone = { [_unit, _cfg, "zones"] call ALife_fnc_atPlace };
-if !(call _fnc_inZone) exitWith { "You're not in a mine." call _fnc_reply; };
+if !(call _fnc_inZone) exitWith { "You're not at a mine or an orchard." call _fnc_reply; };
 
 private _fnc_items = { createHashMapFromArray ((_record getOrDefault [_faction + "_items", []]) select { _x isEqualTypeParams ["", 0] }) };
 private _tool = getText (_cfg >> "tool");
@@ -58,7 +60,9 @@ if !(call _fnc_hasTool) exitWith {
 // find's share by perRank % per rank.
 private _perks = _record getOrDefault ["perks", createHashMap];
 private _rare = getText (_cfg >> "rare");
-private _rareBoost = 1 + ([_perks, "prospector"] call ALife_fnc_perkRank) * getNumber (missionConfigFile >> "CfgPerks" >> "prospector" >> "perRank") / 100;
+// This place's perks (CfgGathering speedPerk / doublePerk / rarePerk).
+private _fnc_perk = { [_perks, getText (_cfg >> _this)] call ALife_fnc_perkValue };
+private _rareBoost = 1 + ("rarePerk" call _fnc_perk) / 100;
 private _weights = [];
 {
     if (_x isEqualTypeParams ["", 0]) then {
@@ -69,9 +73,9 @@ private _weights = [];
 if (_weights isEqualTo []) exitWith {};
 private _keepAll = _mode != "rare" || { _rare == "" };
 
-private _speed = 1 - ([_perks, "quickHands"] call ALife_fnc_perkRank) * getNumber (missionConfigFile >> "CfgPerks" >> "quickHands" >> "perRank") / 100;
+private _speed = 1 - ("speedPerk" call _fnc_perk) / 100;
 private _time = (getNumber (_cfg >> "time") max 1) * (_speed max 0.25);
-private _double = ([_perks, "luckyStrike"] call ALife_fnc_perkRank) * getNumber (missionConfigFile >> "CfgPerks" >> "luckyStrike" >> "perRank") / 100;
+private _double = ("doublePerk" call _fnc_perk) / 100;
 private _carry = [_perks, _unit] call ALife_fnc_carryWeight; // with Strong Back and their backpack
 private _fnc_room = {
     params ["_item"];
@@ -85,10 +89,11 @@ if (_bestRoom < 1) exitWith { "Your pockets are full." call _fnc_reply; };
 ALife_busy set [_uid, true];
 ALife_mining set [_uid, true];
 
-// The look (CfgMiningLook): a tool in the right hand -- made here so every
-// player sees it -- and, with swing moves set, no kneeling work move (the
-// client swings instead: ALife_fnc_resourceProgress).
-private _look = missionConfigFile >> "CfgMiningLook";
+// The look (CfgGatheringLooks, this place's `look`): a tool in the right
+// hand -- made here so every player sees it -- and, with moves set, no
+// kneeling work move (the client plays the moves: ALife_fnc_resourceProgress).
+private _lookName = getText (_cfg >> "look");
+private _look = missionConfigFile >> "CfgGatheringLooks" >> _lookName;
 private _prop = objNull;
 private _toolModel = getText (_look >> "tool");
 if (_toolModel != "") then {
@@ -98,18 +103,19 @@ if (_toolModel != "") then {
     _prop setVectorDirAndUp [getArray (_look >> "vectorDir"), getArray (_look >> "vectorUp")];
 };
 private _anim = ["AinvPknlMstpSnonWnonDnon_medic0", ""] select ((getArray (_look >> "moves")) isNotEqualTo []);
-["mining", true] remoteExecCall ["ALife_fnc_resourceProgress", _owner];
-[format ["Mining at the %1. Press Windows again to stop.", getText (_cfg >> "name")], "info"] call _fnc_reply;
+private _verb = [getText (_cfg >> "verb"), "Mining"] select (getText (_cfg >> "verb") == "");
+["mining", true, _lookName] remoteExecCall ["ALife_fnc_resourceProgress", _owner];
+[format ["%1 at the %2. Press Windows again to stop.", _verb, getText (_cfg >> "name")], "info"] call _fnc_reply;
 
 // The helpers above read _record, _faction, _carry, _tool and _fnc_items:
 // a spawned script only sees what it's given, so they go along too.
-[_unit, _uid, _owner, _cfg, _weights, _rare, _keepAll, _time, _double, _fnc_room, _fnc_inZone, _fnc_hasTool, _fnc_reply, _faction, _record, _carry, _tool, _fnc_items, _prop, _anim] spawn {
-    params ["_unit", "_uid", "_owner", "_cfg", "_weights", "_rare", "_keepAll", "_time", "_double", "_fnc_room", "_fnc_inZone", "_fnc_hasTool", "_fnc_reply", "_faction", "_record", "_carry", "_tool", "_fnc_items", "_prop", "_anim"];
+[_unit, _uid, _owner, _cfg, _weights, _rare, _keepAll, _time, _double, _fnc_room, _fnc_inZone, _fnc_hasTool, _fnc_reply, _faction, _record, _carry, _tool, _fnc_items, _prop, _anim, _verb] spawn {
+    params ["_unit", "_uid", "_owner", "_cfg", "_weights", "_rare", "_keepAll", "_time", "_double", "_fnc_room", "_fnc_inZone", "_fnc_hasTool", "_fnc_reply", "_faction", "_record", "_carry", "_tool", "_fnc_items", "_prop", "_anim", "_verb"];
     private _skill = getText (_cfg >> "skill");
     getArray (_cfg >> "xp") params [["_xpCommon", 1], ["_xpRare", 1]];
     private _found = createHashMap; // item -> how many kept this run
     private _why = "";
-    private _label = format ["Mining at the %1", getText (_cfg >> "name")];
+    private _label = format ["%1 at the %2", _verb, getText (_cfg >> "name")];
 
     while { _why == "" } do {
         ["start", _label, _time, _anim] remoteExecCall ["ALife_fnc_resourceProgress", _owner];
@@ -144,7 +150,7 @@ private _anim = ["AinvPknlMstpSnonWnonDnon_medic0", ""] select ((getArray (_look
         if (_isRare && { _rare != "" }) then {
             [format ["+%1 %2!", _amount, _name], "success"] call _fnc_reply;
         };
-        _label = format ["Mining at the %1 (%2)", getText (_cfg >> "name"),
+        _label = format ["%1 at the %2 (%3)", _verb, getText (_cfg >> "name"),
             ((keys _found) apply { format ["%1 %2", _found get _x, getText (missionConfigFile >> "CfgItems" >> _x >> "displayName")] }) joinString ", "];
         [_unit] call ALife_fnc_requestPhoneData;
     };
@@ -156,12 +162,12 @@ private _anim = ["AinvPknlMstpSnonWnonDnon_medic0", ""] select ((getArray (_look
     private _total = ((keys _found) apply { format ["%1 %2", _found get _x, getText (missionConfigFile >> "CfgItems" >> _x >> "displayName")] }) joinString ", ";
     private _summary = [", nothing kept.", format [": %1.", _total]] select (_total != "");
     private _message = switch (_why) do {
-        case "stopped": { "You stopped mining" };
-        case "moved": { "You left the mine" };
+        case "stopped": { format ["You stopped %1", toLower _verb] };
+        case "moved": { "You left" };
         case "full": { "Your pockets are full" };
         case "tool": { "You don't have your tool any more" };
-        case "save": { "Mining stopped: that didn't save" };
-        default { "Mining stopped" };
+        case "save": { format ["%1 stopped: that didn't save", _verb] };
+        default { format ["%1 stopped", _verb] };
     };
     if (_why != "dead") then { [_message + _summary, ["info", "warning"] select (_why in ["full", "tool", "save"])] call _fnc_reply; };
 };
