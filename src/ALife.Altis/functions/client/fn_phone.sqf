@@ -9,9 +9,9 @@
     (ALife_fnc_phoneData) -- that refreshes the open app.
 
     Apps: Messages, Bank, Inventory, Player ID, Settings, Market (live prices),
-    Wanted (police: the wanted list),
-    Admin (staff); Perks, Gang, Keys
-    and Admin are "coming soon".
+    Wanted (police: the wanted list), Perks (skills and the talent tree:
+    config\CfgSkills.hpp), Admin (staff); Gang, Keys and Admin are
+    "coming soon".
 
     Modes:
         ["open"]                 - open on the home screen
@@ -338,7 +338,17 @@ switch (_mode) do {
                 } forEach [500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 5000, 6000];
                 ALife_phoneFilling = false;
             };
-            case "perks": { ["A talent tree: earn perk points as you play and spend them on perks for your faction -- faster repairs, better prices, quicker revives and more."] call _fnc_comingSoon; };
+            case "perks": {
+                // The talent tree: the skill's level and points, its perks,
+                // the selected perk's details, and Learn.
+                [0, "", 0] call _fnc_label;
+                [1, "", 0.05] call _fnc_label;
+                [IDC_LIST, 0.11, 0.44] call _fnc_place;
+                (_display displayCtrl IDC_LIST) lnbSetColumnsPos [0.04, 0.78];
+                [0, 0.58, 0.28] call _fnc_card;
+                [IDC_INFO, 0.59, 0.26, 0.04, 0.92] call _fnc_place;
+                [0, "Learn", 0.88, 0.075, 0, 1, true] call _fnc_button;
+            };
             case "gang": { ["Create or join a gang, invite members, manage ranks and the gang bank."] call _fnc_comingSoon; };
             case "keys": {
                 // Your vehicles and the ones you have a key to, out in the
@@ -567,6 +577,73 @@ switch (_mode) do {
                 ["select", IDC_LIST, lnbCurSelRow _list] call ALife_fnc_phone;
             };
 
+            case "perks": {
+                // One branch for now (Mining); more skills later get their own.
+                private _skill = "mining";
+                private _scfg = missionConfigFile >> "CfgSkills" >> _skill;
+                private _perks = _data getOrDefault ["perks", []];
+                private _xp = 0;
+                { if (_x isEqualTypeParams ["", 0] && { (_x select 0) == _skill }) then { _xp = _x select 1; }; } forEach (_data getOrDefault ["skills", []]);
+                ([_skill, _xp] call ALife_fnc_skillLevel) params ["_level", "_start", "_next"];
+                private _points = [_skill, _xp, _perks] call ALife_fnc_perkPoints;
+                (_display displayCtrl IDC_LABEL0) ctrlSetText format ["%1  |  LEVEL %2 OF %3", toUpper getText (_scfg >> "name"), _level, getNumber (_scfg >> "maxLevel")];
+                (_display displayCtrl (IDC_LABEL0 + 1)) ctrlSetText format ["%1  |  %2 POINT%3 TO SPEND",
+                    if (_next < 0) then { "TOP LEVEL" } else { format ["%1 / %2 XP", [_xp] call BIS_fnc_numberText, [_next] call BIS_fnc_numberText] },
+                    _points, ["S", ""] select (_points == 1)];
+
+                private _list = _display displayCtrl IDC_LIST;
+                private _keep = lnbCurSelRow _list;
+                ALife_phoneFilling = true;
+                lnbClear _list;
+                private _branch = ("true" configClasses (missionConfigFile >> "CfgPerks")) select { getText (_x >> "skill") == _skill };
+                {
+                    private _rank = [_perks, configName _x] call ALife_fnc_perkRank;
+                    private _max = getNumber (_x >> "maxRank");
+                    getArray (_x >> "requires") params [["_needPerk", ""], ["_needRank", 0]];
+                    private _locked = _needPerk != "" && { ([_perks, _needPerk] call ALife_fnc_perkRank) < _needRank };
+                    private _row = _list lnbAddRow [getText (_x >> "name"), format ["%1 / %2", _rank, _max]];
+                    _list lnbSetData [[_row, 0], configName _x];
+                    private _colour = switch (true) do {
+                        case (_rank >= _max): { [0.29, 0.87, 0.5, 1] };     // maxed: green
+                        case (_locked): { [0.545, 0.596, 0.702, 1] };       // locked: grey
+                        default { [1, 1, 1, 1] };
+                    };
+                    _list lnbSetColor [[_row, 0], _colour];
+                    _list lnbSetColor [[_row, 1], _colour];
+                } forEach _branch;
+                _list lnbSetCurSelRow ((_keep max 0) min (count _branch - 1));
+                ALife_phoneFilling = false;
+
+                // The selected perk: what it does, now and at the next rank.
+                private _row = lnbCurSelRow _list;
+                private _button = _display displayCtrl IDC_BUTTON;
+                if (_row < 0) exitWith { _info ctrlSetStructuredText parseText ""; _button ctrlShow false; };
+                private _perk = _list lnbData [_row, 0];
+                private _cfg = missionConfigFile >> "CfgPerks" >> _perk;
+                private _rank = [_perks, _perk] call ALife_fnc_perkRank;
+                private _max = getNumber (_cfg >> "maxRank");
+                private _per = getNumber (_cfg >> "perRank");
+                private _effect = getText (_cfg >> "effect");
+                getArray (_cfg >> "requires") params [["_needPerk", ""], ["_needRank", 0]];
+                private _locked = _needPerk != "" && { ([_perks, _needPerk] call ALife_fnc_perkRank) < _needRank };
+                private _lines = [format ["<t size='%2' font='RobotoCondensedBold'>%1</t>", getText (_cfg >> "name") call _fnc_safe, 26 call _fnc_px],
+                    format ["<t size='%2' color='#d6dbe2'>%1</t>", getText (_cfg >> "description") call _fnc_safe, 22 call _fnc_px]];
+                if (_rank > 0) then { _lines pushBack format ["<t size='%2' color='#8b98b3'>Now: </t><t size='%2'>%1</t>", ("+" + str (_rank * _per) + _effect) call _fnc_safe, 22 call _fnc_px]; };
+                if (_rank < _max) then { _lines pushBack format ["<t size='%2' color='#8b98b3'>Next rank: </t><t size='%2' color='#4ade80'>%1</t>", ("+" + str ((_rank + 1) * _per) + _effect) call _fnc_safe, 22 call _fnc_px]; };
+                if (_locked) then {
+                    _lines pushBack format ["<t size='%2' color='#fca5a5'>Needs %1 first</t>",
+                        format ["%1 rank %2", getText (missionConfigFile >> "CfgPerks" >> _needPerk >> "name"), _needRank] call _fnc_safe, 22 call _fnc_px];
+                };
+                _info ctrlSetStructuredText parseText (_lines joinString "<br/>");
+                _button ctrlShow true;
+                _button ctrlSetText (switch (true) do {
+                    case (_rank >= _max): { "Maxed" };
+                    case (_locked): { "Locked" };
+                    case (_points < 1): { "No points to spend" };
+                    default { format ["Learn rank %1 (1 point)", _rank + 1] };
+                });
+                _button ctrlEnable (_rank < _max && { !_locked } && { _points > 0 });
+            };
             case "playerid": {
                 private _cop = _data getOrDefault ["copLevel", 0];
                 private _medic = _data getOrDefault ["medicLevel", 0];
@@ -618,6 +695,9 @@ switch (_mode) do {
             ["refresh"] call ALife_fnc_phone;
         };
         if (ALife_phoneApp == "wanted" && { _idc == IDC_LIST }) exitWith { ["refresh"] call ALife_fnc_phone; };
+        if (ALife_phoneApp == "perks" && { _idc == IDC_LIST }) exitWith {
+            if (!(missionNamespace getVariable ["ALife_phoneFilling", false])) then { ["refresh"] call ALife_fnc_phone; };
+        };
         if (ALife_phoneApp == "keys" && { _idc == IDC_LIST }) exitWith {
             if (!(missionNamespace getVariable ["ALife_phoneFilling", false])) then { ["refresh"] call ALife_fnc_phone; };
         };
@@ -662,6 +742,12 @@ switch (_mode) do {
         if (isNull _display) exitWith {};
 
         switch (ALife_phoneApp) do {
+            case "perks": {
+                private _list = _display displayCtrl IDC_LIST;
+                private _row = lnbCurSelRow _list;
+                if (_row < 0) exitWith { ["Pick a perk first.", "warning"] call ALife_fnc_toast; };
+                ["learn", player, _list lnbData [_row, 0]] remoteExecCall ["ALife_fnc_skills", 2];
+            };
             case "keys": {
                 private _list = _display displayCtrl IDC_LIST;
                 private _row = lnbCurSelRow _list;

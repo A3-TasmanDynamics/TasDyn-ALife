@@ -1550,3 +1550,54 @@ bool Database::Locker(const std::string& op, const std::vector<std::string>& arg
     outResponse = "OK";
     return true;
 }
+
+// Skills and perks (player_skills, player_perks) -- the talent tree. The
+// mission decides the rules (CfgSkills / CfgPerks: levels, points, max
+// ranks, requirements); this only stores XP and ranks.
+bool Database::Skills(const std::string& op, const std::vector<std::string>& args, std::string& outResponse,
+                      std::string& outError) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    if (!EnsureConnected()) {
+        outError = "not connected";
+        return false;
+    }
+    if (op == "get") {  // uid
+        const char* params[1] = {args[0].c_str()};
+        return QueryOne(conn_,
+            "SELECT json_build_array("
+            "  COALESCE((SELECT json_agg(json_build_array(s.skill, s.xp) ORDER BY s.skill) FROM player_skills s WHERE s.player_id = p.id), '[]'::json),"
+            "  COALESCE((SELECT json_agg(json_build_array(k.perk, k.rank) ORDER BY k.perk) FROM player_perks k WHERE k.player_id = p.id AND k.rank > 0), '[]'::json)"
+            ")::text FROM players p WHERE p.uid = $1",
+            1, params, outResponse, outError);
+    }
+    if (op == "xp") {  // uid, skill, delta
+        const char* params[3] = {args[0].c_str(), args[1].c_str(), args[2].c_str()};
+        if (!QueryOne(conn_,
+                "INSERT INTO player_skills (player_id, skill, xp) SELECT id, $2, $3::bigint FROM players WHERE uid = $1 "
+                "ON CONFLICT (player_id, skill) DO UPDATE SET xp = player_skills.xp + EXCLUDED.xp, updated_at = now() "
+                "RETURNING xp::text",
+                3, params, outResponse, outError)) {
+            return false;
+        }
+        if (outResponse.empty()) {
+            outError = "no such player";
+            return false;
+        }
+        return true;
+    }
+    // perk: uid, perk, rank
+    const char* params[3] = {args[0].c_str(), args[1].c_str(), args[2].c_str()};
+    std::string count;
+    if (!QueryOne(conn_,
+            "INSERT INTO player_perks (player_id, perk, rank) SELECT id, $2, $3::int FROM players WHERE uid = $1 "
+            "ON CONFLICT (player_id, perk) DO UPDATE SET rank = EXCLUDED.rank, updated_at = now()",
+            3, params, count, outError)) {
+        return false;
+    }
+    if (count == "0") {
+        outError = "no such player";
+        return false;
+    }
+    outResponse = "OK";
+    return true;
+}

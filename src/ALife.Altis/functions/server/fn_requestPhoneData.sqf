@@ -19,6 +19,8 @@ private _record = ALife_sessions getOrDefault [_uid, createHashMap];
 if ((_record getOrDefault ["status", ""]) != "OK") exitWith {};
 
 private _faction = [side group _unit] call ALife_fnc_sideToFaction;
+private _skills = _record getOrDefault ["skills", createHashMap];
+private _perks = _record getOrDefault ["perks", createHashMap];
 
 [
     _faction,
@@ -30,5 +32,7 @@ private _faction = [side group _unit] call ALife_fnc_sideToFaction;
     _record getOrDefault ["staff_rank_key", ""],
     _record getOrDefault ["staff_level", 0],
     (_record getOrDefault [_faction + "_licence", []]) select { _x isEqualType "" },
-    (_record getOrDefault ["staff_perms", []]) select { _x isEqualType "" }
+    (_record getOrDefault ["staff_perms", []]) select { _x isEqualType "" },
+    (keys _skills) apply { [_x, _skills get _x] },   // [[skill, XP], ...]
+    (keys _perks) apply { [_x, _perks get _x] }       // [[perk, rank], ...]
 ] remoteExecCall ["ALife_fnc_phoneData", owner _unit];

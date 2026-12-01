@@ -56,7 +56,7 @@ if (_isLocker) then { _cash = 0; }; // lockers hold items, not money
 if (_unit distance _object > ([4, 8] select _isVehicle)) exitWith { "Get closer." call _fnc_reply; };
 
 private _stock = _container get "items";
-private _carry = getNumber (missionConfigFile >> "CfgALife" >> "carryWeight");
+private _carry = [_record getOrDefault ["perks", createHashMap]] call ALife_fnc_carryWeight; // with Strong Back
 private _fnc_playerWeight = { [_record getOrDefault [_itemsKey, []]] call ALife_fnc_itemsWeight };
 private _fnc_containerWeight = { [(keys _stock) apply { [_x, _stock get _x] }] call ALife_fnc_itemsWeight };
 

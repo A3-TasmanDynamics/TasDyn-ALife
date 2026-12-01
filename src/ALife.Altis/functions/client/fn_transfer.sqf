@@ -41,7 +41,7 @@ private _display = uiNamespace getVariable ["ALife_transferDisplay", displayNull
 private _container = missionNamespace getVariable ["ALife_container", ["", "Ground", "ground", [], 0, 0, 1000]];
 _container params ["_id", "_title", "_kind", "_items", "_cash", "_weight", "_capacity"];
 private _phone = missionNamespace getVariable ["ALife_phone", createHashMap];
-private _carry = getNumber (missionConfigFile >> "CfgALife" >> "carryWeight");
+private _carry = [_phone getOrDefault ["perks", []]] call ALife_fnc_carryWeight; // with Strong Back
 private _fnc_money = { "$" + ([_this] call BIS_fnc_numberText) };
 
 // Fill a list: cash first, then items. Row data = class ("cash" for money), value = how many.

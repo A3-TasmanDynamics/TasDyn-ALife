@@ -161,6 +161,15 @@ public:
     bool Locker(const std::string& op, const std::vector<std::string>& args, std::string& outResponse,
                 std::string& outError);
 
+    // Skills and perks (player_skills, player_perks: the talent tree).
+    //   "get"  [uid]                -> [[[skill, xp], ...], [[perk, rank], ...]] as JSON text
+    //   "xp"   [uid, skill, delta]  -> the skill's new total XP (row created on first XP)
+    //   "perk" [uid, perk, rank]    -> "OK" (sets the perk's rank)
+    // Validation (names, ranges) is done by the caller (HandleSkills); the
+    // rules -- points available, max ranks, requirements -- by the mission.
+    bool Skills(const std::string& op, const std::vector<std::string>& args, std::string& outResponse,
+                std::string& outError);
+
 private:
     PGconn* conn_ = nullptr;
     mutable std::mutex mutex_;
