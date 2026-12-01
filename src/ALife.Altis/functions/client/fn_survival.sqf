@@ -41,9 +41,31 @@ while { true } do {
     // and carry on from there when it's turned off.
     private _god = missionNamespace getVariable ["ALife_adminGod", false];
 
+    // Fitness perks (CfgPerks): Iron Stomach slows food / water loss;
+    // Endurance gives back part of every drop in stamina, Second Wind adds to
+    // every rise -- so it never goes past the game's own maximum.
+    private _perks = (missionNamespace getVariable ["ALife_phone", createHashMap]) getOrDefault ["perks", []];
+    private _stomach = 1 - ([_perks, "ironStomach"] call ALife_fnc_perkValue) / 100;
+    if (_active) then {
+        private _stamina = getStamina player;
+        if (!isNil "ALife_lastStamina") then {
+            private _change = _stamina - ALife_lastStamina;
+            private _endurance = ([_perks, "endurance"] call ALife_fnc_perkValue) / 100;
+            private _secondWind = ([_perks, "secondWind"] call ALife_fnc_perkValue) / 100;
+            private _adjust = if (_change < 0) then { -_change * _endurance } else { _change * _secondWind };
+            if (_adjust > 0) then {
+                _stamina = _stamina + _adjust;
+                player setStamina _stamina;
+            };
+        };
+        ALife_lastStamina = getStamina player;
+    } else {
+        ALife_lastStamina = nil;
+    };
+
     if (_active && { !_god }) then {
-        ALife_food = (ALife_food - _foodRate * _dt) max 0;
-        ALife_water = (ALife_water - _waterRate * _dt) max 0;
+        ALife_food = (ALife_food - _foodRate * _stomach * _dt) max 0;
+        ALife_water = (ALife_water - _waterRate * _stomach * _dt) max 0;
 
         // Empty: health drains (one rate each for food and water).
         private _empty = ([ALife_food, ALife_water] select { _x <= 0 }) apply { _emptyDamage * _dt };

@@ -9,6 +9,7 @@
                   jail), Escort / Stop escorting, Put in vehicle, Strip down
         Everyone: Restrain with Zip Ties; Untie someone zip-tied; Give cash
         Medics:   Revive (a downed player), Heal (a hurt one, uses a Medkit)
+        Anyone:   CPR (a downed player; no Defibrillator, a chance it works)
 
     The server checks everything again (ALife_fnc_personAction,
     ALife_fnc_requestRevive).
@@ -32,8 +33,12 @@ switch (_mode) do {
     case "open": {
         private _options = [];
         if (!alive _target) then {
-            if (_faction == "medic" && { _target getVariable ["alife_downed", false] }) then {
-                _options pushBack ["Revive", { ["start", _this] spawn ALife_fnc_revive; }, _target];
+            if (_target getVariable ["alife_downed", false]) then {
+                if (_faction == "medic") then {
+                    _options pushBack ["Revive", { ["start", _this] spawn ALife_fnc_revive; }, _target];
+                };
+                // CPR: anyone, no Defibrillator, works some of the time.
+                _options pushBack ["CPR", { ["cpr", _this] spawn ALife_fnc_revive; }, _target];
             };
         } else {
             private _restrained = _target getVariable ["alife_restrained", false];

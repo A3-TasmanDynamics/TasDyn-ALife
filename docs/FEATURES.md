@@ -48,8 +48,8 @@ column, *In progress* is **In progress**, *Ideas* is **To do**. Update both when
 - Mining: one mine of each kind, mining keeps going until you stop, and each swing finds
   something at random (a Diamond Mine is mostly stone with the odd diamond). Keep everything or only
   the rare find.
-- Mining skill and talent tree: Mining XP and levels (up to 15), with points for Prospector,
-  Quick Hands, Lucky Strike and Strong Back on the phone's Perks app.
+- Skills and talent tree (phone > Perks): Mining, Processing, Mechanic, Medical and Fitness, each
+  levelled by doing it, with three or four perks per branch.
 - Processing oil, copper, iron, salt, sand into glass, diamonds, rock into cement, sold at the
   resource trader.
 - Licences: driver, truck, pilot, boat, dive, gun, hunting, home, rebel, and one per processing
@@ -83,6 +83,7 @@ column, *In progress* is **In progress**, *Ideas* is **To do**. Update both when
 
 **EMS**
 - Revive with a defibrillator, and a death screen while you wait.
+- CPR for anyone: no defibrillator, a chance to bring a downed player back.
 - Lights and sirens; personal lockers; medical market, equipment, clothing, vehicles and air.
 
 **Staff tools in game**
@@ -149,8 +150,7 @@ column, *In progress* is **In progress**, *Ideas* is **To do**. Update both when
 - **Gangs**: managed on the website (invite, ranks, remove), with gang leaderboards and an admin
   board, but creating, leaving and disbanding a gang in game isn't built yet.
 - **Phone apps**: Gang, Keys and Admin show as "coming soon".
-- **More skills**: the talent tree is built to take more branches (processing, driving, police,
-  EMS); only Mining exists so far.
+- **More skills**: the talent tree takes more branches easily (driving, police, crime, ...).
 - **Live map terrain**: the export script is ready (`feat/map-export`); waiting on an export from
   the game to draw the map tiles.
 - **Website speed**: compressing pages and caching files properly (started on `feat/speed`).

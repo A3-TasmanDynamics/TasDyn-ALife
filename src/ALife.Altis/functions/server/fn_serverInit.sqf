@@ -129,6 +129,7 @@ addMissionEventHandler ["EntityRespawned", {
             // Current market prices (saved across restarts) before anyone can shop.
             ["init"] call ALife_fnc_market;
             ["loop"] call ALife_fnc_jail; // releases prisoners when their time's up
+            ["fitnessLoop"] call ALife_fnc_skills; // Fitness XP for distance on foot
             // Vehicles left out in the world when the server went down are
             // back in their owners' garages (with what was last saved).
             diag_log format ["[ALife] vehicles back in the garage: %1", ["vehicle", ["reset"]] call ALife_fnc_extension];

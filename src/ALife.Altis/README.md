@@ -143,11 +143,21 @@ Set in `config\CfgResources.hpp` (mines) and `config\CfgSkills.hpp` (skills and 
 - **The look** (`CfgMiningLook` in the same file): an axe in your right hand -- vanilla Arma has no
   pickaxe model -- and a forehand / backhand swing (`Acts_Executioner_*`), synced to everyone; your
   weapon is put away first. The tool's position in the hand, the model and the moves are all config.
-- **Skills and perks** (phone > Perks): every swing earns Mining XP, more for the rare find. Each
-  Mining level (up to 15) gives a point to spend: Prospector (rare find more likely), Quick Hands
-  (faster), Lucky Strike (double finds; needs Prospector 2) and Strong Back (carry more; needs
-  Quick Hands 1). Saved in `player_skills` / `player_perks` (the extension's `skills` command);
-  the server checks every rule.
+- **Skills and perks** (phone > Perks, pick a branch at the top): every skill levels up as you do it,
+  and each level gives a point for that branch (`config\CfgSkills.hpp`):
+
+  | Branch | XP from | Perks |
+  |---|---|---|
+  | Mining (15 levels) | every swing, more for the rare find | Prospector, Quick Hands, Lucky Strike, Strong Back |
+  | Processing (10) | each batch processed | Efficient Worker (faster), Haggler (lower fee without a licence), Refiner (bonus unit) |
+  | Mechanic (10) | repairs and refuels | Quick Fix (faster), Thrifty (keep the toolkit), Extra Can (more fuel) |
+  | Medical (10) | first aid, treating, CPR, revives | Field Medic (heal more), Steady Hands (faster revive / CPR), CPR Training |
+  | Fitness (10) | distance on foot (server-checked) | Endurance, Iron Stomach (slower food / water loss), Second Wind |
+
+  Saved in `player_skills` / `player_perks` (the extension's `skills` command); the server checks every
+  rule.
+- **CPR**: anyone can do CPR on a downed player (Windows on them): `cprTime` (15 s), no Defibrillator,
+  and it works `cprChance` (20%) of the time plus CPR Training. Medics still have the sure-fire Revive.
 - **Process**: look at the worker at a processor and press Windows. The server puts a worker
   (`CfgProcessing >> npcClass`) at each `process_*` point marker, facing the marker's direction.
   Everything you carry for it is processed in one go. Free with the processing licence; without it, a

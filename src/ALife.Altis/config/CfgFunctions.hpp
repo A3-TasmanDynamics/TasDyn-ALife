@@ -138,6 +138,7 @@ class CfgFunctions
             class itemsWeight {};     // weight of a list of items
             class skillLevel {};      // a skill's level from its XP (CfgSkills)
             class perkRank {};        // a player's rank in one perk
+            class perkValue {};       // a perk's total effect (rank x perRank)
             class perkPoints {};      // talent points left in a skill's branch
             class carryWeight {};     // how much a player can carry (with Strong Back)
             class isAtm {};           // is this object an ATM (any on the map)

@@ -213,6 +213,7 @@ switch (_action) do {
         if (!([_uid, "medic", "medkit", -1] call ALife_fnc_itemsChange)) exitWith { "You need a Medkit." call _fnc_reply; };
         ["heal", _target, 1, false] remoteExecCall ["ALife_fnc_itemUsed", owner _target];
         diag_log format ["[ALife] %1 healed %2 with a medkit", _uid, getPlayerUID _target];
+        ["xp", _unit, "medical", 15] call ALife_fnc_skills;
         [format ["You treated %1.", _them], "success"] call _fnc_reply;
         [_target, format ["%1 treated your wounds.", _me], "success"] call _fnc_tell;
         [_unit] call ALife_fnc_requestPhoneData;
