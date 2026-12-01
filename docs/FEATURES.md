@@ -40,12 +40,17 @@ column, *In progress* is **In progress**, *Ideas* is **To do**. Update both when
 - Virtual inventory with weight, giving items, dropping gear, bags and containers.
 
 **Phone** (Y)
-- Messages, Bank, Inventory, Player ID, Settings (wallpapers), Market (live prices), and Wanted
-  for police.
+- Messages, Bank, Inventory, Player ID, Settings (wallpapers), Market (live prices), Perks (the
+  talent tree), and Wanted for police.
 
 **Civilian work**
-- Gathering and processing: oil, copper, iron, salt, sand into glass, diamonds, rock into cement,
-  sold at the resource trader.
+- Mining: several mines per material, mining keeps going until you stop, and each swing finds
+  something at random (a Diamond Mine is mostly stone with the odd diamond). Keep everything or only
+  the rare find.
+- Mining skill and talent tree: Mining XP and levels (up to 15), with points for Prospector,
+  Quick Hands, Lucky Strike and Strong Back on the phone's Perks app.
+- Processing oil, copper, iron, salt, sand into glass, diamonds, rock into cement, sold at the
+  resource trader.
 - Licences: driver, truck, pilot, boat, dive, gun, hunting, home, rebel, and one per processing
   route.
 
@@ -142,7 +147,11 @@ column, *In progress* is **In progress**, *Ideas* is **To do**. Update both when
   owning a house in game isn't built yet.
 - **Gangs**: managed on the website (invite, ranks, remove), with gang leaderboards and an admin
   board, but creating, leaving and disbanding a gang in game isn't built yet.
-- **Phone apps**: Perks, Gang, Keys and Admin show as "coming soon".
+- **Phone apps**: Gang, Keys and Admin show as "coming soon".
+- **More mines on the map**: the config has extra mine slots (`mine_copper_2`, `mine_diamond_2`, ...)
+  waiting for markers in Eden.
+- **More skills**: the talent tree is built to take more branches (processing, driving, police,
+  EMS); only Mining exists so far.
 - **Live map terrain**: the export script is ready (`feat/map-export`); waiting on an export from
   the game to draw the map tiles.
 - **Website speed**: compressing pages and caching files properly (started on `feat/speed`).

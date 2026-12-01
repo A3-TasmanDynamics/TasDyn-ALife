@@ -1,20 +1,26 @@
 /*
-    ALife_fnc_requestGather (server, called by the client: Windows in a
-    gathering area)
+    ALife_fnc_requestGather (server, called by the client: Windows in a mine)
 
-    Gathers a resource (CfgResources.hpp >> CfgGathering). Checked here:
-    that the player is inside one of its area markers, has the tool, isn't
-    already busy, and has room to carry some. The server then times it
-    (`time` seconds, the player sees a progress bar: ALife_fnc_resourceProgress),
-    checks again that they're still there and alive, and gives them
-    amount[] (as much as fits).
+    Mining (CfgResources.hpp >> CfgGathering). One request starts it; the
+    server then keeps swinging until the player stops (Windows again), walks
+    out of the mine, dies, is restrained, drops the tool, or has no room:
+
+      - every swing takes the mine's `time` (less with Quick Hands); the
+        player sees a progress bar (ALife_fnc_resourceProgress);
+      - it finds ONE thing, picked from finds[] by chance -- the rare find
+        more often with Prospector -- and sometimes two (Lucky Strike);
+      - "rare" mode keeps only the rare find and leaves the rest;
+      - every swing earns skill XP (ALife_fnc_skills "xp"): more for the
+        rare find.
 
     Arguments:
         0: OBJECT - the player's unit
-        1: STRING - CfgGathering class
+        1: STRING - CfgGathering class ("" when stopping)
+        2: STRING - "all" (keep everything), "rare" (only the rare find),
+                    or "stop"
 */
 
-params [["_unit", objNull, [objNull]], ["_resource", "", [""]]];
+params [["_unit", objNull, [objNull]], ["_resource", "", [""]], ["_mode", "all", [""]]];
 
 if (!isServer || { isNull _unit }) exitWith {};
 if (isRemoteExecuted && { remoteExecutedOwner != owner _unit }) exitWith {};
@@ -22,47 +28,125 @@ if (isRemoteExecuted && { remoteExecutedOwner != owner _unit }) exitWith {};
 private _owner = owner _unit;
 private _fnc_reply = { (if (_this isEqualType []) then { _this } else { [_this, "warning"] }) remoteExecCall ["ALife_fnc_notify", _owner]; };
 private _uid = getPlayerUID _unit;
+if (isNil "ALife_busy") then { ALife_busy = createHashMap; };     // uid -> true while gathering / processing
+if (isNil "ALife_mining") then { ALife_mining = createHashMap; }; // uid -> false once they ask to stop
+
+if (_mode == "stop") exitWith {
+    if (_uid in ALife_mining) then { ALife_mining set [_uid, false]; };
+};
+
 private _record = ALife_sessions getOrDefault [_uid, createHashMap];
 private _faction = _unit getVariable ["alife_faction", ""];
 private _cfg = missionConfigFile >> "CfgGathering" >> _resource;
 
 if ((_record getOrDefault ["status", ""]) != "OK" || { !alive _unit } || { _faction == "" } || { !isClass _cfg }) exitWith {};
 if (_unit getVariable ["alife_restrained", false]) exitWith {};
-if (isNil "ALife_busy") then { ALife_busy = createHashMap; }; // uid -> true while gathering / processing
 if (ALife_busy getOrDefault [_uid, false]) exitWith {};
 
 private _fnc_inZone = { [_unit, _cfg, "zones"] call ALife_fnc_atPlace };
-if !(call _fnc_inZone) exitWith { "You're not in a gathering area for that." call _fnc_reply; };
+if !(call _fnc_inZone) exitWith { "You're not in a mine." call _fnc_reply; };
 
-private _items = createHashMapFromArray ((_record getOrDefault [_faction + "_items", []]) select { _x isEqualTypeParams ["", 0] });
+private _fnc_items = { createHashMapFromArray ((_record getOrDefault [_faction + "_items", []]) select { _x isEqualTypeParams ["", 0] }) };
 private _tool = getText (_cfg >> "tool");
-if (_tool != "" && { (_items getOrDefault [_tool, 0]) < 1 }) exitWith {
+private _fnc_hasTool = { _tool == "" || { ((call _fnc_items) getOrDefault [_tool, 0]) > 0 } };
+if !(call _fnc_hasTool) exitWith {
     format ["You need a %1.", getText (missionConfigFile >> "CfgItems" >> _tool >> "displayName")] call _fnc_reply;
 };
 
-private _item = getText (_cfg >> "item");
-private _weight = getNumber (missionConfigFile >> "CfgItems" >> _item >> "weight") max 1;
-private _room = {
-    private _carried = [(_record getOrDefault [_faction + "_items", []]) select { _x isEqualTypeParams ["", 0] }] call ALife_fnc_itemsWeight;
-    floor ((getNumber (missionConfigFile >> "CfgALife" >> "carryWeight") - _carried) / _weight)
-};
-if ((call _room) < 1) exitWith { "Your inventory is full." call _fnc_reply; };
-
-private _time = getNumber (_cfg >> "time") max 1;
-ALife_busy set [_uid, true];
-["start", format ["Gathering %1...", getText (_cfg >> "name")], _time, "AinvPknlMstpSnonWnonDnon_medic0"] remoteExecCall ["ALife_fnc_resourceProgress", _owner];
-
-[_unit, _uid, _faction, _record, _cfg, _item, _weight, _time, _room, _fnc_inZone, _fnc_reply, _owner] spawn {
-    params ["_unit", "_uid", "_faction", "_record", "_cfg", "_item", "_weight", "_time", "_room", "_fnc_inZone", "_fnc_reply", "_owner"];
-    sleep _time;
-    ALife_busy deleteAt _uid;
-    if (isNull _unit || { !alive _unit } || { _unit getVariable ["alife_restrained", false] } || { !(call _fnc_inZone) }) exitWith {
-        "Gathering stopped: you moved away." call _fnc_reply;
+// What each swing can find, as weights for selectRandomWeighted (a flat
+// [item, weight, item, weight, ...] list). Prospector raises the rare
+// find's share by perRank % per rank.
+private _perks = _record getOrDefault ["perks", createHashMap];
+private _rare = getText (_cfg >> "rare");
+private _rareBoost = 1 + ([_perks, "prospector"] call ALife_fnc_perkRank) * getNumber (missionConfigFile >> "CfgPerks" >> "prospector" >> "perRank") / 100;
+private _weights = [];
+{
+    if (_x isEqualTypeParams ["", 0]) then {
+        _x params ["_item", "_chance"];
+        _weights append [_item, [_chance, _chance * _rareBoost] select (_item == _rare)];
     };
-    getArray (_cfg >> "amount") params [["_min", 1], ["_max", 1]];
-    private _amount = ((_min + floor random (_max - _min + 1)) min (call _room));
-    if (_amount < 1) exitWith { "Your inventory is full." call _fnc_reply; };
-    if (!([_uid, _faction, _item, _amount] call ALife_fnc_itemsChange)) exitWith { "That didn't save. Try again." call _fnc_reply; };
-    [format ["+%1 %2", _amount, getText (missionConfigFile >> "CfgItems" >> _item >> "displayName")], "success"] call _fnc_reply;
-    [_unit] call ALife_fnc_requestPhoneData;
+} forEach getArray (_cfg >> "finds");
+if (_weights isEqualTo []) exitWith {};
+private _keepAll = _mode != "rare" || { _rare == "" };
+
+private _speed = 1 - ([_perks, "quickHands"] call ALife_fnc_perkRank) * getNumber (missionConfigFile >> "CfgPerks" >> "quickHands" >> "perRank") / 100;
+private _time = (getNumber (_cfg >> "time") max 1) * (_speed max 0.25);
+private _double = ([_perks, "luckyStrike"] call ALife_fnc_perkRank) * getNumber (missionConfigFile >> "CfgPerks" >> "luckyStrike" >> "perRank") / 100;
+private _carry = [_perks] call ALife_fnc_carryWeight;
+private _fnc_room = {
+    params ["_item"];
+    private _carried = [(_record getOrDefault [_faction + "_items", []]) select { _x isEqualTypeParams ["", 0] }] call ALife_fnc_itemsWeight;
+    floor ((_carry - _carried) / (getNumber (missionConfigFile >> "CfgItems" >> _item >> "weight") max 1))
+};
+// Room for at least one of something it can keep.
+private _bestRoom = selectMax ((_weights select { _x isEqualType "" && { _keepAll || { _x == _rare } } }) apply { [_x] call _fnc_room });
+if (_bestRoom < 1) exitWith { "Your pockets are full." call _fnc_reply; };
+
+ALife_busy set [_uid, true];
+ALife_mining set [_uid, true];
+["mining", true] remoteExecCall ["ALife_fnc_resourceProgress", _owner];
+[format ["Mining at the %1. Press Windows again to stop.", getText (_cfg >> "name")], "info"] call _fnc_reply;
+
+// The helpers above read _record, _faction, _carry, _tool and _fnc_items:
+// a spawned script only sees what it's given, so they go along too.
+[_unit, _uid, _owner, _cfg, _weights, _rare, _keepAll, _time, _double, _fnc_room, _fnc_inZone, _fnc_hasTool, _fnc_reply, _faction, _record, _carry, _tool, _fnc_items] spawn {
+    params ["_unit", "_uid", "_owner", "_cfg", "_weights", "_rare", "_keepAll", "_time", "_double", "_fnc_room", "_fnc_inZone", "_fnc_hasTool", "_fnc_reply", "_faction", "_record", "_carry", "_tool", "_fnc_items"];
+    private _skill = getText (_cfg >> "skill");
+    getArray (_cfg >> "xp") params [["_xpCommon", 1], ["_xpRare", 1]];
+    private _found = createHashMap; // item -> how many kept this run
+    private _why = "";
+    private _label = format ["Mining at the %1", getText (_cfg >> "name")];
+
+    while { _why == "" } do {
+        ["start", _label, _time, "AinvPknlMstpSnonWnonDnon_medic0"] remoteExecCall ["ALife_fnc_resourceProgress", _owner];
+        // Wait out the swing in small steps, so "stop" or walking off ends it now.
+        private _end = time + _time;
+        while { time < _end && { _why == "" } } do {
+            sleep 0.25;
+            _why = switch (true) do {
+                case (!(ALife_mining getOrDefault [_uid, false])): { "stopped" };
+                case (isNull _unit || { !alive _unit }): { "dead" };
+                case (_unit getVariable ["alife_restrained", false]): { "restrained" };
+                case (!(call _fnc_inZone)): { "moved" };
+                default { "" };
+            };
+        };
+        if (_why != "") then { break; };
+        if !(call _fnc_hasTool) then { _why = "tool"; break; };
+
+        private _item = selectRandomWeighted _weights;
+        private _isRare = _item == _rare;
+        private _amount = [1, 2] select (random 1 < _double);
+
+        // Skill XP for every swing, more for the rare find.
+        if (_skill != "") then { ["xp", _unit, _skill, [_xpCommon, _xpRare] select _isRare] call ALife_fnc_skills; };
+
+        if (!_keepAll && { !_isRare }) then { continue; }; // left on the ground
+        _amount = _amount min ([_item] call _fnc_room);
+        if (_amount < 1) then { _why = "full"; break; };
+        if !([_uid, _faction, _item, _amount] call ALife_fnc_itemsChange) then { _why = "save"; break; };
+        _found set [_item, (_found getOrDefault [_item, 0]) + _amount];
+        private _name = getText (missionConfigFile >> "CfgItems" >> _item >> "displayName");
+        if (_isRare && { _rare != "" }) then {
+            [format ["+%1 %2!", _amount, _name], "success"] call _fnc_reply;
+        };
+        _label = format ["Mining at the %1 (%2)", getText (_cfg >> "name"),
+            ((keys _found) apply { format ["%1 %2", _found get _x, getText (missionConfigFile >> "CfgItems" >> _x >> "displayName")] }) joinString ", "];
+        [_unit] call ALife_fnc_requestPhoneData;
+    };
+
+    ALife_busy deleteAt _uid;
+    ALife_mining deleteAt _uid;
+    ["mining", false] remoteExecCall ["ALife_fnc_resourceProgress", _owner];
+    private _total = ((keys _found) apply { format ["%1 %2", _found get _x, getText (missionConfigFile >> "CfgItems" >> _x >> "displayName")] }) joinString ", ";
+    private _summary = [", nothing kept.", format [": %1.", _total]] select (_total != "");
+    private _message = switch (_why) do {
+        case "stopped": { "You stopped mining" };
+        case "moved": { "You left the mine" };
+        case "full": { "Your pockets are full" };
+        case "tool": { "You don't have your tool any more" };
+        case "save": { "Mining stopped: that didn't save" };
+        default { "Mining stopped" };
+    };
+    if (_why != "dead") then { [_message + _summary, ["info", "warning"] select (_why in ["full", "tool", "save"])] call _fnc_reply; };
 };

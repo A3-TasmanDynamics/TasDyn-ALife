@@ -462,6 +462,50 @@ std::string HandleLocker(Database& db, const std::vector<std::string>& args) {
     return "ERROR:unknown locker op";
 }
 
+// A skill or perk name: a letter, then letters / digits / underscores, at
+// most 32 (skills lowercase only, like the database CHECKs).
+bool IsSkillName(const std::string& s, bool allowUpper) {
+    if (s.empty() || s.size() > 32 || !(s[0] >= 'a' && s[0] <= 'z')) return false;
+    for (char c : s) {
+        bool ok = (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_' || (allowUpper && c >= 'A' && c <= 'Z');
+        if (!ok) return false;
+    }
+    return true;
+}
+
+// A whole number in [lo, hi], digits only.
+bool IsIntIn(const std::string& s, long lo, long hi) {
+    if (s.empty() || s.size() > 7) return false;
+    for (char c : s) {
+        if (c < '0' || c > '9') return false;
+    }
+    long v = std::stol(s);
+    return v >= lo && v <= hi;
+}
+
+std::string HandleSkills(Database& db, const std::vector<std::string>& args) {
+    if (args.size() < 2) return "ERROR:expected [op, uid, ...]";
+    const std::string& op = args[0];
+    if (!IsSteam64(args[1])) return "ERROR:invalid uid";
+    std::vector<std::string> rest(args.begin() + 1, args.end());
+    std::string out, error;
+    if (op == "get") {
+        if (!db.Skills("get", rest, out, error)) return "ERROR:" + error;
+        return "OK:" + (out.empty() ? std::string("[[],[]]") : out);
+    }
+    if (op == "xp") {
+        if (args.size() != 4 || !IsSkillName(args[2], false) || !IsIntIn(args[3], 1, 100000)) return "ERROR:expected [xp, uid, skill, 1-100000]";
+        if (!db.Skills("xp", rest, out, error)) return "ERROR:" + error;
+        return "OK:" + out;
+    }
+    if (op == "perk") {
+        if (args.size() != 4 || !IsSkillName(args[2], true) || !IsIntIn(args[3], 0, 20)) return "ERROR:expected [perk, uid, perk, 0-20]";
+        if (!db.Skills("perk", rest, out, error)) return "ERROR:" + error;
+        return "OK";
+    }
+    return "ERROR:unknown skills op";
+}
+
 }  // namespace
 
 std::string UnwrapArmaString(const std::string& arg) {
@@ -503,6 +547,7 @@ std::string DispatchCommand(Database& db, const std::string& command,
     if (command == "wanted") return HandleWanted(db, args);
     if (command == "locker") return HandleLocker(db, args);
     if (command == "evidence") return HandleEvidence(db, args);
+    if (command == "skills") return HandleSkills(db, args);
 
     return "ERROR:unknown command";
 }

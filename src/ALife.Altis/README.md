@@ -129,12 +129,21 @@ buttons ($100 / $500 / $1,000 / $5,000), **Deposit**, **Withdraw**, **Deposit al
   `bank_transactions` ledger); cash uses the `*_cash` delta save. Nobody starts with money yet —
   staff can add some on the website (player profile → bank adjustment).
 
-## Gathering, processing and selling (Windows key)
+## Mining, processing and selling (Windows key)
 
-Set in `config\CfgResources.hpp`; items in `CfgItems`, prices in `CfgMarket`.
+Set in `config\CfgResources.hpp` (mines) and `config\CfgSkills.hpp` (skills and perks); items in
+`CfgItems`, prices in `CfgMarket`.
 
-- **Gather**: press Windows inside a gathering area (needs a Pickaxe). The server times it, checks
-  you're still there, and gives what fits your carry weight.
+- **Mine**: press Windows inside a mine (needs a Pickaxe) and you keep mining until you press it
+  again, walk out, or your pockets are full. Each swing finds one thing, picked at random by its
+  chance in `finds[]`: a Diamond Mine is 96% stone and 4% diamond, so 30 minutes gives about 12
+  diamonds, sometimes 8, sometimes 16. Where a mine has more than one find you choose: keep
+  everything, or only the rare find (the rest is left behind).
+- **Skills and perks** (phone > Perks): every swing earns Mining XP, more for the rare find. Each
+  Mining level (up to 15) gives a point to spend: Prospector (rare find more likely), Quick Hands
+  (faster), Lucky Strike (double finds; needs Prospector 2) and Strong Back (carry more; needs
+  Quick Hands 1). Saved in `player_skills` / `player_perks` (the extension's `skills` command);
+  the server checks every rule.
 - **Process**: look at the worker at a processor and press Windows. The server puts a worker
   (`CfgProcessing >> npcClass`) at each `process_*` point marker, facing the marker's direction.
   Everything you carry for it is processed in one go. Free with the processing licence; without it, a
@@ -143,18 +152,19 @@ Set in `config\CfgResources.hpp`; items in `CfgItems`, prices in `CfgMarket`.
   `npcs[]`) and press Windows. It buys raw and processed resources at the market's sell price, which
   drops as people sell and recovers over time.
 
-Shop NPCs and workers stand still and can't be hurt. Markers in Eden (gathering: area markers --
-ellipse or rectangle; processors: point markers):
+Shop NPCs and workers stand still and can't be hurt. Markers in Eden (mines: area markers --
+ellipse or rectangle; processors: point markers). Mines marked *(to place)* are in the config but not
+on the map yet: drop an area marker with that name in Eden and it works.
 
-| Resource | Gather | Process into | Processor |
-|---|---|---|---|
-| Oil | `mine_oil` | Refined Oil | `process_oil` |
-| Copper | `mine_copper` | Copper Bar | `process_copper` |
-| Iron | `mine_iron` | Iron Bar | `process_iron` |
-| Salt | `mine_salt` | Refined Salt | `process_salt` |
-| Sand | `mine_sand` | Glass | `process_glass` |
-| Diamond | `mine_diamond` | Cut Diamond | `process_diamond` |
-| Rock | `mine_rock` | Cement | `process_cement` |
+| Mine | Finds | Markers | Process into | Processor |
+|---|---|---|---|---|
+| Oil Field | oil | `mine_oil`, `mine_oil_2` *(to place)* | Refined Oil | `process_oil` |
+| Copper Mine | copper 60%, stone 40% | `mine_copper`, `mine_copper_2`, `mine_copper_3` *(to place)* | Copper Bar | `process_copper` |
+| Iron Mine | iron 60%, stone 40% | `mine_iron`, `mine_iron_2`, `mine_iron_3` *(to place)* | Iron Bar | `process_iron` |
+| Salt Flats | salt 80%, sand 20% | `mine_salt`, `mine_salt_2` *(to place)* | Refined Salt | `process_salt` |
+| Sand Pit | sand | `mine_sand`, `mine_sand_2` *(to place)* | Glass | `process_glass` |
+| Diamond Mine | diamond 4%, stone 96% | `mine_diamond`, `mine_diamond_2` *(to place)* | Cut Diamond | `process_diamond` |
+| Stone Quarry | stone | `mine_rock`, `mine_rock_2` *(to place)* | Cement | `process_cement` |
 
 More spots for one resource: add markers to its `zones[]` / `markers[]`; more traders: add units to
 `npcs[]`.

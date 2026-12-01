@@ -44,7 +44,8 @@ class CfgFunctions
             class adminAction {};    // client -> server: the admin menu (checked against website permissions)
             class gameCommands {};   // the website's admin panel -> players in game (message, warn, kick, announce)
             class shopSell {};       // client -> server: sell to a trader
-            class requestGather {};  // client -> server: gather a resource (timed)
+            class requestGather {};  // client -> server: start / stop mining (keeps swinging)
+            class skills {};         // skills XP and the talent tree (load, xp, learn)
             class requestProcess {}; // client -> server: process resources (timed)
             class buyLicence {};     // client -> server: buy a processing licence at its processor
             class garage {};         // client -> server: the garage (list / take out / store)
@@ -135,6 +136,10 @@ class CfgFunctions
             class parsePosition {};   // stored DB position -> [x,y,z]
             class killInfo {};        // killer name, weapon, distance
             class itemsWeight {};     // weight of a list of items
+            class skillLevel {};      // a skill's level from its XP (CfgSkills)
+            class perkRank {};        // a player's rank in one perk
+            class perkPoints {};      // talent points left in a skill's branch
+            class carryWeight {};     // how much a player can carry (with Strong Back)
             class isAtm {};           // is this object an ATM (any on the map)
             class shopAccess {};      // licence / rank a shop or shop entry needs
             class marketPrice {};     // what a market item costs right now

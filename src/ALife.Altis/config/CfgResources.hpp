@@ -7,7 +7,7 @@
 // just means that spot doesn't exist yet. Add more spots for one resource by
 // listing more markers.
 //
-// Press Windows inside a gathering area to gather (a pickaxe for mining).
+// Press Windows inside a mine to start mining (a pickaxe); press it again to stop.
 // Processing is done by an NPC: the server puts a worker (npcClass) at each
 // processor marker, facing the marker's direction; look at them and press
 // Windows to process. The server times both and checks again
@@ -15,19 +15,65 @@
 
 class CfgGathering
 {
-    //   name      -- shown while gathering ("Mining copper...")
-    //   item      -- CfgItems class you get
-    //   amount[]  -- {min, max} per gather (what fits your carry weight)
-    //   time      -- seconds per gather
-    //   tool      -- CfgItems class needed ("" = none)
-    //   zones[]   -- area markers it can be gathered in
-    class oil     { name = "oil";      item = "oil_raw";     amount[] = { 1, 2 }; time = 5; tool = "pickaxe"; zones[] = { "mine_oil" }; };
-    class copper  { name = "copper";   item = "copper_ore";  amount[] = { 1, 3 }; time = 4; tool = "pickaxe"; zones[] = { "mine_copper" }; };
-    class iron    { name = "iron";     item = "iron_ore";    amount[] = { 1, 3 }; time = 4; tool = "pickaxe"; zones[] = { "mine_iron" }; };
-    class salt    { name = "salt";     item = "salt_raw";    amount[] = { 1, 3 }; time = 3; tool = "pickaxe"; zones[] = { "mine_salt" }; };
-    class sand    { name = "sand";     item = "sand";        amount[] = { 1, 3 }; time = 3; tool = "pickaxe"; zones[] = { "mine_sand" }; };
-    class diamond { name = "diamonds"; item = "diamond_raw"; amount[] = { 1, 1 }; time = 6; tool = "pickaxe"; zones[] = { "mine_diamond" }; };
-    class rock    { name = "rock";     item = "rock";        amount[] = { 1, 2 }; time = 4; tool = "pickaxe"; zones[] = { "mine_rock" }; };
+    // Mines. Look at nothing and press Windows inside one to start mining;
+    // you keep swinging until you press Windows again, walk out, or your
+    // pockets are full. Each swing finds ONE thing, picked at random from
+    // finds[] by its chance -- so a diamond mine mostly gives stone, and
+    // the odd diamond. In a mine with more than one find you choose to keep
+    // everything or only the rare find (the rest is left on the ground).
+    //
+    //   name     -- the mine, shown while mining ("Mining at the Diamond Mine")
+    //   tool     -- CfgItems class needed ("" = none)
+    //   time     -- seconds per swing (Quick Hands makes it faster)
+    //   skill    -- CfgSkills class that earns XP here
+    //   finds[]  -- {{item, chance %}, ...}; chances add up to 100
+    //   rare     -- the valuable find ("" = none): Prospector makes it likelier
+    //   xp[]     -- {XP for a common find, XP for the rare find}
+    //   zones[]  -- area markers (ellipse / rectangle). List as many as you
+    //               like: markers not placed in Eden yet are skipped.
+    class rock
+    {
+        name = "Stone Quarry"; tool = "pickaxe"; time = 4; skill = "mining";
+        finds[] = { { "rock", 100 } }; rare = ""; xp[] = { 3, 3 };
+        zones[] = { "mine_rock", "mine_rock_2" };
+    };
+    class sand
+    {
+        name = "Sand Pit"; tool = "pickaxe"; time = 3; skill = "mining";
+        finds[] = { { "sand", 100 } }; rare = ""; xp[] = { 2, 2 };
+        zones[] = { "mine_sand", "mine_sand_2" };
+    };
+    class oil
+    {
+        name = "Oil Field"; tool = "pickaxe"; time = 5; skill = "mining";
+        finds[] = { { "oil_raw", 100 } }; rare = ""; xp[] = { 4, 4 };
+        zones[] = { "mine_oil", "mine_oil_2" };
+    };
+    class salt
+    {
+        name = "Salt Flats"; tool = "pickaxe"; time = 3; skill = "mining";
+        finds[] = { { "salt_raw", 80 }, { "sand", 20 } }; rare = "salt_raw"; xp[] = { 2, 4 };
+        zones[] = { "mine_salt", "mine_salt_2" };
+    };
+    class copper
+    {
+        name = "Copper Mine"; tool = "pickaxe"; time = 4; skill = "mining";
+        finds[] = { { "copper_ore", 60 }, { "rock", 40 } }; rare = "copper_ore"; xp[] = { 3, 6 };
+        zones[] = { "mine_copper", "mine_copper_2", "mine_copper_3" };
+    };
+    class iron
+    {
+        name = "Iron Mine"; tool = "pickaxe"; time = 4; skill = "mining";
+        finds[] = { { "iron_ore", 60 }, { "rock", 40 } }; rare = "iron_ore"; xp[] = { 3, 6 };
+        zones[] = { "mine_iron", "mine_iron_2", "mine_iron_3" };
+    };
+    class diamond
+    {
+        // ~4% a swing at 6 s: about 12 diamonds in 30 minutes, give or take.
+        name = "Diamond Mine"; tool = "pickaxe"; time = 6; skill = "mining";
+        finds[] = { { "diamond_raw", 4 }, { "rock", 96 } }; rare = "diamond_raw"; xp[] = { 3, 30 };
+        zones[] = { "mine_diamond", "mine_diamond_2" };
+    };
 };
 
 class CfgProcessing

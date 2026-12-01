@@ -3,7 +3,7 @@
 
     The only place that talks to the database DLL (tasdyn_alife_x64.dll,
     src/cpp_extension). Commands: "ping", "load", "save", "combatlog", "bank", "session", "market",
-    "vehicle", "admin", "wanted", "locker", "server" (the command password --
+    "vehicle", "admin", "wanted", "locker", "evidence", "skills", "server" (the command password --
     never log it).
 
     Arguments:

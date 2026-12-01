@@ -11,7 +11,8 @@
         5 m: that shop / processing;
       - a player within 3.5 m (or a downed one): their radial menu
         (ALife_fnc_personMenu) -- restrain, fine, heal, revive, ...;
-      - in a gathering area (CfgResources >> CfgGathering): gather there;
+      - mining (ALife_mining): stop; in a mine (CfgResources >> CfgGathering):
+        start mining (a choice of what to keep where there is one);
       - anything else: your own inventory with the ground beside it, to
         drop things -- or, at your faction's shops (CfgShops) and / or a
         processor (CfgProcessing), a menu with those and Inventory.
@@ -23,6 +24,14 @@
 */
 
 if (!alive player || { !(missionNamespace getVariable ["ALife_spawned", false]) } || { dialog } || { player getVariable ["alife_tased", false] }) exitWith { false };
+
+// Mining: Windows again stops it -- before anything else, so a truck parked
+// beside you (or a passer-by) doesn't take the key press instead.
+if (missionNamespace getVariable ["ALife_mining", false]) exitWith {
+    [player, "", "stop"] remoteExecCall ["ALife_fnc_requestGather", 2];
+    true
+};
+
 
 private _target = cursorObject;
 private _faction = missionNamespace getVariable ["ALife_faction", "civ"];
@@ -246,7 +255,9 @@ if (!isNull _target && { _target != player } && { _target isKindOf "CAManBase" }
     true
 };
 
-// A gathering area: gather (the server checks the tool, room and area).
+// A mine: start mining (the server checks the tool, room and area). Where
+// it finds more than one thing, choose: keep everything, or only the rare
+// find (the rest is left behind, so your pockets fill with what you want).
 private _resource = "";
 if (vehicle player == player) then {
     {
@@ -255,7 +266,20 @@ if (vehicle player == player) then {
     } forEach ("true" configClasses (missionConfigFile >> "CfgGathering"));
 };
 if (_resource != "") exitWith {
-    if (isNil "ALife_using") then { [player, _resource] remoteExecCall ["ALife_fnc_requestGather", 2]; };
+    if (!isNil "ALife_using") exitWith { true };
+    private _cfg = missionConfigFile >> "CfgGathering" >> _resource;
+    private _rare = getText (_cfg >> "rare");
+    private _finds = (getArray (_cfg >> "finds")) select { _x isEqualTypeParams ["", 0] };
+    if (_rare == "" || { count _finds < 2 }) exitWith {
+        [player, _resource, "all"] remoteExecCall ["ALife_fnc_requestGather", 2];
+        true
+    };
+    private _rareName = getText (missionConfigFile >> "CfgItems" >> _rare >> "displayName");
+    private _others = ((_finds select { (_x select 0) != _rare }) apply { getText (missionConfigFile >> "CfgItems" >> (_x select 0) >> "displayName") }) joinString " and ";
+    ["open", getText (_cfg >> "name"), [
+        ["Mine, keep everything", { [player, _this, "all"] remoteExecCall ["ALife_fnc_requestGather", 2]; }, _resource],
+        [format ["%1 only (leave the %2)", _rareName, toLower _others], { [player, _this, "rare"] remoteExecCall ["ALife_fnc_requestGather", 2]; }, _resource]
+    ], "Press Windows again to stop"] call ALife_fnc_radial;
     true
 };
 

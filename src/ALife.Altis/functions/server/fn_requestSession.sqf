@@ -76,6 +76,9 @@ if ((_record getOrDefault ["name", ""]) != _name) then {
     _record set ["name", _name];
 };
 
+// Skill XP and talent-tree perks (player_skills / player_perks).
+["load", _uid, _record] call ALife_fnc_skills;
+
 ALife_sessions set [_uid, _record];
 
 // They're online (player_sessions -- the website's online list). Once per
