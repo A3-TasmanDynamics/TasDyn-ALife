@@ -11,6 +11,8 @@
         5 m: that shop / processing;
       - a player within 3.5 m (or a downed one): their radial menu
         (ALife_fnc_personMenu) -- restrain, fine, heal, revive, ...;
+      - a house (CfgHouses) you're next to and looking at, or standing in:
+        its menu (ALife_fnc_houseMenu) -- buy, lock, storage, keys, ...;
       - mining (ALife_mining): stop; in a mine (CfgResources >> CfgGathering):
         start mining (a choice of what to keep where there is one);
       - anything else: your own inventory with the ground beside it, to
@@ -254,6 +256,17 @@ if (!isNull _target && { _target != player } && { _target isKindOf "CAManBase" }
     ["open", _target] call ALife_fnc_personMenu;
     true
 };
+
+// A house: the one you're looking at (close up) or standing in.
+private _house = objNull;
+if (vehicle player == player) then {
+    _house = [player] call ALife_fnc_houseAt;
+    if (!isNull _house) then {
+        (boundingBoxReal _house) params ["_p1", "_p2"];
+        if (player distance _house > (_p1 distance _p2) / 2 + 2) then { _house = objNull; };
+    };
+};
+if (!isNull _house && { ["open", _house] call ALife_fnc_houseMenu }) exitWith { true };
 
 // A mine: start mining (the server checks the tool, room and area). Where
 // it finds more than one thing, choose: keep everything, or only the rare

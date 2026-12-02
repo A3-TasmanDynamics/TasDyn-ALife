@@ -12,6 +12,8 @@ import (
 	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
+
+	"website/internal/gamenames"
 )
 
 type Overview struct {
@@ -155,7 +157,10 @@ func Load(ctx context.Context, pool *pgxpool.Pool, playerID int64) (Overview, er
 	_ = pool.QueryRow(ctx, `SELECT count(DISTINCT player_id) FROM player_sessions WHERE disconnected_at IS NULL`).Scan(&o.OnlineCount)
 
 	rows, err := pool.Query(ctx, `
-		SELECT house_key, price, COALESCE(jsonb_array_length(storage), 0), NOT locked
+		SELECT house_key, price,
+		       COALESCE((SELECT jsonb_array_length(e->1) FROM jsonb_array_elements(storage) e
+		                 WHERE jsonb_typeof(e) = 'array' AND e->>0 = 'items' AND jsonb_typeof(e->1) = 'array' LIMIT 1), 0),
+		       NOT locked
 		FROM houses WHERE owner_player_id = $1 ORDER BY id`, playerID)
 	if err != nil {
 		return o, err
@@ -163,7 +168,7 @@ func Load(ctx context.Context, pool *pgxpool.Pool, playerID int64) (Overview, er
 	for rows.Next() {
 		var h House
 		if err := rows.Scan(&h.Name, &h.Price, &h.Storage, &h.Unlocked); err == nil {
-			h.Name = humanize(h.Name)
+			h.Name = gamenames.House(h.Name)
 			o.Houses = append(o.Houses, h)
 		}
 	}
@@ -360,7 +365,7 @@ func Leaderboards(ctx context.Context, pool *pgxpool.Pool, youID int64, youOptIn
 		SELECT p.id, COALESCE(NULLIF(p.display_name, ''), NULLIF(p.name, ''), NULLIF(p.steam_name, ''), 'Player #' || p.id),
 		       COALESCE(p.civ_cash, 0) + COALESCE(p.cop_cash, 0) + COALESCE(p.medic_cash, 0)
 		         + COALESCE((SELECT sum(balance) FROM bank_accounts b WHERE b.player_id = p.id), 0),
-		       (SELECT count(*) FROM houses h WHERE h.owner_player_id = p.id),
+		       (SELECT count(*) FROM houses h WHERE h.owner_player_id = p.id AND h.kind = 'house'),
 		       (SELECT count(*) FROM vehicles v WHERE v.owner_player_id = p.id AND v.status NOT IN ('destroyed', 'sold')
 		          AND COALESCE(v.faction_scope, 'civilian') = 'civilian')
 		FROM players p WHERE p.leaderboard_opt_in`)

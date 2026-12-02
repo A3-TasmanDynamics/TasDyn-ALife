@@ -6,7 +6,7 @@
 
     Containers live in ALife_containers (server only), keyed by id:
         object   - the bag / vehicle
-        kind     - "ground" (dropped bag) or "vehicle"
+        kind     - "ground" (dropped bag), "vehicle", "locker" or "house"
         title    - shown in the inventory screen
         items    - HASHMAP class -> count
         cash     - money in it
@@ -25,11 +25,12 @@ params [["_object", objNull, [objNull]]];
 if (isNull _object) exitWith { "" };
 if (isNil "ALife_containers") then { ALife_containers = createHashMap; ALife_containerCount = 0; };
 
-// A dropped bag: find its container by the object. (Not a locker: those
-// are opened only through ALife_fnc_locker, by their owner.)
+// A dropped bag: find its container by the object. (Not a locker or a
+// house: those are opened only through ALife_fnc_locker / ALife_fnc_house,
+// which check who you are.)
 private _bagId = "";
 {
-    if ((_y get "object") isEqualTo _object && { (_y get "kind") != "locker" }) exitWith { _bagId = _x; };
+    if ((_y get "object") isEqualTo _object && { !((_y get "kind") in ["locker", "house"]) }) exitWith { _bagId = _x; };
 } forEach ALife_containers;
 if (_bagId != "") exitWith { _bagId };
 

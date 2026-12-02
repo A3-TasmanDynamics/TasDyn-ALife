@@ -1601,3 +1601,161 @@ bool Database::Skills(const std::string& op, const std::vector<std::string>& arg
     outResponse = "OK";
     return true;
 }
+
+// Houses (houses, house_keys) -- any map house a civilian buys. The mission
+// decides the rules (which buildings, prices, how many each); this keeps
+// owners, locks, keys and storage, and does the money and the ownership
+// change together in one transaction so a house is never paid for twice or
+// left half-sold.
+bool Database::House(const std::string& op, const std::vector<std::string>& args, std::string& outResponse,
+                     std::string& outError) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    if (!EnsureConnected()) {
+        outError = "not connected";
+        return false;
+    }
+    if (op == "list") {  // afterId: the next 40 owned houses, by id
+        const char* params[1] = {args[0].c_str()};
+        return QueryOne(conn_,
+            "SELECT COALESCE(json_agg(json_build_array(h.id::text, h.house_key, p.uid, translate(p.name, '\"', ''''), h.price, h.locked, "
+            "       COALESCE((SELECT json_agg(kp.uid ORDER BY kp.uid) FROM house_keys k JOIN players kp ON kp.id = k.player_id "
+            "                 WHERE k.house_id = h.id), '[]'::json)) ORDER BY h.id)::text, '[]') "
+            "FROM (SELECT * FROM houses WHERE owner_player_id IS NOT NULL AND id > $1::bigint ORDER BY id LIMIT 40) h "
+            "JOIN players p ON p.id = h.owner_player_id",
+            1, params, outResponse, outError);
+    }
+    if (op == "get") {  // id: its storage
+        const char* params[1] = {args[0].c_str()};
+        return QueryOne(conn_, "SELECT COALESCE((SELECT storage::text FROM houses WHERE id = $1::bigint), '[]')",
+                        1, params, outResponse, outError);
+    }
+    if (op == "lock" || op == "storage" || op == "keyAdd" || op == "keyClear") {
+        const char* sql =
+            op == "lock" ? "UPDATE houses SET locked = ($2 = '1'), updated_at = now() WHERE id = $1::bigint AND owner_player_id IS NOT NULL"
+            : op == "storage" ? "UPDATE houses SET storage = $2::jsonb, updated_at = now() WHERE id = $1::bigint AND owner_player_id IS NOT NULL"
+            : op == "keyAdd" ? "INSERT INTO house_keys (house_id, player_id) SELECT h.id, p.id FROM houses h, players p "
+                               "WHERE h.id = $1::bigint AND p.uid = $2 AND h.owner_player_id IS NOT NULL ON CONFLICT DO NOTHING"
+                             : "DELETE FROM house_keys WHERE house_id = $1::bigint";
+        const int n = op == "keyClear" ? 1 : 2;
+        const char* params[2] = {args[0].c_str(), n == 2 ? args[1].c_str() : nullptr};
+        std::string count;
+        if (!QueryOne(conn_, sql, n, params, count, outError)) return false;
+        outResponse = "OK";
+        return true;
+    }
+
+    // buy: uid, key, price, max, token, kind   /   sell: id, uid, payout, token
+    const bool buy = op == "buy";
+    if (!buy && op != "sell") {
+        outError = "unknown house op";
+        return false;
+    }
+    auto exec = [&](const char* sql, int n, const char* const* params) {
+        return PQexecParams(conn_, sql, n, nullptr, params, nullptr, nullptr, 0);
+    };
+    auto fail = [&](PGresult* res, const char* status) {
+        if (res) {
+            outError = PQerrorMessage(conn_);
+            PQclear(res);
+        }
+        PQclear(PQexec(conn_, "ROLLBACK"));
+        outResponse = status;
+        return true;
+    };
+    const std::string& uid = buy ? args[0] : args[1];
+    const std::string& amount = buy ? args[2] : args[2];
+    const std::string& token = buy ? args[4] : args[3];
+
+    PQclear(PQexec(conn_, "BEGIN"));
+    // Their civilian bank account (made if missing), locked so two buys by
+    // the same player run one after the other (the house limit holds).
+    const char* acctParams[1] = {uid.c_str()};
+    PQclear(exec("INSERT INTO bank_accounts (player_id, faction, balance) SELECT id, 'civilian', 0 FROM players WHERE uid = $1 "
+                 "ON CONFLICT (player_id, faction) DO NOTHING", 1, acctParams));
+    PGresult* acctRes = exec(
+        "SELECT b.id, p.id FROM bank_accounts b JOIN players p ON p.id = b.player_id "
+        "WHERE p.uid = $1 AND b.faction = 'civilian' FOR UPDATE OF b", 1, acctParams);
+    if (PQresultStatus(acctRes) != PGRES_TUPLES_OK) return fail(acctRes, "ERROR");
+    if (PQntuples(acctRes) == 0) {
+        PQclear(acctRes);
+        return fail(nullptr, "NO_ACCOUNT");
+    }
+    std::string accountId = PQgetvalue(acctRes, 0, 0);
+    std::string playerId = PQgetvalue(acctRes, 0, 1);
+    PQclear(acctRes);
+
+    std::string houseId;
+    if (buy) {
+        const char* countParams[3] = {playerId.c_str(), args[3].c_str(), args[5].c_str()};
+        PGresult* countRes = exec("SELECT count(*) >= $2::int FROM houses WHERE owner_player_id = $1::bigint AND kind = $3", 3, countParams);
+        if (PQresultStatus(countRes) != PGRES_TUPLES_OK) return fail(countRes, "ERROR");
+        bool atLimit = std::string(PQgetvalue(countRes, 0, 0)) == "t";
+        PQclear(countRes);
+        if (atLimit) return fail(nullptr, "LIMIT");
+
+        // Claimed only if nobody owns it (a sold house's row is reused).
+        const char* claimParams[4] = {args[1].c_str(), playerId.c_str(), amount.c_str(), args[5].c_str()};
+        PGresult* claimRes = exec(
+            "INSERT INTO houses (house_key, owner_player_id, price, storage, locked, kind) VALUES ($1, $2::bigint, $3::bigint, '[]', true, $4) "
+            "ON CONFLICT (house_key) DO UPDATE SET owner_player_id = EXCLUDED.owner_player_id, price = EXCLUDED.price, "
+            "  storage = '[]', locked = true, kind = EXCLUDED.kind, updated_at = now() WHERE houses.owner_player_id IS NULL "
+            "RETURNING id::text", 4, claimParams);
+        if (PQresultStatus(claimRes) != PGRES_TUPLES_OK) return fail(claimRes, "ERROR");
+        if (PQntuples(claimRes) == 0) {
+            PQclear(claimRes);
+            return fail(nullptr, "TAKEN");
+        }
+        houseId = PQgetvalue(claimRes, 0, 0);
+        PQclear(claimRes);
+
+        const char* debitParams[5] = {accountId.c_str(), amount.c_str(), token.c_str(), playerId.c_str(), args[1].c_str()};
+        PGresult* debitRes = exec(
+            "INSERT INTO bank_transactions (account_id, type, amount, balance_after, memo, request_token, created_by) "
+            "SELECT id, 'purchase', -$2::bigint, balance - $2::bigint, 'House: ' || $5, $3, $4::bigint "
+            "FROM bank_accounts WHERE id = $1::bigint AND balance >= $2::bigint RETURNING id",
+            5, debitParams);
+        if (PQresultStatus(debitRes) != PGRES_TUPLES_OK) {
+            bool duplicate = IsUniqueViolation(debitRes);
+            return fail(debitRes, duplicate ? "DUPLICATE" : "ERROR");
+        }
+        bool covered = PQntuples(debitRes) > 0;
+        PQclear(debitRes);
+        if (!covered) return fail(nullptr, "INSUFFICIENT");
+    } else {
+        // Theirs: back on the market, emptied, keys gone, then paid.
+        const char* sellParams[2] = {args[0].c_str(), playerId.c_str()};
+        PGresult* sellRes = exec(
+            "UPDATE houses SET owner_player_id = NULL, storage = '[]', locked = true, updated_at = now() "
+            "WHERE id = $1::bigint AND owner_player_id = $2::bigint RETURNING house_key", 2, sellParams);
+        if (PQresultStatus(sellRes) != PGRES_TUPLES_OK) return fail(sellRes, "ERROR");
+        if (PQntuples(sellRes) == 0) {
+            PQclear(sellRes);
+            return fail(nullptr, "NOT_YOURS");
+        }
+        std::string key = PQgetvalue(sellRes, 0, 0);
+        PQclear(sellRes);
+        houseId = args[0];
+        const char* keyParams[1] = {houseId.c_str()};
+        PGresult* keyRes = exec("DELETE FROM house_keys WHERE house_id = $1::bigint", 1, keyParams);
+        if (PQresultStatus(keyRes) != PGRES_COMMAND_OK) return fail(keyRes, "ERROR");
+        PQclear(keyRes);
+        const char* payParams[5] = {accountId.c_str(), amount.c_str(), token.c_str(), playerId.c_str(), key.c_str()};
+        PGresult* payRes = exec(
+            "INSERT INTO bank_transactions (account_id, type, amount, balance_after, memo, request_token, created_by) "
+            "SELECT id, 'payout', $2::bigint, balance + $2::bigint, 'Sold house: ' || $5, $3, $4::bigint "
+            "FROM bank_accounts WHERE id = $1::bigint",
+            5, payParams);
+        if (PQresultStatus(payRes) != PGRES_COMMAND_OK) {
+            bool duplicate = IsUniqueViolation(payRes);
+            return fail(payRes, duplicate ? "DUPLICATE" : "ERROR");
+        }
+        PQclear(payRes);
+    }
+
+    PGresult* commitRes = PQexec(conn_, "COMMIT");
+    bool committed = PQresultStatus(commitRes) == PGRES_COMMAND_OK;
+    if (!committed) outError = PQerrorMessage(conn_);
+    PQclear(commitRes);
+    outResponse = committed ? "OK:" + houseId : "ERROR";
+    return true;
+}

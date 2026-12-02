@@ -6,7 +6,11 @@
 // them falls back to a tidied-up key rather than nothing.
 package gamenames
 
-import "strings"
+import (
+	"fmt"
+	"strconv"
+	"strings"
+)
 
 func Vehicle(class string) string { return lookup(vehicles, class) }
 func Licence(key string) string   { return lookup(licences, key) }
@@ -53,9 +57,42 @@ func IsLicence(side, key string) bool {
 	return false
 }
 
-// House names a house by its key (houses.house_key): there's no house
-// config yet, so it's the tidied-up key.
-func House(key string) string { return humanize(key) }
+// House names a house by its key (houses.house_key). A map house bought in
+// game is "<class>@<x>_<y>" (CfgHouses in the mission): its kind and its
+// map grid, e.g. "Small house (grid 035 130)". Anything else is the
+// tidied-up key.
+func House(key string) string {
+	class, pos, ok := strings.Cut(key, "@")
+	if !ok {
+		return humanize(key)
+	}
+	kind := "House"
+	lc := strings.ToLower(class)
+	for _, k := range houseKinds {
+		if strings.Contains(lc, k[0]) {
+			kind = k[1]
+			break
+		}
+	}
+	xs, ys, ok := strings.Cut(pos, "_")
+	x, errX := strconv.Atoi(xs)
+	y, errY := strconv.Atoi(ys)
+	if !ok || errX != nil || errY != nil {
+		return kind
+	}
+	return fmt.Sprintf("%s (grid %03d %03d)", kind, x/100, y/100)
+}
+
+// Altis's building families (CfgHouses >> Buildings), most specific first.
+var houseKinds = [][2]string{
+	{"stone_housesmall", "Small stone house"},
+	{"stone_housebig", "Stone house"},
+	{"stone_shed", "Stone shed"},
+	{"house_small", "Small house"},
+	{"house_big", "Large house"},
+	{"shop_", "Shop house"},
+	{"garage", "Garage"},
+}
 
 // VehiclesNamed is the classnames (lower case) whose name contains q, so
 // "hatchback" finds C_Hatchback_01_F. Nothing for an empty q.

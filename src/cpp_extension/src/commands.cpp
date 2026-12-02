@@ -506,6 +506,81 @@ std::string HandleSkills(Database& db, const std::vector<std::string>& args) {
     return "ERROR:unknown skills op";
 }
 
+// A bought map house's key: "<Land_ class>@<x>_<y>" (whole metres).
+bool IsHouseKey(const std::string& s) {
+    size_t at = s.find('@');
+    if (s.size() > 80 || at == std::string::npos || s.compare(0, 5, "Land_") != 0) return false;
+    if (!IsItemName(s.substr(0, at))) return false;
+    std::string pos = s.substr(at + 1);
+    size_t us = pos.find('_');
+    if (us == std::string::npos) return false;
+    for (const std::string& n : {pos.substr(0, us), pos.substr(us + 1)}) {
+        if (n.empty() || n.size() > 5) return false;
+        for (char c : n) {
+            if (c < '0' || c > '9') return false;
+        }
+    }
+    return true;
+}
+
+// A database id: digits, not zero-padded, at most 18.
+bool IsId(const std::string& s, bool allowZero) {
+    if (s.empty() || s.size() > 18 || (s.size() > 1 && s[0] == '0')) return false;
+    for (char c : s) {
+        if (c < '0' || c > '9') return false;
+    }
+    return allowZero || s != "0";
+}
+
+// Houses -- see Database::House.
+//   ["list", afterId]                       -> "OK:[[id, key, ownerUid, ownerName, price, locked, [keyUids]], ...]" (40 at a time)
+//   ["get", id]                             -> "OK:<storage json>"
+//   ["buy", uid, key, price, max, token, kind] -> "OK:<id>" (max: of that kind, "house" / "garage") / LIMIT / TAKEN / INSUFFICIENT / DUPLICATE / NO_ACCOUNT / ERROR
+//   ["sell", id, uid, payout, token]        -> "OK:<id>" / NOT_YOURS / DUPLICATE / ERROR
+//   ["lock", id, 0|1] / ["storage", id, json] / ["keyAdd", id, uid] / ["keyClear", id] -> "OK"
+std::string HandleHouse(Database& db, const std::vector<std::string>& args) {
+    if (args.size() < 2) return "ERROR:expected [op, ...]";
+    const std::string& op = args[0];
+    std::vector<std::string> rest(args.begin() + 1, args.end());
+    std::string out, error;
+    auto run = [&](bool prefix) -> std::string {
+        if (!db.House(op, rest, out, error)) return "ERROR:" + error;
+        return prefix ? "OK:" + out : out;
+    };
+    if (op == "list") {
+        if (args.size() != 2 || !IsId(args[1], true)) return "ERROR:expected [list, afterId]";
+        return run(true);
+    }
+    if (op == "get" || op == "keyClear") {
+        if (args.size() != 2 || !IsId(args[1], false)) return "ERROR:expected [" + op + ", id]";
+        return run(op == "get");
+    }
+    if (op == "lock") {
+        if (args.size() != 3 || !IsId(args[1], false) || (args[2] != "0" && args[2] != "1")) return "ERROR:expected [lock, id, 0|1]";
+        return run(false);
+    }
+    if (op == "storage") {
+        if (args.size() != 3 || !IsId(args[1], false) || args[2].empty() || args[2].front() != '[' || args[2].size() > 100000) return "ERROR:expected [storage, id, json]";
+        return run(false);
+    }
+    if (op == "keyAdd") {
+        if (args.size() != 3 || !IsId(args[1], false) || !IsSteam64(args[2])) return "ERROR:expected [keyAdd, id, uid]";
+        return run(false);
+    }
+    if (op == "buy") {
+        if (args.size() != 7 || !IsSteam64(args[1]) || !IsHouseKey(args[2]) || !IsIntIn(args[3], 1, 9999999) || !IsIntIn(args[4], 1, 10)
+            || args[5].empty() || args[5].size() > 100 || (args[6] != "house" && args[6] != "garage"))
+            return "ERROR:expected [buy, uid, key, price, max, token, kind]";
+        return run(false);
+    }
+    if (op == "sell") {
+        if (args.size() != 5 || !IsId(args[1], false) || !IsSteam64(args[2]) || !IsIntIn(args[3], 0, 9999999)
+            || args[4].empty() || args[4].size() > 100) return "ERROR:expected [sell, id, uid, payout, token]";
+        return run(false);
+    }
+    return "ERROR:unknown house op";
+}
+
 }  // namespace
 
 std::string UnwrapArmaString(const std::string& arg) {
@@ -548,6 +623,7 @@ std::string DispatchCommand(Database& db, const std::string& command,
     if (command == "locker") return HandleLocker(db, args);
     if (command == "evidence") return HandleEvidence(db, args);
     if (command == "skills") return HandleSkills(db, args);
+    if (command == "house") return HandleHouse(db, args);
 
     return "ERROR:unknown command";
 }

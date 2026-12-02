@@ -17,9 +17,10 @@
         9: ARRAY  - staff permission keys (website ranks; the Admin app)
        10: ARRAY  - skills: [[skill, XP], ...] (the Perks app)
        11: ARRAY  - perks: [[perk, rank], ...] (the Perks app, carry weight)
+       12: ARRAY  - houses you own or have a key to: [[id, name, position, owned], ...] (map markers)
 */
 
-params ["_faction", "_items", "_cash", "_bank", "_copLevel", "_medicLevel", "_staffRank", "_staffLevel", ["_licences", []], ["_perms", []], ["_skills", []], ["_perks", []]];
+params ["_faction", "_items", "_cash", "_bank", "_copLevel", "_medicLevel", "_staffRank", "_staffLevel", ["_licences", []], ["_perms", []], ["_skills", []], ["_perks", []], ["_houses", []]];
 
 ALife_phone = createHashMapFromArray [
     ["faction", _faction],
@@ -33,8 +34,10 @@ ALife_phone = createHashMapFromArray [
     ["licences", _licences],
     ["perms", _perms],                // staff permissions (website ranks): the Admin app
     ["skills", _skills],              // [[skill, XP], ...]: the Perks app
-    ["perks", _perks]                 // [[perk, rank], ...]: the Perks app, carry weight
+    ["perks", _perks],                // [[perk, rank], ...]: the Perks app, carry weight
+    ["houses", _houses]               // [[id, name, position, owned], ...]: map markers
 ];
+["markers"] call ALife_fnc_houseMenu;
 
 if (!isNull (findDisplay 5000)) then { ["refresh"] call ALife_fnc_phone; };
 if (!isNull (findDisplay 5100)) then { ["refresh"] call ALife_fnc_shop; };

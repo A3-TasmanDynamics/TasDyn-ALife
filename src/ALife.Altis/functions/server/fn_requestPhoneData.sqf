@@ -34,5 +34,6 @@ private _perks = _record getOrDefault ["perks", createHashMap];
     (_record getOrDefault [_faction + "_licence", []]) select { _x isEqualType "" },
     (_record getOrDefault ["staff_perms", []]) select { _x isEqualType "" },
     (keys _skills) apply { [_x, _skills get _x] },   // [[skill, XP], ...]
-    (keys _perks) apply { [_x, _perks get _x] }       // [[perk, rank], ...]
+    (keys _perks) apply { [_x, _perks get _x] },      // [[perk, rank], ...]
+    ["mine", _uid] call ALife_fnc_house               // [[id, name, position, owned], ...]
 ] remoteExecCall ["ALife_fnc_phoneData", owner _unit];

@@ -49,6 +49,7 @@ class CfgFunctions
             class requestProcess {}; // client -> server: process resources (timed)
             class buyLicence {};     // client -> server: buy a processing licence at its processor
             class garage {};         // client -> server: the garage (list / take out / store)
+            class house {};          // houses: buy, sell, lock, keys, storage, raids and break-ins
             class vehicleSpawn {};   // an owned vehicle into the world (shop, garage)
             class vehicleSpawnPoint {}; // where it appears: a spawn marker nearby, else a clear spot
             class anticheat {};      // event log, flags (rate, movement, state, gear, dupes, spoofed requests)
@@ -119,6 +120,7 @@ class CfgFunctions
             class adminApply {};      // server -> client: staff actions on you (bring, freeze, kick, ...)
             class resourceProgress {}; // server -> client: progress bar while gathering / processing
             class garageMenu {};      // the garage window
+            class houseMenu {};       // a house's radial menu, break-in progress, alarms, map markers
             class licenceShop {};     // the licence office window
             class itemUsed {};        // server -> client: apply a used item where it's local
             class interact {};        // the Windows key
@@ -132,6 +134,7 @@ class CfgFunctions
             file = "functions\common";
             class sideToFaction {};   // west/independent/civilian -> "cop"/"medic"/"civ"
             class vehicleTyres {};    // pop a vehicle's tyres (spike strips)
+            class houseAt {};         // the house a unit is looking at / standing in
             class atPlace {};         // is a unit at a shop / processor / gathering area (markers or NPCs)
             class parsePosition {};   // stored DB position -> [x,y,z]
             class killInfo {};        // killer name, weapon, distance

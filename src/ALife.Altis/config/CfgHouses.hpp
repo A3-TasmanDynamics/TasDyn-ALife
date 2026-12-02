@@ -1,0 +1,102 @@
+// Houses (ALife_fnc_house, ALife_fnc_houseMenu). Any of Altis's own houses
+// listed below can be bought by a civilian: walk up to one (or stand inside)
+// and press Windows. Owning one gives you:
+//   - storage: items and cash, the same window as a vehicle trunk (how much
+//     fits depends on the house's size);
+//   - a spawn point (the spawn screen lists your houses and ones you have
+//     a key to);
+//   - lock / unlock (every door), and keys you can give to other players;
+//   - a garage: store and take out your vehicles at the house.
+// Garages (Altis's roller-door garages) are bought the same way and do the
+// same, with only a little storage -- and you can own maxGarages of them on
+// top of your maxOwned houses. Their garage is your one garage list, like
+// every other garage.
+//
+// It's bought once from your bank and kept until you sell it back
+// (sellRate of what you paid, into your bank). Storage has to be empty to sell.
+//
+// Getting into a locked house without a key:
+//   - police can raid it while its owner is wanted (raidTime s): the doors
+//     open and police can search the storage -- illegal items (CfgItems
+//     illegal = 1) are seized into the evidence vault;
+//   - a civilian with Bolt Cutters can break in (breakInTime s), only while
+//     the owner is online and with at least minCops police on: the owner
+//     and police are alerted (a map marker), the robber is wanted (crime),
+//     and the doors and storage stay open until the owner locks up again
+//     or brokenFor s pass.
+// Bought houses are saved in the database (houses, house_keys).
+
+class CfgHouses
+{
+    maxOwned = 2;             // houses one player can own
+    maxGarages = 2;           // garages one player can own (as well as their houses)
+    sellRate = 0.5;           // selling back pays this share of the price paid
+    range = 25;               // metres from the house's centre to use its menu (big houses are big)
+    garageRange = 30;         // metres: vehicles parked this close can be stored at the house
+    blockedNear = 40;         // metres: houses this close to a shop or processor's worker, a police / EMS
+                              // receptionist, the jail or the evidence vault aren't for sale
+    blockedMarkers[] = {};    // more markers to keep clear the same way (placed in Eden)
+
+    raidTime = 15;            // seconds police take to break the door in
+    breakInTime = 90;         // seconds a robber takes, cutting the lock
+    minCops = 2;              // police online for a break-in
+    brokenFor = 600;          // seconds a broken-into house stays open (unless the owner locks it)
+    crime = "house_robbery";  // CfgCrimes: what a robber is wanted for
+
+    // Sizes: price (bank), storage (weight it holds), kind ("house", the
+    // default, or "garage": counted against maxGarages). Each building class
+    // below picks one.
+    class Sizes
+    {
+        class garage { name = "Garage";       price = 75000;  storage = 50;  kind = "garage"; };
+        class shed   { name = "Shed";         price = 50000;  storage = 100; };
+        class small  { name = "Small house";  price = 125000; storage = 200; };
+        class medium { name = "House";        price = 250000; storage = 350; };
+        class large  { name = "Large house";  price = 400000; storage = 500; };
+    };
+
+    // The buildings for sale (Altis's own, from the game's data) and their size.
+    class Buildings
+    {
+        class Land_i_Stone_Shed_V1_F        { size = "shed"; };
+        class Land_i_Stone_Shed_V2_F        { size = "shed"; };
+        class Land_i_Stone_Shed_V3_F        { size = "shed"; };
+
+        class Land_i_Garage_V1_F            { size = "garage"; };
+        class Land_i_Garage_V2_F            { size = "garage"; };
+
+        class Land_i_House_Small_01_V1_F    { size = "small"; };
+        class Land_i_House_Small_01_V2_F    { size = "small"; };
+        class Land_i_House_Small_01_V3_F    { size = "small"; };
+        class Land_u_House_Small_01_V1_F    { size = "small"; };
+        class Land_i_House_Small_02_V1_F    { size = "small"; };
+        class Land_i_House_Small_02_V2_F    { size = "small"; };
+        class Land_i_House_Small_02_V3_F    { size = "small"; };
+        class Land_u_House_Small_02_V1_F    { size = "small"; };
+        class Land_i_House_Small_03_V1_F    { size = "small"; };
+        class Land_i_Stone_HouseSmall_V1_F  { size = "small"; };
+        class Land_i_Stone_HouseSmall_V2_F  { size = "small"; };
+        class Land_i_Stone_HouseSmall_V3_F  { size = "small"; };
+
+        class Land_i_Shop_01_V1_F           { size = "medium"; };
+        class Land_i_Shop_01_V2_F           { size = "medium"; };
+        class Land_i_Shop_01_V3_F           { size = "medium"; };
+        class Land_u_Shop_01_V1_F           { size = "medium"; };
+        class Land_i_Shop_02_V1_F           { size = "medium"; };
+        class Land_i_Shop_02_V2_F           { size = "medium"; };
+        class Land_i_Shop_02_V3_F           { size = "medium"; };
+        class Land_u_Shop_02_V1_F           { size = "medium"; };
+        class Land_i_Stone_HouseBig_V1_F    { size = "medium"; };
+        class Land_i_Stone_HouseBig_V2_F    { size = "medium"; };
+        class Land_i_Stone_HouseBig_V3_F    { size = "medium"; };
+        class Land_u_House_Big_01_V1_F      { size = "medium"; };
+        class Land_u_House_Big_02_V1_F      { size = "medium"; };
+
+        class Land_i_House_Big_01_V1_F      { size = "large"; };
+        class Land_i_House_Big_01_V2_F      { size = "large"; };
+        class Land_i_House_Big_01_V3_F      { size = "large"; };
+        class Land_i_House_Big_02_V1_F      { size = "large"; };
+        class Land_i_House_Big_02_V2_F      { size = "large"; };
+        class Land_i_House_Big_02_V3_F      { size = "large"; };
+    };
+};
