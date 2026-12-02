@@ -779,7 +779,7 @@ switch (_mode) do {
                 private _list = _display displayCtrl IDC_LIST;
                 private _row = lnbCurSelRow _list;
                 if (_row < 0) exitWith { ["Pick a perk first.", "warning"] call ALife_fnc_toast; };
-                ["learn", player, _list lnbData [_row, 0]] remoteExecCall ["ALife_fnc_skills", 2];
+                [player, _list lnbData [_row, 0]] remoteExecCall ["ALife_fnc_skillsLearn", 2];
             };
             case "keys": {
                 private _list = _display displayCtrl IDC_LIST;

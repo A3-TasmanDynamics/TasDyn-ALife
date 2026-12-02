@@ -46,13 +46,16 @@ class CfgFunctions
             class shopSell {};       // client -> server: sell to a trader
             class requestGather {};  // client -> server: start / stop mining (keeps swinging)
             class skills {};         // skills XP and the talent tree (load, xp, learn)
+            class skillsLearn {};    // client -> server: spend a perk point (the only way in to skills)
             class requestProcess {}; // client -> server: process resources (timed)
             class buyLicence {};     // client -> server: buy a processing licence at its processor
             class garage {};         // client -> server: the garage (list / take out / store)
             class house {};          // houses: buy, sell, lock, keys, storage, raids and break-ins
+            class houseRequest {};   // client -> server: the house menu (the only way in to house)
             class vehicleSpawn {};   // an owned vehicle into the world (shop, garage)
             class vehicleSpawnPoint {}; // where it appears: a spawn marker nearby, else a clear spot
             class anticheat {};      // event log, flags (rate, movement, state, gear, dupes, spoofed requests)
+            class evidenceDeposit {}; // seized elsewhere (a raided house) into the evidence vault
             class evidence {};       // the police evidence vault: seizing, the store, robbing it
             class gasStation {};     // fuel at the pump, holding up the cashier
             class vehicleState {};   // an owned vehicle's fuel / damage / trunk, for saving
