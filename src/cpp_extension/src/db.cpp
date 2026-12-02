@@ -1619,7 +1619,7 @@ bool Database::House(const std::string& op, const std::vector<std::string>& args
         return QueryOne(conn_,
             "SELECT COALESCE(json_agg(json_build_array(h.id::text, h.house_key, p.uid, translate(p.name, '\"', ''''), h.price, h.locked, "
             "       COALESCE((SELECT json_agg(kp.uid ORDER BY kp.uid) FROM house_keys k JOIN players kp ON kp.id = k.player_id "
-            "                 WHERE k.house_id = h.id), '[]'::json), h.storage_level) ORDER BY h.id)::text, '[]') "
+            "                 WHERE k.house_id = h.id), '[]'::json), h.storage_level, h.garage) ORDER BY h.id)::text, '[]') "
             "FROM (SELECT * FROM houses WHERE owner_player_id IS NOT NULL AND id > $1::bigint ORDER BY id LIMIT 40) h "
             "JOIN players p ON p.id = h.owner_player_id",
             1, params, outResponse, outError);
@@ -1647,9 +1647,10 @@ bool Database::House(const std::string& op, const std::vector<std::string>& args
     }
 
     // buy: uid, key, price, max, token, kind   /   sell: id, uid, payout, token
-    // upgrade: id, uid, cost, maxLevel, token
+    // upgrade: id, uid, cost, maxLevel, token   /   garage: id, uid, cost, minLevel, token
     const bool buy = op == "buy";
-    const bool upgrade = op == "upgrade";
+    const bool garage = op == "garage";
+    const bool upgrade = op == "upgrade" || garage;
     if (!buy && !upgrade && op != "sell") {
         outError = "unknown house op";
         return false;
@@ -1702,7 +1703,7 @@ bool Database::House(const std::string& op, const std::vector<std::string>& args
         PGresult* claimRes = exec(
             "INSERT INTO houses (house_key, owner_player_id, price, storage, locked, kind) VALUES ($1, $2::bigint, $3::bigint, '[]', true, $4) "
             "ON CONFLICT (house_key) DO UPDATE SET owner_player_id = EXCLUDED.owner_player_id, price = EXCLUDED.price, "
-            "  storage = '[]', gear = '[]', storage_level = 0, locked = true, kind = EXCLUDED.kind, updated_at = now() "
+            "  storage = '[]', gear = '[]', storage_level = 0, garage = false, locked = true, kind = EXCLUDED.kind, updated_at = now() "
             "WHERE houses.owner_player_id IS NULL "
             "RETURNING id::text", 4, claimParams);
         if (PQresultStatus(claimRes) != PGRES_TUPLES_OK) return fail(claimRes, "ERROR");
@@ -1727,26 +1728,31 @@ bool Database::House(const std::string& op, const std::vector<std::string>& args
         PQclear(debitRes);
         if (!covered) return fail(nullptr, "INSUFFICIENT");
     } else if (upgrade) {
-        // Theirs and not at the top level: one level up, then paid for.
+        // upgrade: theirs and not at the top level -- one level up, then paid for.
+        // garage: theirs, a house without one, its storage at minLevel or more -- built, then paid for.
         const char* upParams[3] = {args[0].c_str(), playerId.c_str(), args[3].c_str()};
-        PGresult* upRes = exec(
-            "UPDATE houses SET storage_level = storage_level + 1, updated_at = now() "
-            "WHERE id = $1::bigint AND owner_player_id = $2::bigint AND storage_level < $3::int "
-            "RETURNING storage_level::text, house_key", 3, upParams);
+        PGresult* upRes = exec(garage
+            ? "UPDATE houses SET garage = true, updated_at = now() "
+              "WHERE id = $1::bigint AND owner_player_id = $2::bigint AND kind = 'house' AND NOT garage AND storage_level >= $3::int "
+              "RETURNING '1', house_key"
+            : "UPDATE houses SET storage_level = storage_level + 1, updated_at = now() "
+              "WHERE id = $1::bigint AND owner_player_id = $2::bigint AND storage_level < $3::int "
+              "RETURNING storage_level::text, house_key", 3, upParams);
         if (PQresultStatus(upRes) != PGRES_TUPLES_OK) return fail(upRes, "ERROR");
         if (PQntuples(upRes) == 0) {
             PQclear(upRes);
             return fail(nullptr, "NOT_ALLOWED");
         }
-        houseId = PQgetvalue(upRes, 0, 0);  // answered: the new level
+        houseId = PQgetvalue(upRes, 0, 0);  // answered: the new level (garage: 1)
         std::string key = PQgetvalue(upRes, 0, 1);
         PQclear(upRes);
-        const char* debitParams[5] = {accountId.c_str(), amount.c_str(), token.c_str(), playerId.c_str(), key.c_str()};
+        const char* memo = garage ? "House garage: " : "House storage upgrade: ";
+        const char* debitParams[6] = {accountId.c_str(), amount.c_str(), token.c_str(), playerId.c_str(), key.c_str(), memo};
         PGresult* debitRes = exec(
             "INSERT INTO bank_transactions (account_id, type, amount, balance_after, memo, request_token, created_by) "
-            "SELECT id, 'purchase', -$2::bigint, balance - $2::bigint, 'House storage upgrade: ' || $5, $3, $4::bigint "
+            "SELECT id, 'purchase', -$2::bigint, balance - $2::bigint, $6 || $5, $3, $4::bigint "
             "FROM bank_accounts WHERE id = $1::bigint AND balance >= $2::bigint RETURNING id",
-            5, debitParams);
+            6, debitParams);
         if (PQresultStatus(debitRes) != PGRES_TUPLES_OK) {
             bool duplicate = IsUniqueViolation(debitRes);
             return fail(debitRes, duplicate ? "DUPLICATE" : "ERROR");
@@ -1758,7 +1764,7 @@ bool Database::House(const std::string& op, const std::vector<std::string>& args
         // Theirs: back on the market, emptied, keys gone, then paid.
         const char* sellParams[2] = {args[0].c_str(), playerId.c_str()};
         PGresult* sellRes = exec(
-            "UPDATE houses SET owner_player_id = NULL, storage = '[]', gear = '[]', storage_level = 0, locked = true, updated_at = now() "
+            "UPDATE houses SET owner_player_id = NULL, storage = '[]', gear = '[]', storage_level = 0, garage = false, locked = true, updated_at = now() "
             "WHERE id = $1::bigint AND owner_player_id = $2::bigint RETURNING house_key", 2, sellParams);
         if (PQresultStatus(sellRes) != PGRES_TUPLES_OK) return fail(sellRes, "ERROR");
         if (PQntuples(sellRes) == 0) {

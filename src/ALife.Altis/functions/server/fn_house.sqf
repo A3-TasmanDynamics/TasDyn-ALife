@@ -5,18 +5,21 @@
     Houses (config\CfgHouses.hpp): any listed Altis building a civilian buys
     with Windows. Owners and key holders lock / unlock it, use its storage
     (a container like a vehicle trunk, ALife_fnc_containerTransfer), spawn
-    at it and use its garage (ALife_fnc_garage, placement "house:<key>").
+    at it and use its garage (ALife_fnc_garage, placement "house:<key>") --
+    a roller-door garage always has one; a house once its owner has built
+    it (CfgHouses >> Garage).
     Police raid a wanted owner's house and seize illegal items from its
     storage; robbers cut the lock while the owner is online.
 
     Bought houses are kept in ALife_houses (house key -> entry: id, key,
-    object, owner, ownerName, price, locked, keys, openUntil, raided) and in
+    object, owner, ownerName, price, locked, keys, openUntil, raided, level,
+    garage) and in
     the database (houses, house_keys; the extension's "house" command). A
     house's key is "<class>@<x>_<y>": the building's class and where it is,
     in whole metres -- Altis's buildings never move.
 
     Everyone sees, on the building (public variables):
-        alife_house        [id, ownerUid, ownerName, keyUids, storageLevel] ([] = for sale)
+        alife_house        [id, ownerUid, ownerName, keyUids, storageLevel, hasGarage] ([] = for sale)
         alife_houseLocked  BOOL
         alife_houseOpen    0 = shut, 1 = broken into, 2 = raided by police
         bis_disabled_Door_N  1 = that door won't open (Arma's own doors)
@@ -32,6 +35,7 @@
         ["gearSave", unit, house]         *  save the open gear crate (Take / Put)
         ["gearClose", unit, house]        *  save it and take it away
         ["upgrade", unit, house]          *  the owner: one storage level up (CfgHouses >> Upgrades), from the bank
+        ["buildGarage", unit, house]      *  the owner: a garage at a house (CfgHouses >> Garage), from the bank
         ["giveKey", unit, house, player]  *  the owner gives someone nearby a key
         ["changeLocks", unit, house]      *  the owner: every key stops working
         ["raid", unit, house]             *  police: start breaking the door in (owner wanted)
@@ -39,7 +43,7 @@
         ["finish", unit, house]           *  their progress bar ran out
         ["search", unit, house]           *  police, in a raided house: seize illegal items
         ["canUse", unit, objNull, container] - (server) BOOL: may they use this storage?
-        ["access", unit, house]           - (server) BOOL: owner / key holder, close enough (the garage)
+        ["access", unit, house]           - (server) BOOL: it has a garage; owner / key holder, close enough
         ["save", containerId]             - (server) save a house's storage
         ["gearShut", key]                 - (server) save and take away a house's gear crate (walked off, left, died)
         ["shut", key]                     - (server) a broken-into house shuts again (brokenFor)
@@ -74,6 +78,10 @@ private _fnc_capacity = {
     params ["_e", "_what"];
     round (getNumber (((_e get "object") call _fnc_size) >> _what) * (1 + (_e getOrDefault ["level", 0]) * getNumber (_cfg >> "Upgrades" >> "addPerLevel")))
 };
+// A vehicle garage: every roller-door garage, and houses that had one built.
+private _fnc_hasGarage = {
+    getText (((_this get "object") call _fnc_size) >> "kind") == "garage" || { _this getOrDefault ["garage", false] }
+};
 // "Small house, Kavala".
 private _fnc_name = {
     private _town = nearestLocations [getPosWorld _this, ["NameCityCapital", "NameCity", "NameVillage", "NameLocal"], 3000];
@@ -84,7 +92,7 @@ private _fnc_name = {
 private _fnc_publish = {
     private _e = _this;
     private _o = _e get "object";
-    _o setVariable ["alife_house", [_e get "id", _e get "owner", _e get "ownerName", _e get "keys", _e getOrDefault ["level", 0]], true];
+    _o setVariable ["alife_house", [_e get "id", _e get "owner", _e get "ownerName", _e get "keys", _e getOrDefault ["level", 0], _e call _fnc_hasGarage], true];
     _o setVariable ["alife_houseLocked", _e get "locked", true];
     _o setVariable ["alife_houseOpen", [[0, 1] select (time < (_e getOrDefault ["openUntil", 0])), 2] select (_e getOrDefault ["raided", false]), true];
 };
@@ -242,13 +250,13 @@ switch (_mode) do {
             if ((_r select [0, 3]) != "OK:") exitWith { diag_log format ["[ALife] houses failed to load: %1", _r]; };
             private _rows = parseSimpleArray (_r select [3]);
             {
-                _x params [["_id", ""], ["_key", ""], ["_owner", ""], ["_ownerName", ""], ["_price", 0], ["_locked", true], ["_keys", []], ["_level", 0]];
+                _x params [["_id", ""], ["_key", ""], ["_owner", ""], ["_ownerName", ""], ["_price", 0], ["_locked", true], ["_keys", []], ["_level", 0], ["_garage", false]];
                 private _o = _key call _fnc_object;
                 if (isNull _o) then {
                     diag_log format ["[ALife] house %1 (%2): the building isn't on the map", _id, _key];
                 } else {
                     private _e = createHashMapFromArray [["id", _id], ["key", _key], ["object", _o], ["owner", _owner], ["ownerName", _ownerName],
-                        ["price", _price], ["locked", _locked], ["keys", _keys], ["openUntil", 0], ["raided", false], ["level", _level]];
+                        ["price", _price], ["locked", _locked], ["keys", _keys], ["openUntil", 0], ["raided", false], ["level", _level], ["garage", _garage]];
                     ALife_houses set [_key, _e];
                     _e call _fnc_publish;
                     [_o, _locked] call _fnc_doors;
@@ -268,7 +276,7 @@ switch (_mode) do {
     case "access": {
         private _e = if (isNull _house) then { createHashMap } else { ALife_houses getOrDefault [_house call _fnc_key, createHashMap] };
         private _uid = getPlayerUID _unit;
-        count _e > 0 && { (_e get "owner") == _uid || { _uid in (_e get "keys") } } && { _unit distance _house <= getNumber (_cfg >> "range") }
+        count _e > 0 && { _e call _fnc_hasGarage } && { (_e get "owner") == _uid || { _uid in (_e get "keys") } } && { _unit distance _house <= getNumber (_cfg >> "range") }
     };
     case "save": { _unit call _fnc_save };
     case "gearShut": {
@@ -365,7 +373,7 @@ switch (_mode) do {
                 };
                 _record set ["civ_bank", (_record getOrDefault ["civ_bank", 0]) - _price];
                 _e = createHashMapFromArray [["id", _r select [3]], ["key", _key], ["object", _house], ["owner", _uid], ["ownerName", name _unit],
-                    ["price", _price], ["locked", true], ["keys", []], ["openUntil", 0], ["raided", false]];
+                    ["price", _price], ["locked", true], ["keys", []], ["openUntil", 0], ["raided", false], ["level", 0], ["garage", false]];
                 ALife_houses set [_key, _e];
                 _e call _fnc_publish;
                 [_house, true] call _fnc_doors;
@@ -494,6 +502,31 @@ switch (_mode) do {
                 ["log", _unit, "house.upgrade", [["house", _key], ["id", _e get "id"], ["level", _e get "level"], ["cost", _cost]]] call ALife_fnc_anticheat;
                 [format ["Storage upgraded to level %1 of %2 for %3: room for %4 items and more gear.", _e get "level", _max, _cost call _money,
                     [_e, "storage"] call _fnc_capacity], "success"] call _fnc_reply;
+            };
+
+            case "buildGarage": {
+                if (!_mineHouse) exitWith { "Only the owner can build a garage." call _fnc_reply; };
+                if (_e call _fnc_hasGarage) exitWith { "It already has a garage." call _fnc_reply; };
+                private _need = getNumber (_cfg >> "Garage" >> "minLevel");
+                if ((_e getOrDefault ["level", 0]) < _need) exitWith { format ["Upgrade the storage to level %1 first.", _need] call _fnc_reply; };
+                private _cost = getNumber (_cfg >> "Garage" >> "price");
+                if (_cost <= 0) exitWith {};
+                private _token = format ["hgar-%1-%2-%3", _uid, _e get "id", round (diag_tickTime * 1000)];
+                private _r = ["house", ["garage", _e get "id", _uid, _cost toFixed 0, str _need, _token]] call ALife_fnc_extension;
+                if ((_r select [0, 3]) != "OK:") exitWith {
+                    if (_r == "INSUFFICIENT") then {
+                        format ["A garage is %1, from your bank. You don't have enough.", _cost call _money] call _fnc_reply;
+                    } else {
+                        diag_log format ["[ALife] house garage %1 by %2 failed: %3", _e get "id", _uid, _r];
+                        "Couldn't build it. Try again." call _fnc_reply;
+                    };
+                };
+                _record set ["civ_bank", (_record getOrDefault ["civ_bank", 0]) - _cost];
+                _e set ["garage", true];
+                _e call _fnc_publish;
+                diag_log format ["[ALife] %1 built a garage at house %2 for $%3", _uid, _e get "id", _cost];
+                ["log", _unit, "house.garage", [["house", _key], ["id", _e get "id"], ["cost", _cost]]] call ALife_fnc_anticheat;
+                [format ["Garage built for %1: Windows on the house, Garage, to store and take out your vehicles here.", _cost call _money], "success"] call _fnc_reply;
             };
 
             case "giveKey": {

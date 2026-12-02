@@ -30,7 +30,7 @@ switch (_mode) do {
         private _name = if (_town isEqualTo []) then { getText (_size >> "name") } else { format ["%1, %2", getText (_size >> "name"), text (_town select 0)] };
         private _faction = missionNamespace getVariable ["ALife_faction", "civ"];
         private _uid = getPlayerUID player;
-        (_house getVariable ["alife_house", []]) params [["_id", ""], ["_ownerUid", ""], ["_ownerName", ""], ["_keys", []], ["_level", 0]];
+        (_house getVariable ["alife_house", []]) params [["_id", ""], ["_ownerUid", ""], ["_ownerName", ""], ["_keys", []], ["_level", 0], ["_garage", false]];
         private _locked = _house getVariable ["alife_houseLocked", false];
         private _open = _house getVariable ["alife_houseOpen", 0];
         private _ask = { params ["_what", "_house"]; [_what, player, _house] remoteExecCall ["ALife_fnc_houseRequest", 2]; };
@@ -84,7 +84,23 @@ switch (_mode) do {
                 }, [_house, _cost, round (getNumber (_size >> "storage") * _next), round (getNumber (_size >> "gear") * _next), _level + 1]];
             };
             _options pushBack ["Storage", _storageMenu, [_house, _upgrade, _storageSub]];
-            _options pushBack ["Garage", { ["open", _this] call ALife_fnc_garageMenu; }, "house:" + (_house call _fnc_key)];
+            if (_garage) then {
+                _options pushBack ["Garage", { ["open", _this] call ALife_fnc_garageMenu; }, "house:" + (_house call _fnc_key)];
+            } else {
+                // Houses don't come with one: the owner builds it, once the storage is upgraded far enough.
+                if (_mine) then {
+                    private _cost = getNumber (_cfg >> "Garage" >> "price");
+                    private _need = getNumber (_cfg >> "Garage" >> "minLevel");
+                    _options pushBack [format ["Build a garage (%1)", _cost call _fnc_money], {
+                        params ["_house", "_cost", "_need", "_level"];
+                        if (_level < _need) exitWith { [format ["Upgrade the storage to level %1 first (Storage > Upgrade).", _need], "warning"] call ALife_fnc_toast; };
+                        ["open", "Build a garage?", [
+                            ["Yes, build it", { ["buildGarage", player, _this] remoteExecCall ["ALife_fnc_houseRequest", 2]; }, _house],
+                            ["No", {}, []]
+                        ], format ["%1 from your bank: store and take out your vehicles here. Not paid back if you sell.", "$" + ([_cost] call BIS_fnc_numberText)]] call ALife_fnc_radial;
+                    }, [_house, _cost, _need, _level]];
+                };
+            };
             if (_mine) then {
                 private _near = allPlayers select { _x != player && { alive _x } && { _x distance player < 5 } };
                 if (_near isNotEqualTo []) then {

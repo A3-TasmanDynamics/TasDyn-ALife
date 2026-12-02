@@ -11,11 +11,13 @@
 //   - a spawn point (the spawn screen lists your houses and ones you have
 //     a key to);
 //   - lock / unlock (every door), and keys you can give to other players;
-//   - a garage: store and take out your vehicles at the house.
+//   - a garage, once the owner builds one (Garage: a price, from the bank,
+//     after the storage is upgraded to minLevel): store and take out your
+//     vehicles at the house.
 // Garages (Altis's roller-door garages) are bought the same way and do the
-// same, with only a little storage -- and you can own maxGarages of them on
-// top of your maxOwned houses. Their garage is your one garage list, like
-// every other garage.
+// same, with only a little storage and a garage from the start -- and you
+// can own maxGarages of them on top of your maxOwned houses. Their garage is
+// your one garage list, like every other garage.
 //
 // It's bought once from your bank and kept until you sell it back
 // (sellRate of what you paid, into your bank). Both storages have to be empty
@@ -58,6 +60,15 @@ class CfgHouses
         levels = 3;
         addPerLevel = 0.5;
         costRate = 0.25;
+    };
+
+    // A house's garage (roller-door garages have theirs already): bought once
+    // by the owner, from the bank, when the storage is at minLevel or above
+    // (0 = any time). Not paid back on selling.
+    class Garage
+    {
+        price = 60000;
+        minLevel = 1;
     };
 
     // Sizes: price (bank), storage (item weight it holds), gear (the gear

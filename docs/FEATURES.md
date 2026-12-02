@@ -66,7 +66,8 @@ column, *In progress* is **In progress**, *Ideas* is **To do**. Update both when
 - Lock and unlock every door; give keys to other players, change the locks to take them back.
 - Storage for items and cash, and gear storage for weapons, clothing and magazines (a crate in
   Arma's own inventory), both bigger in bigger houses; owners can upgrade both three times from the
-  bank. A spawn point and a garage at the house.
+  bank. A spawn point at the house, and a vehicle garage the owner can build ($60,000, once the
+  storage is upgraded once).
 - Your houses (and ones you have a key to) are marked on your map.
 - Police can raid a wanted owner's house and seize illegal items from its storage; robbers can cut
   the lock with bolt cutters while the owner is online, which alerts the owner and police.

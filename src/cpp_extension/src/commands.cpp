@@ -533,11 +533,13 @@ bool IsId(const std::string& s, bool allowZero) {
 }
 
 // Houses -- see Database::House.
-//   ["list", afterId]                       -> "OK:[[id, key, ownerUid, ownerName, price, locked, [keyUids], storageLevel], ...]" (40 at a time)
+//   ["list", afterId]                       -> "OK:[[id, key, ownerUid, ownerName, price, locked, [keyUids], storageLevel, garage], ...]" (40 at a time)
 //   ["get", id]                             -> "OK:<storage json>"
 //   ["gear", id, part]                      -> "OK:<parts>:<that part of the gear json>" (8000-character parts)
 //   ["setGear", id, json]                   -> "OK"
 //   ["upgrade", id, uid, cost, maxLevel, token] -> "OK:<new level>" / NOT_ALLOWED (not theirs, or at maxLevel) / INSUFFICIENT / DUPLICATE / ERROR
+//   ["garage", id, uid, cost, minLevel, token]  -> "OK:1" (a house's garage built) / NOT_ALLOWED (not theirs, a garage, already built,
+//                                                 or storage below minLevel) / INSUFFICIENT / DUPLICATE / ERROR
 //   ["buy", uid, key, price, max, token, kind] -> "OK:<id>" (max: of that kind, "house" / "garage") / LIMIT / TAKEN / INSUFFICIENT / DUPLICATE / NO_ACCOUNT / ERROR
 //   ["sell", id, uid, payout, token]        -> "OK:<id>" / NOT_YOURS / DUPLICATE / ERROR
 //   ["lock", id, 0|1] / ["storage", id, json] / ["keyAdd", id, uid] / ["keyClear", id] -> "OK"
@@ -576,9 +578,10 @@ std::string HandleHouse(Database& db, const std::vector<std::string>& args) {
         if (args.size() != 3 || !IsId(args[1], false) || args[2].empty() || args[2].front() != '[' || args[2].size() > 1000000) return "ERROR:expected [setGear, id, json]";
         return run(false);
     }
-    if (op == "upgrade") {
-        if (args.size() != 6 || !IsId(args[1], false) || !IsSteam64(args[2]) || !IsIntIn(args[3], 1, 9999999) || !IsIntIn(args[4], 1, 10)
-            || args[5].empty() || args[5].size() > 100) return "ERROR:expected [upgrade, id, uid, cost, maxLevel, token]";
+    if (op == "upgrade" || op == "garage") {
+        if (args.size() != 6 || !IsId(args[1], false) || !IsSteam64(args[2]) || !IsIntIn(args[3], 1, 9999999)
+            || !IsIntIn(args[4], op == "garage" ? 0 : 1, 10) || args[5].empty() || args[5].size() > 100)
+            return "ERROR:expected [" + op + ", id, uid, cost, " + (op == "garage" ? "minLevel" : "maxLevel") + ", token]";
         return run(false);
     }
     if (op == "storage") {
