@@ -1,5 +1,6 @@
 /*
-    ALife_fnc_house (server; the modes marked * are called by the client)
+    ALife_fnc_house (server; the modes marked * are called by the client,
+    through ALife_fnc_houseRequest)
 
     Houses (config\CfgHouses.hpp): any listed Altis building a civilian buys
     with Windows. Owners and key holders lock / unlock it, use its storage
@@ -46,8 +47,6 @@ params [["_mode", "", [""]], ["_unit", objNull, [objNull, ""]], ["_house", objNu
 if (!isServer) exitWith {};
 if (isNil "ALife_houses") then { ALife_houses = createHashMap; ALife_housePending = createHashMap; };
 private _cfg = missionConfigFile >> "CfgHouses";
-private _clientModes = ["buy", "sell", "lock", "storage", "giveKey", "changeLocks", "raid", "breakIn", "finish", "search"];
-if (isRemoteExecuted && { !(_mode in _clientModes) }) exitWith {};
 
 // ---- Helpers ---------------------------------------------------------------
 private _fnc_key = {
@@ -470,7 +469,7 @@ switch (_mode) do {
                 if (_seized isEqualTo []) exitWith { "Nothing illegal in the storage." call _fnc_reply; };
                 { _stock deleteAt (_x select 0); } forEach _seized;
                 _cid call _fnc_save;
-                [objNull, "deposit", [_seized, 0]] call ALife_fnc_evidence;
+                [_seized, 0] call ALife_fnc_evidenceDeposit;
                 private _what = _seized apply { format ["%1 x%2", getText (missionConfigFile >> "CfgItems" >> (_x select 0) >> "displayName"), _x select 1] };
                 ["log", _unit, "police.seize", [["what", _what joinString "; "], ["house", _key]]] call ALife_fnc_anticheat;
                 [format ["Seized %1. It's in the evidence vault.", _what joinString ", "], "success"] call _fnc_reply;

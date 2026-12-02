@@ -33,11 +33,11 @@ class CfgRemoteExec
         class ALife_fnc_locker { allowedTargets = 2; };
         class ALife_fnc_shopSell { allowedTargets = 2; };
         class ALife_fnc_requestGather { allowedTargets = 2; };
-        class ALife_fnc_skills { allowedTargets = 2; };
+        class ALife_fnc_skillsLearn { allowedTargets = 2; };
         class ALife_fnc_requestProcess { allowedTargets = 2; };
         class ALife_fnc_buyLicence { allowedTargets = 2; };
         class ALife_fnc_garage { allowedTargets = 2; };
-        class ALife_fnc_house { allowedTargets = 2; };
+        class ALife_fnc_houseRequest { allowedTargets = 2; };
         class ALife_fnc_completeRevive { allowedTargets = 2; };
         class ALife_fnc_containerOpen { allowedTargets = 2; };
         class ALife_fnc_containerTransfer { allowedTargets = 2; };

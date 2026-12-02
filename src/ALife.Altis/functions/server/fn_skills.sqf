@@ -1,6 +1,6 @@
 /*
-    ALife_fnc_skills (server; "learn" is called by the client: the phone's
-    Perks app)
+    ALife_fnc_skills (server; "learn" is called by the client -- the phone's
+    Perks app -- through ALife_fnc_skillsLearn)
 
     Skills and the talent tree (config\CfgSkills.hpp). XP and perk ranks
     live in the database (player_skills, player_perks, the extension's
@@ -22,9 +22,10 @@
 params [["_mode", "", [""]]];
 
 if (!isServer) exitWith {};
-// Clients may only "learn" (checked below); "load" and "xp" are server-only,
-// or anyone could hand themselves XP.
-if (isRemoteExecuted && { _mode != "learn" }) exitWith {};
+// Not callable over the network: clients reach "learn" through
+// ALife_fnc_skillsLearn, so "load" and "xp" stay server-only. (Not an
+// isRemoteExecuted check: that's also true when the server calls this from
+// inside a client's request, e.g. XP from mining.)
 
 switch (_mode) do {
     case "load": {

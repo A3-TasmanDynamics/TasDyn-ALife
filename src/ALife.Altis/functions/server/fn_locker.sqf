@@ -129,7 +129,8 @@ if (_mode == "close" && { _unit isEqualType "" } && { !isRemoteExecuted }) exitW
 
 // ---- (server) save a locker's virtual items ------------------------------
 if (_mode == "saveItems") exitWith {
-    if (isRemoteExecuted) exitWith {};
+    // (No isRemoteExecuted check: it's called from inside a client's request,
+    // ALife_fnc_containerTransfer. Saving what the server holds is harmless.)
     private _id = _unit;
     private _c = (missionNamespace getVariable ["ALife_containers", createHashMap]) getOrDefault [_id, createHashMap];
     if (count _c == 0) exitWith {};
