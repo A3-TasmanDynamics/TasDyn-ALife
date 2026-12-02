@@ -42,6 +42,8 @@
         [unit, "guess", code]                 - a keypad guess (a string of digits)
         [unit, "police", "secure" | "destroy" | "count"]
         [objNull, "police", "timeout"]        - (server) reseal it
+        [objNull, "deposit", [items, cash]]   - (server) seized elsewhere (a raided house's
+                                                storage): into the vault, saved
 */
 
 params [["_unit", objNull, [objNull]], ["_mode", "", [""]], ["_arg", ""]];
@@ -49,7 +51,8 @@ params [["_unit", objNull, [objNull]], ["_mode", "", [""]], ["_arg", ""]];
 if (!isServer) exitWith {};
 private _cfg = missionConfigFile >> "CfgALife" >> "Evidence";
 // (The server itself: "load", and "police" "timeout" with no unit.)
-if (_mode != "load" && { isNull _unit } && { !(_mode == "police" && { _arg in ["timeout", "save"] }) }) exitWith {};
+if (_mode == "deposit" && { isRemoteExecuted }) exitWith {};
+if (!(_mode in ["load", "deposit"]) && { isNull _unit } && { !(_mode == "police" && { _arg in ["timeout", "save"] }) }) exitWith {};
 if (isRemoteExecuted && { remoteExecutedOwner != owner _unit }) exitWith { ["spoof", _unit, "evidence", remoteExecutedOwner] call ALife_fnc_anticheat; };
 if (isRemoteExecuted && { ["rate", _unit, "evidence"] call ALife_fnc_anticheat }) exitWith {};
 
@@ -197,6 +200,15 @@ private _fnc_reset = {
 };
 
 switch (_mode) do {
+    case "deposit": {
+        _arg params [["_items", [], [[]]], ["_cash", 0, [0]]];
+        if (isNil "ALife_evidence") exitWith {};
+        private _store = ALife_evidence get "items";
+        { if (_x isEqualTypeParams ["", 0] && { (_x select 1) > 0 }) then { _store set [_x select 0, (_store getOrDefault [_x select 0, 0]) + (_x select 1)]; }; } forEach _items;
+        ALife_evidence set ["cash", (ALife_evidence get "cash") + (_cash max 0)];
+        call _fnc_save;
+    };
+
     case "load": {
         call _fnc_empty;
         ALife_vault = createHashMapFromArray [["stage", 0], ["cooldownUntil", 0], ["robbers", []]];

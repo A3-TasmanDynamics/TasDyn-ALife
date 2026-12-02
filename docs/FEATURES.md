@@ -57,6 +57,18 @@ column, *In progress* is **In progress**, *Ideas* is **To do**. Update both when
 - Licences: driver, truck, pilot, boat, dive, gun, hunting, home, rebel, and one per processing
   route.
 
+**Houses**
+- Any of Altis's own houses can be bought by a civilian (Windows on it, or standing inside): sheds,
+  small houses, houses and large houses, priced by size, from the bank. Up to 2 each; sell back for
+  half.
+- Garages (Altis's roller-door garages) are bought the same way: $75,000, up to 2 on top of your
+  houses, with a vehicle garage, a spawn point and a little storage.
+- Lock and unlock every door; give keys to other players, change the locks to take them back.
+- Storage for items and cash (more in bigger houses), a spawn point, and a garage at the house.
+- Your houses (and ones you have a key to) are marked on your map.
+- Police can raid a wanted owner's house and seize illegal items from its storage; robbers can cut
+  the lock with bolt cutters while the owner is online, which alerts the owner and police.
+
 **Economy**
 - Cash and bank are separate; ATMs for deposits, withdrawals and transfers.
 - Dynamic market: buying pushes prices up, selling pushes them down, prices recover over time and
@@ -147,13 +159,13 @@ column, *In progress* is **In progress**, *Ideas* is **To do**. Update both when
 
 ## In progress
 
-- **Houses**: in the database, on the dashboard, leaderboards and admin pages, but buying and
-  owning a house in game isn't built yet.
 - **Gangs**: managed on the website (invite, ranks, remove), with gang leaderboards and an admin
   board, but creating, leaving and disbanding a gang in game isn't built yet.
 - **Phone apps**: Gang, Keys and Admin show as "coming soon".
 - **Farming, part 2: plant and grow**: seeds, farm plots and growth over time, on top of the
-  public orchards. Needs design decisions first.
+  public orchards. **Dev only until release**: built behind a switch that's off on the live
+  server (staff can test it), and turned on when it ships. Needs design decisions first.
+  Part 1 (the public orchards and presses) is live for everyone.
 - **Farm markers**: the 7 orchards (`farm_*`) and 6 presses (`process_cider` ...) need placing in Eden.
 - **More skills**: the talent tree takes more branches easily (driving, police, crime, ...).
 - **Live map terrain**: the export script is ready (`feat/map-export`); waiting on an export from

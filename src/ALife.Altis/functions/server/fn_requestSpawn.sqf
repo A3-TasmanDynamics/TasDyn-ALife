@@ -27,7 +27,7 @@ if ((_record getOrDefault ["status", ""]) != "OK") exitWith {
     [[], "", "Your session has expired. Please reconnect."] remoteExecCall ["ALife_fnc_spawnApproved", _owner];
 };
 
-private _options = [_record, _faction] call ALife_fnc_spawnOptions;
+private _options = [_record, _faction, _uid] call ALife_fnc_spawnOptions;
 private _index = _options findIf { (_x select 0) == _key };
 if (_index < 0) exitWith {
     diag_log format ["[ALife] %1 asked for spawn '%2' which isn't a %3 spawn point", _uid, _key, _faction];
@@ -37,8 +37,8 @@ if (_index < 0) exitWith {
 (_options select _index) params ["", "_name", "", "_pos"];
 
 private _target = [_pos select 0, _pos select 1, 0];
-if (_key == "last") then {
-    _target = +_pos; // exact stored position (may be upstairs)
+if (_key == "last" || { (_key select [0, 6]) == "house_" }) then {
+    _target = +_pos; // exact stored position (may be upstairs) / inside the house
 } else {
     private _radius = getNumber (missionConfigFile >> "CfgSpawnPoints" >> _faction >> _key >> "radius") max 5;
     private _clear = _target findEmptyPosition [0, _radius, "C_man_1"];

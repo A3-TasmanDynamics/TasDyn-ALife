@@ -37,6 +37,7 @@ class CfgRemoteExec
         class ALife_fnc_requestProcess { allowedTargets = 2; };
         class ALife_fnc_buyLicence { allowedTargets = 2; };
         class ALife_fnc_garage { allowedTargets = 2; };
+        class ALife_fnc_house { allowedTargets = 2; };
         class ALife_fnc_completeRevive { allowedTargets = 2; };
         class ALife_fnc_containerOpen { allowedTargets = 2; };
         class ALife_fnc_containerTransfer { allowedTargets = 2; };
@@ -67,6 +68,7 @@ class CfgRemoteExec
         class ALife_fnc_admin { allowedTargets = 1; };
         class ALife_fnc_resourceProgress { allowedTargets = 1; };
         class ALife_fnc_garageMenu { allowedTargets = 1; };
+        class ALife_fnc_houseMenu { allowedTargets = 1; };
         class ALife_fnc_lockerClient { allowedTargets = 1; };
         class ALife_fnc_licenceShop { allowedTargets = 1; };
         class ALife_fnc_reviveApplied { allowedTargets = 1; };

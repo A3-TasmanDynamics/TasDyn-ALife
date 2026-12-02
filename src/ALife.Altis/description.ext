@@ -60,6 +60,7 @@ corpseRemovalMaxTime = 900;
 #include "config\CfgMarket.hpp"
 #include "config\CfgResources.hpp"
 #include "config\CfgSkills.hpp"
+#include "config\CfgHouses.hpp"
 #include "config\CfgCrimes.hpp"
 #include "config\CfgLicences.hpp"
 #include "config\CfgPhone.hpp"

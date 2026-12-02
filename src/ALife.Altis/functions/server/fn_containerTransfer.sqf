@@ -2,8 +2,8 @@
     ALife_fnc_containerTransfer (server, called by the client; remoteExecCall
     so it runs in one go, with no other request in between)
 
-    Moves items and cash between a player and a container (dropped bag or
-    vehicle trunk). The client only says what it wants; everything is
+    Moves items and cash between a player and a container (dropped bag,
+    vehicle trunk, locker or house storage). The client only says what it wants; everything is
     checked here: distance, what each side actually has, the player's carry
     weight and the container's space. Amounts are clamped, never trusted.
 
@@ -51,9 +51,20 @@ if (count _container == 0 || { isNull (_container get "object") }) exitWith {
 private _object = _container get "object";
 private _isVehicle = (_container get "kind") == "vehicle";
 private _isLocker = (_container get "kind") == "locker";
+private _isHouse = (_container get "kind") == "house";
 if (_isLocker && { (_container get "owner") != _uid || { (_container get "faction") != _faction } }) exitWith {};
 if (_isLocker) then { _cash = 0; }; // lockers hold items, not money
-if (_unit distance _object > ([4, 8] select _isVehicle)) exitWith { "Get closer." call _fnc_reply; };
+// A house: its owner, key holders, or anyone while it's broken into (checked every time).
+if (_isHouse && { !(["canUse", _unit, objNull, _container] call ALife_fnc_house) }) exitWith {
+    "It's locked." call _fnc_reply;
+    [_unit, ""] call ALife_fnc_containerSend;
+};
+private _range = switch (true) do {
+    case _isHouse: { getNumber (missionConfigFile >> "CfgHouses" >> "range") + 2 };
+    case _isVehicle: { 8 };
+    default { 4 };
+};
+if (_unit distance _object > _range) exitWith { "Get closer." call _fnc_reply; };
 
 private _stock = _container get "items";
 private _carry = [_record getOrDefault ["perks", createHashMap], _unit] call ALife_fnc_carryWeight; // with Strong Back and their backpack
@@ -130,8 +141,10 @@ if ((_container get "kind") == "ground" && { count _stock == 0 } && { (_containe
     ALife_containers deleteAt _id;
 };
 
-// A locker's items are saved with it (faction_lockers.items).
+// A locker's items are saved with it (faction_lockers.items); a house's
+// storage with the house (houses.storage).
 if (_isLocker && { _moved isNotEqualTo [] }) then { ["saveItems", _id] call ALife_fnc_locker; };
+if (_isHouse && { _moved isNotEqualTo [] }) then { ["save", _id] call ALife_fnc_house; };
 
 // An owned vehicle's trunk is saved with the vehicle (vehicles.inventory).
 if (_isVehicle && { _moved isNotEqualTo [] }) then {

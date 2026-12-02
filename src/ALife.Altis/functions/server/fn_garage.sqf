@@ -2,7 +2,9 @@
     ALife_fnc_garage (server, called by the client: the garage window)
 
     The garage at a vehicle shop (any CfgShops "vehicles" placement for the
-    player's faction). Lists the player's vehicles for that faction, takes
+    player's faction), or at a house you own or have a key to (placement
+    "house:<house key>", ALife_fnc_house; vehicles come out beside you, and
+    aren't sold there). Lists the player's vehicles for that faction, takes
     one out at the shop's spawn point (impounded ones for a release fee,
     from the bank -- CfgGarage), stores an owned vehicle parked nearby, and
     sells one that's in the garage back (its shop sell price, into the
@@ -114,11 +116,19 @@ if (_mode in ["adminList", "adminPull", "adminStore"]) exitWith {
 };
 
 private _faction = _unit getVariable ["alife_faction", ""];
-private _info = [_placement] call ALife_fnc_shopInfo;
 if ((_record getOrDefault ["status", ""]) != "OK" || { !alive _unit } || { _faction == "" }) exitWith {};
-if (_info isEqualTo [] || { (_info select 0) != "vehicles" } || { getText ((_info select 2) >> "side") != _faction }) exitWith {};
-_info params ["", "_place"];
-if (!([_unit, _place] call ALife_fnc_atPlace)) exitWith { "You're not at the garage." call _fnc_reply; };
+private _atHouse = (_placement select [0, 6]) == "house:";
+private _place = configNull;
+if (_atHouse) then {
+    private _house = ((missionNamespace getVariable ["ALife_houses", createHashMap]) getOrDefault [_placement select [6], createHashMap]) getOrDefault ["object", objNull];
+    if (!(["access", _unit, _house] call ALife_fnc_house)) then { _place = nil; };
+} else {
+    private _info = [_placement] call ALife_fnc_shopInfo;
+    if (_info isEqualTo [] || { (_info select 0) != "vehicles" } || { getText ((_info select 2) >> "side") != _faction }) exitWith { _place = nil; };
+    _place = _info select 1;
+    if (!([_unit, _place] call ALife_fnc_atPlace)) then { _place = nil; };
+};
+if (isNil "_place") exitWith { "You're not at the garage." call _fnc_reply; };
 private _cfg = missionConfigFile >> "CfgGarage";
 // The release fee: a share of what the vehicle costs in the shops.
 private _fnc_fee = {
@@ -200,6 +210,7 @@ switch (_mode) do {
         private _row = (call _fnc_list) select { (_x select 0) == _id };
         if (_row isEqualTo []) exitWith { "That vehicle isn't in your garage." call _fnc_reply; };
         (_row select 0) params ["", "_class", "_plate", "_status", "", "", "_price"];
+        if (_atHouse) exitWith { "Sell vehicles at a vehicle shop's garage." call _fnc_reply; };
         if (_status != "garaged") exitWith { (["Store it in the garage first.", "Get it out of the impound first."] select (_status == "impounded")) call _fnc_reply; };
         if (_price <= 0) exitWith { "That vehicle can't be sold here." call _fnc_reply; };
         private _token = format ["vsell-%1-%2-%3", _uid, _id, round (diag_tickTime * 1000)];

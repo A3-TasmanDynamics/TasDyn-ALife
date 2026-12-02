@@ -365,11 +365,24 @@ CREATE TABLE houses (
     price            BIGINT NOT NULL,
     storage          JSONB NOT NULL DEFAULT '[]'::jsonb,  -- [[key,value],...] pairs
     locked           BOOLEAN NOT NULL DEFAULT true,
+    kind             TEXT NOT NULL DEFAULT 'house' CHECK (kind IN ('house', 'garage')),  -- CfgHouses: counted separately
     created_at       TIMESTAMPTZ NOT NULL DEFAULT now(),
     updated_at       TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
 CREATE INDEX idx_houses_owner_player_id ON houses(owner_player_id);
+
+-- Keys: anyone the owner gives one to can get in and use the storage (until
+-- the owner changes the locks or sells). A bought map house's house_key is
+-- "<class>@<x>_<y>" (its class and position in whole metres).
+CREATE TABLE house_keys (
+    house_id    BIGINT NOT NULL REFERENCES houses(id) ON DELETE CASCADE,
+    player_id   BIGINT NOT NULL REFERENCES players(id) ON DELETE CASCADE,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (house_id, player_id)
+);
+
+CREATE INDEX idx_house_keys_player_id ON house_keys(player_id);
 
 -- ---------------------------------------------------------------------------
 -- Gang finances + activity log.

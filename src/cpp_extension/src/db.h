@@ -170,6 +170,12 @@ public:
     bool Skills(const std::string& op, const std::vector<std::string>& args, std::string& outResponse,
                 std::string& outError);
 
+    // Houses (houses, house_keys): see db.cpp and HandleHouse for the ops.
+    // "buy" / "sell" answer a status in outResponse ("OK:<id>", "LIMIT",
+    // "TAKEN", "INSUFFICIENT", "NOT_YOURS", ...) and return true.
+    bool House(const std::string& op, const std::vector<std::string>& args, std::string& outResponse,
+               std::string& outError);
+
 private:
     PGconn* conn_ = nullptr;
     mutable std::mutex mutex_;
