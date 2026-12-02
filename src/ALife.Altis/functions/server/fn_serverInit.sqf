@@ -98,6 +98,15 @@ addMissionEventHandler ["EntityKilled", {
 
     private _record = ALife_sessions getOrDefault [_uid, createHashMap];
     _record set [_faction + "_alive", false];
+
+    // The weapon in their hands falls to the ground beside the body (Arma
+    // does that), so it isn't in the body's loadout: remembered on the body,
+    // so a revive gives it back (ALife_fnc_completeRevive).
+    _unit spawn {
+        sleep 1.5;
+        if (isNull _this) exitWith {};
+        _this setVariable ["alife_dropped", nearestObjects [_this, ["WeaponHolderSimulated"], 6]];
+    };
 }];
 
 // Respawning instead of being revived: the old body can't be revived any more.

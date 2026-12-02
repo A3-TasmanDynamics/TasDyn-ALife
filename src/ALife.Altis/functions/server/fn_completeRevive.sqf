@@ -31,6 +31,32 @@ _unit hideObjectGlobal false;
 _unit setVariable ["alife_uid", _uid];
 _unit setVariable ["alife_faction", _faction];
 _unit setVariable ["alife_name", name _unit, true];
+// The weapon they were holding fell beside the body when they died (see
+// EntityKilled in ALife_fnc_serverInit): back in its slot, if that slot is
+// empty. A pile is only taken if everything in it fits (no copies left behind).
+if (!isNull _body && { _loadout isEqualType [] } && { count _loadout >= 3 }) then {
+    {
+        private _holder = _x;
+        if (!isNull _holder && { (itemCargo _holder) isEqualTo [] } && { (magazineCargo _holder) isEqualTo [] } && { (backpackCargo _holder) isEqualTo [] }) then {
+            private _plan = [];
+            private _fits = true;
+            {
+                private _slot = switch (getNumber (configFile >> "CfgWeapons" >> (_x select 0) >> "type")) do {
+                    case 1: { 0 };  // rifle
+                    case 4: { 1 };  // launcher
+                    case 2: { 2 };  // handgun
+                    default { -1 };
+                };
+                if (_slot < 0 || { (_loadout select _slot) isNotEqualTo [] } || { (_plan findIf { (_x select 0) == _slot }) >= 0 }) exitWith { _fits = false; };
+                _plan pushBack [_slot, _x];
+            } forEach weaponsItemsCargo _holder;
+            if (_fits && { _plan isNotEqualTo [] }) then {
+                { _loadout set [_x select 0, _x select 1]; } forEach _plan;
+                deleteVehicle _holder;
+            };
+        };
+    } forEach (_body getVariable ["alife_dropped", []]);
+};
 if (!isNull _body) then { deleteVehicle _body; };
 
 private _record = ALife_sessions getOrDefault [_uid, createHashMap];
