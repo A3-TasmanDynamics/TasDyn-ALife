@@ -16,7 +16,7 @@
     in whole metres -- Altis's buildings never move.
 
     Everyone sees, on the building (public variables):
-        alife_house        [id, ownerUid, ownerName, keyUids] ([] = for sale)
+        alife_house        [id, ownerUid, ownerName, keyUids, storageLevel] ([] = for sale)
         alife_houseLocked  BOOL
         alife_houseOpen    0 = shut, 1 = broken into, 2 = raided by police
         bis_disabled_Door_N  1 = that door won't open (Arma's own doors)
@@ -26,7 +26,12 @@
         ["buy", unit, house]              *
         ["sell", unit, house]             *  (storage must be empty)
         ["lock", unit, house]             *  lock / unlock: owner, key holders
-        ["storage", unit, house]          *  open its storage
+        ["storage", unit, house]          *  open its storage (items and cash)
+        ["gear", unit, house]             *  open its gear storage: a crate in Arma's inventory, one
+                                             person at a time (weapons, clothing, magazines)
+        ["gearSave", unit, house]         *  save the open gear crate (Take / Put)
+        ["gearClose", unit, house]        *  save it and take it away
+        ["upgrade", unit, house]          *  the owner: one storage level up (CfgHouses >> Upgrades), from the bank
         ["giveKey", unit, house, player]  *  the owner gives someone nearby a key
         ["changeLocks", unit, house]      *  the owner: every key stops working
         ["raid", unit, house]             *  police: start breaking the door in (owner wanted)
@@ -36,6 +41,7 @@
         ["canUse", unit, objNull, container] - (server) BOOL: may they use this storage?
         ["access", unit, house]           - (server) BOOL: owner / key holder, close enough (the garage)
         ["save", containerId]             - (server) save a house's storage
+        ["gearShut", key]                 - (server) save and take away a house's gear crate (walked off, left, died)
         ["shut", key]                     - (server) a broken-into house shuts again (brokenFor)
         ["alarmCheck", key]               - (server) a break-in that was given up: alarm off
         ["spawns", uid]                   - (server) [[key, name, description, position], ...]
@@ -46,6 +52,7 @@ params [["_mode", "", [""]], ["_unit", objNull, [objNull, ""]], ["_house", objNu
 
 if (!isServer) exitWith {};
 if (isNil "ALife_houses") then { ALife_houses = createHashMap; ALife_housePending = createHashMap; };
+if (isNil "ALife_houseBoxes") then { ALife_houseBoxes = createHashMap; }; // house key -> [gear crate, uid of who has it open]
 private _cfg = missionConfigFile >> "CfgHouses";
 
 // ---- Helpers ---------------------------------------------------------------
@@ -62,6 +69,11 @@ private _fnc_object = {
     ((nearestObjects [_pos, [_class], 8]) select { (_x call _fnc_key) == _key }) param [0, objNull]
 };
 private _fnc_size = { _cfg >> "Sizes" >> getText (_cfg >> "Buildings" >> typeOf _this >> "size") };
+// How much fits ("storage": items, "gear": the crate), with its upgrades.
+private _fnc_capacity = {
+    params ["_e", "_what"];
+    round (getNumber (((_e get "object") call _fnc_size) >> _what) * (1 + (_e getOrDefault ["level", 0]) * getNumber (_cfg >> "Upgrades" >> "addPerLevel")))
+};
 // "Small house, Kavala".
 private _fnc_name = {
     private _town = nearestLocations [getPosWorld _this, ["NameCityCapital", "NameCity", "NameVillage", "NameLocal"], 3000];
@@ -72,7 +84,7 @@ private _fnc_name = {
 private _fnc_publish = {
     private _e = _this;
     private _o = _e get "object";
-    _o setVariable ["alife_house", [_e get "id", _e get "owner", _e get "ownerName", _e get "keys"], true];
+    _o setVariable ["alife_house", [_e get "id", _e get "owner", _e get "ownerName", _e get "keys", _e getOrDefault ["level", 0]], true];
     _o setVariable ["alife_houseLocked", _e get "locked", true];
     _o setVariable ["alife_houseOpen", [[0, 1] select (time < (_e getOrDefault ["openUntil", 0])), 2] select (_e getOrDefault ["raided", false]), true];
 };
@@ -121,10 +133,51 @@ private _fnc_container = {
         ["title", (_e get "object") call _fnc_name],
         ["items", _stock],
         ["cash", _cash],
-        ["capacity", getNumber (((_e get "object") call _fnc_size) >> "storage")],
+        ["capacity", [_e, "storage"] call _fnc_capacity],
         ["created", time]
     ]];
     _id
+};
+// ---- Gear storage: a crate, like a police locker's (ALife_fnc_gearCrate) ----
+// The gear in the database (answered in parts); a STRING if it couldn't be read.
+private _fnc_gearLoad = {
+    private _e = _this;
+    private _text = "";
+    private _parts = 1;
+    private _ok = true;
+    for "_i" from 0 to 200 do {
+        if (_i >= _parts) exitWith {};
+        private _r = ["house", ["gear", _e get "id", str _i]] call ALife_fnc_extension;
+        if ((_r select [0, 3]) != "OK:") exitWith { _ok = false; diag_log format ["[ALife] house %1 gear load failed: %2", _e get "id", _r]; };
+        private _rest = _r select [3];
+        private _colon = _rest find ":";
+        _parts = parseNumber (_rest select [0, _colon]);
+        _text = _text + (_rest select [_colon + 1]);
+    };
+    if (!_ok) exitWith { "ERROR" };
+    private _gear = parseSimpleArray _text;
+    if !(_gear isEqualType []) exitWith { [] };
+    _gear
+};
+// Save the open crate of a house (by key); true if saved (or nothing's open).
+private _fnc_gearSave = {
+    private _key = _this;
+    (ALife_houseBoxes getOrDefault [_key, []]) params [["_box", objNull]];
+    private _e = ALife_houses getOrDefault [_key, createHashMap];
+    if (isNull _box || { count _e == 0 }) exitWith { true };
+    private _r = ["house", ["setGear", _e get "id", str (["read", _box] call ALife_fnc_gearCrate)]] call ALife_fnc_extension;
+    if (_r != "OK") then { diag_log format ["[ALife] house %1 gear save failed: %2", _e get "id", _r]; };
+    _r == "OK"
+};
+// Save it and take it away; false (and it stays, hidden) if it couldn't be saved.
+private _fnc_gearClose = {
+    private _key = _this;
+    (ALife_houseBoxes getOrDefault [_key, []]) params [["_box", objNull]];
+    if (isNull _box) exitWith { ALife_houseBoxes deleteAt _key; true };
+    if (!(_key call _fnc_gearSave)) exitWith { false };
+    deleteVehicle _box;
+    ALife_houseBoxes deleteAt _key;
+    true
 };
 private _fnc_canUse = {
     params ["_who", "_e"];
@@ -189,13 +242,13 @@ switch (_mode) do {
             if ((_r select [0, 3]) != "OK:") exitWith { diag_log format ["[ALife] houses failed to load: %1", _r]; };
             private _rows = parseSimpleArray (_r select [3]);
             {
-                _x params [["_id", ""], ["_key", ""], ["_owner", ""], ["_ownerName", ""], ["_price", 0], ["_locked", true], ["_keys", []]];
+                _x params [["_id", ""], ["_key", ""], ["_owner", ""], ["_ownerName", ""], ["_price", 0], ["_locked", true], ["_keys", []], ["_level", 0]];
                 private _o = _key call _fnc_object;
                 if (isNull _o) then {
                     diag_log format ["[ALife] house %1 (%2): the building isn't on the map", _id, _key];
                 } else {
                     private _e = createHashMapFromArray [["id", _id], ["key", _key], ["object", _o], ["owner", _owner], ["ownerName", _ownerName],
-                        ["price", _price], ["locked", _locked], ["keys", _keys], ["openUntil", 0], ["raided", false]];
+                        ["price", _price], ["locked", _locked], ["keys", _keys], ["openUntil", 0], ["raided", false], ["level", _level]];
                     ALife_houses set [_key, _e];
                     _e call _fnc_publish;
                     [_o, _locked] call _fnc_doors;
@@ -218,6 +271,13 @@ switch (_mode) do {
         count _e > 0 && { (_e get "owner") == _uid || { _uid in (_e get "keys") } } && { _unit distance _house <= getNumber (_cfg >> "range") }
     };
     case "save": { _unit call _fnc_save };
+    case "gearShut": {
+        private _key = _unit;
+        if (!(_key call _fnc_gearClose)) then {
+            // Couldn't save: try again shortly (the crate stays, hidden, until then).
+            _key spawn { sleep 10; ["gearShut", _this] call ALife_fnc_house; };
+        };
+    };
     case "alarmCheck": {
         private _e = ALife_houses getOrDefault [_unit, createHashMap];
         if (count _e > 0 && { time >= (_e getOrDefault ["openUntil", 0]) }) then { [_e, false] call _fnc_alarm; };
@@ -258,6 +318,16 @@ switch (_mode) do {
         // ---- Client requests ---------------------------------------------------
         if (!(_unit isEqualType objNull) || { isNull _unit } || { isNull _house }) exitWith {};
         if (isRemoteExecuted && { remoteExecutedOwner != owner _unit }) exitWith { ["spoof", _unit, "house", remoteExecutedOwner] call ALife_fnc_anticheat; };
+        // The open gear crate: saved on every Take / Put (as often as they move things -- not rate limited).
+        if (_mode in ["gearSave", "gearClose"]) exitWith {
+            private _key = _house call _fnc_key;
+            (ALife_houseBoxes getOrDefault [_key, []]) params [["_box", objNull], ["_by", ""]];
+            if (isNull _box || { _by != getPlayerUID _unit }) exitWith {};
+            if (_mode == "gearSave") exitWith { _key call _fnc_gearSave; };
+            if (!(_key call _fnc_gearClose)) then {
+                ["The gear storage couldn't be saved. Close it again in a moment.", "warning"] remoteExecCall ["ALife_fnc_notify", owner _unit];
+            };
+        };
         if (isRemoteExecuted && { ["rate", _unit, "house"] call ALife_fnc_anticheat }) exitWith {};
         private _owner = owner _unit;
         private _fnc_reply = { (if (_this isEqualType []) then { _this } else { [_this, "warning"] }) remoteExecCall ["ALife_fnc_notify", _owner]; };
@@ -311,6 +381,10 @@ switch (_mode) do {
                 if (_cid == "") exitWith { "Couldn't check the storage. Try again." call _fnc_reply; };
                 private _c = ALife_containers get _cid;
                 if (count (_c get "items") > 0 || { (_c get "cash") > 0 }) exitWith { "Empty the storage before you sell." call _fnc_reply; };
+                if (!isNull ((ALife_houseBoxes getOrDefault [_key, []]) param [0, objNull])) exitWith { "Someone's using the gear storage. Try again when it's closed." call _fnc_reply; };
+                private _gear = _e call _fnc_gearLoad;
+                if (_gear isEqualType "") exitWith { "Couldn't check the gear storage. Try again." call _fnc_reply; };
+                if (!(["empty", _gear] call ALife_fnc_gearCrate)) exitWith { "Empty the gear storage (weapons, clothing) before you sell." call _fnc_reply; };
                 private _payout = round ((_e get "price") * getNumber (_cfg >> "sellRate"));
                 private _token = format ["hsell-%1-%2-%3", _uid, _e get "id", round (diag_tickTime * 1000)];
                 private _r = ["house", ["sell", _e get "id", _uid, _payout toFixed 0, _token]] call ALife_fnc_extension;
@@ -350,6 +424,76 @@ switch (_mode) do {
                 private _cid = _e call _fnc_container;
                 if (_cid == "") exitWith { "Couldn't open the storage. Try again." call _fnc_reply; };
                 [_unit, _cid] call ALife_fnc_containerSend;
+            };
+
+            case "gear": {
+                if (count _e == 0) exitWith { "Nobody owns this house." call _fnc_reply; };
+                if (!([_unit, _e] call _fnc_canUse)) exitWith { "It's locked." call _fnc_reply; };
+                // One crate per house, one person at a time (two crates of the same gear would copy it).
+                (ALife_houseBoxes getOrDefault [_key, []]) params [["_old", objNull], ["_by", ""]];
+                if (!isNull _old && { _by != _uid }) exitWith { "Someone else is using the gear storage." call _fnc_reply; };
+                if (!(_key call _fnc_gearClose)) exitWith { "The gear storage is busy saving. Try again in a moment." call _fnc_reply; };
+                private _gear = _e call _fnc_gearLoad;
+                if (_gear isEqualType "") exitWith { "Couldn't open the gear storage. Try again." call _fnc_reply; };
+                private _box = createVehicle [getText (_cfg >> "gearCrate"), [0, 0, 0], [], 0, "CAN_COLLIDE"];
+                _box setPosASL AGLToASL (_unit modelToWorld [0, 0.8, 0]);  // on their floor, upstairs too
+                _box setDir getDir _unit;
+                _box allowDamage false;
+                clearWeaponCargoGlobal _box;
+                clearMagazineCargoGlobal _box;
+                clearItemCargoGlobal _box;
+                clearBackpackCargoGlobal _box;
+                _box setMaxLoad ([_e, "gear"] call _fnc_capacity);
+                ["fill", _box, _gear] call ALife_fnc_gearCrate;
+                // Hidden on everyone else's screen (ALife_fnc_lockerClient, as a locker's crate).
+                _box setVariable ["alife_lockerOwner", _uid, true];
+                _box setVariable ["alife_lockerHouse", _house, true];
+                ["hide", _box] remoteExecCall ["ALife_fnc_lockerClient", -_owner, _box];
+                ALife_houseBoxes set [_key, [_box, _uid]];
+                ["opened", _box] remoteExecCall ["ALife_fnc_lockerClient", _owner];
+                diag_log format ["[ALife] %1 opened the gear storage of house %2", _uid, _e get "id"];
+                // Walked off, left, died, or locked out (the owner locked up after a break-in): saved and removed.
+                [_key, _box, _unit] spawn {
+                    params ["_key", "_box", "_unit"];
+                    private _check = createHashMapFromArray [["houseKey", _key]];
+                    waitUntil {
+                        sleep 2;
+                        isNull _box || { isNull _unit } || { !alive _unit } || { _unit distance _box > 12 }
+                            || { !(["canUse", _unit, objNull, _check] call ALife_fnc_house) }
+                    };
+                    if (!isNull _box) then { ["gearShut", _key] call ALife_fnc_house; };
+                };
+            };
+
+            case "upgrade": {
+                if (!_mineHouse) exitWith { "Only the owner can upgrade the storage." call _fnc_reply; };
+                private _max = getNumber (_cfg >> "Upgrades" >> "levels");
+                private _level = _e getOrDefault ["level", 0];
+                if (_level >= _max) exitWith { "The storage is as big as it gets." call _fnc_reply; };
+                private _cost = round (getNumber ((_house call _fnc_size) >> "price") * getNumber (_cfg >> "Upgrades" >> "costRate") * (_level + 1));
+                if (_cost <= 0) exitWith {};
+                private _token = format ["hup-%1-%2-%3", _uid, _e get "id", round (diag_tickTime * 1000)];
+                private _r = ["house", ["upgrade", _e get "id", _uid, _cost toFixed 0, str _max, _token]] call ALife_fnc_extension;
+                if ((_r select [0, 3]) != "OK:") exitWith {
+                    if (_r == "INSUFFICIENT") then {
+                        format ["The upgrade is %1, from your bank. You don't have enough.", _cost call _money] call _fnc_reply;
+                    } else {
+                        diag_log format ["[ALife] house upgrade %1 by %2 failed: %3", _e get "id", _uid, _r];
+                        "Couldn't upgrade it. Try again." call _fnc_reply;
+                    };
+                };
+                _record set ["civ_bank", (_record getOrDefault ["civ_bank", 0]) - _cost];
+                _e set ["level", parseNumber (_r select [3])];
+                _e call _fnc_publish;
+                // Already loaded / open: bigger now.
+                private _c = (missionNamespace getVariable ["ALife_containers", createHashMap]) getOrDefault [format ["house_%1", _e get "id"], createHashMap];
+                if (count _c > 0) then { _c set ["capacity", [_e, "storage"] call _fnc_capacity]; };
+                private _box = (ALife_houseBoxes getOrDefault [_key, []]) param [0, objNull];
+                if (!isNull _box) then { _box setMaxLoad ([_e, "gear"] call _fnc_capacity); };
+                diag_log format ["[ALife] %1 upgraded house %2 storage to level %3 for $%4", _uid, _e get "id", _e get "level", _cost];
+                ["log", _unit, "house.upgrade", [["house", _key], ["id", _e get "id"], ["level", _e get "level"], ["cost", _cost]]] call ALife_fnc_anticheat;
+                [format ["Storage upgraded to level %1 of %2 for %3: room for %4 items and more gear.", _e get "level", _max, _cost call _money,
+                    [_e, "storage"] call _fnc_capacity], "success"] call _fnc_reply;
             };
 
             case "giveKey": {
