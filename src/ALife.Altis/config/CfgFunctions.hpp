@@ -52,6 +52,7 @@ class CfgFunctions
             class garage {};         // client -> server: the garage (list / take out / store)
             class house {};          // houses: buy, sell, lock, keys, storage, raids and break-ins
             class houseRequest {};   // client -> server: the house menu (the only way in to house)
+            class gearCrate {};      // gear kept in a crate (lockers, house gear storage): read / fill
             class vehicleSpawn {};   // an owned vehicle into the world (shop, garage)
             class vehicleSpawnPoint {}; // where it appears: a spawn marker nearby, else a clear spot
             class anticheat {};      // event log, flags (rate, movement, state, gear, dupes, spoofed requests)

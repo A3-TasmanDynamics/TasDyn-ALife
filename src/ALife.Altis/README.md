@@ -206,18 +206,26 @@ More spots for one resource: add markers to its `zones[]` / `markers[]`; more tr
 Any building listed in `config/CfgHouses.hpp` (Altis's own houses, from the game's data) can be
 bought by a civilian: look at it up close, or stand inside, and press Windows.
 
-| Size | Buildings | Price | Storage |
-|---|---|---|---|
-| Garage | roller-door garages (up to `maxGarages`, 2, as well as your houses) | $75,000 | 50 |
-| Shed | stone sheds | $50,000 | 100 |
-| Small house | small houses, small stone houses | $125,000 | 200 |
-| House | shop houses, stone houses, run-down big houses | $250,000 | 350 |
-| Large house | big houses | $400,000 | 500 |
+| Size | Buildings | Price | Storage (items) | Gear (Arma mass) |
+|---|---|---|---|---|
+| Garage | roller-door garages (up to `maxGarages`, 2, as well as your houses) | $75,000 | 50 | 500 |
+| Shed | stone sheds | $50,000 | 100 | 1,000 |
+| Small house | small houses, small stone houses | $125,000 | 200 | 2,000 |
+| House | shop houses, stone houses, run-down big houses | $250,000 | 350 | 3,500 |
+| Large house | big houses | $400,000 | 500 | 5,000 |
 
-- Bought once from the bank, up to `maxOwned` (2) houses and `maxGarages` (2) garages each; selling pays back `sellRate` (half). The
-  storage must be empty to sell.
-- The owner and anyone they give a key to: lock / unlock (every door), storage (items and cash,
-  saved with the house), the garage (vehicles come out beside you), and a spawn point.
+- Bought once from the bank, up to `maxOwned` (2) houses and `maxGarages` (2) garages each; selling pays back `sellRate` (half). Both
+  storages must be empty to sell.
+- The owner and anyone they give a key to: lock / unlock (every door), storage, the garage
+  (vehicles come out beside you), and a spawn point. **Storage** has two parts:
+  - *Items and cash*: the trunk-style window (virtual items), saved with the house.
+  - *Weapons and gear*: a crate (`gearCrate`) appears beside you in Arma's own inventory, hidden
+    from everyone else, holding the house's weapons, clothing, vests, backpacks and magazines.
+    Saved on every take / put and when you close it; it's removed when you close it, walk off,
+    leave, die or lose access. One person at a time per house.
+- **Upgrades** (owner, Storage > Upgrade): each level adds `addPerLevel` (half) of the size's own
+  item and gear room, up to `levels` (3). Level *n* costs the size's price x `costRate` (0.25) x *n*,
+  from the bank, and isn't paid back on selling.
   "Change the locks" takes every key back.
 - Police raid a house while its owner is wanted (`raidTime`); then "Search the storage" seizes
   illegal items (`illegal = 1` in CfgItems) into the evidence vault.
@@ -226,7 +234,8 @@ bought by a civilian: look at it up close, or stand inside, and press Windows.
   (`house_robbery`); the storage is open to civilians until the owner locks up or `brokenFor` passes.
 - Houses near shops, processors, receptionists, the jail and the evidence vault aren't for sale
   (`blockedNear`).
-- Saved in `houses` / `house_keys` (`database/fixes/2026-12-02_house_keys.sql`); a house's key is
+- Saved in `houses` / `house_keys` (`database/fixes/2026-12-02_house_keys.sql`,
+  `2026-12-02_house_gear.sql` for `gear` and `storage_level`); a house's key is
   its class and position, e.g. `Land_i_House_Small_01_V1_F@3511_13012`.
 
 ## What's saved, and when

@@ -3,6 +3,11 @@
 // and press Windows. Owning one gives you:
 //   - storage: items and cash, the same window as a vehicle trunk (how much
 //     fits depends on the house's size);
+//   - gear storage: weapons, clothing, vests, backpacks and magazines, in a
+//     crate in Arma's own inventory (one person at a time; how much fits
+//     also depends on the size);
+//   - storage upgrades: the owner pays (bank) for more room in both, up to
+//     Upgrades >> levels;
 //   - a spawn point (the spawn screen lists your houses and ones you have
 //     a key to);
 //   - lock / unlock (every door), and keys you can give to other players;
@@ -13,7 +18,8 @@
 // every other garage.
 //
 // It's bought once from your bank and kept until you sell it back
-// (sellRate of what you paid, into your bank). Storage has to be empty to sell.
+// (sellRate of what you paid, into your bank). Both storages have to be empty
+// to sell, and upgrades aren't paid back.
 //
 // Getting into a locked house without a key:
 //   - police can raid it while its owner is wanted (raidTime s): the doors
@@ -42,17 +48,29 @@ class CfgHouses
     minCops = 2;              // police online for a break-in
     brokenFor = 600;          // seconds a broken-into house stays open (unless the owner locks it)
     crime = "house_robbery";  // CfgCrimes: what a robber is wanted for
+    gearCrate = "Box_NATO_Equip_F"; // what the gear sits in while it's open
 
-    // Sizes: price (bank), storage (weight it holds), kind ("house", the
-    // default, or "garage": counted against maxGarages). Each building class
-    // below picks one.
+    // Storage upgrades: each level adds addPerLevel of the size's own storage
+    // and gear room (0.5 = half as much again). Level n costs the size's price
+    // x costRate x n (a large house: $100,000, $200,000, $300,000).
+    class Upgrades
+    {
+        levels = 3;
+        addPerLevel = 0.5;
+        costRate = 0.25;
+    };
+
+    // Sizes: price (bank), storage (item weight it holds), gear (the gear
+    // crate's load, in Arma's own mass: a rifle is about 100, a vest 80-120,
+    // a uniform 30-40), kind ("house", the default, or "garage": counted
+    // against maxGarages). Each building class below picks one.
     class Sizes
     {
-        class garage { name = "Garage";       price = 75000;  storage = 50;  kind = "garage"; };
-        class shed   { name = "Shed";         price = 50000;  storage = 100; };
-        class small  { name = "Small house";  price = 125000; storage = 200; };
-        class medium { name = "House";        price = 250000; storage = 350; };
-        class large  { name = "Large house";  price = 400000; storage = 500; };
+        class garage { name = "Garage";       price = 75000;  storage = 50;  gear = 500;  kind = "garage"; };
+        class shed   { name = "Shed";         price = 50000;  storage = 100; gear = 1000; };
+        class small  { name = "Small house";  price = 125000; storage = 200; gear = 2000; };
+        class medium { name = "House";        price = 250000; storage = 350; gear = 3500; };
+        class large  { name = "Large house";  price = 400000; storage = 500; gear = 5000; };
     };
 
     // The buildings for sale (Altis's own, from the game's data) and their size.

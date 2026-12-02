@@ -366,6 +366,8 @@ CREATE TABLE houses (
     storage          JSONB NOT NULL DEFAULT '[]'::jsonb,  -- [[key,value],...] pairs
     locked           BOOLEAN NOT NULL DEFAULT true,
     kind             TEXT NOT NULL DEFAULT 'house' CHECK (kind IN ('house', 'garage')),  -- CfgHouses: counted separately
+    gear             JSONB NOT NULL DEFAULT '[]'::jsonb,  -- weapons, clothing, magazines (the locker's gear format)
+    storage_level    INTEGER NOT NULL DEFAULT 0 CHECK (storage_level BETWEEN 0 AND 10),  -- CfgHouses >> Upgrades
     created_at       TIMESTAMPTZ NOT NULL DEFAULT now(),
     updated_at       TIMESTAMPTZ NOT NULL DEFAULT now()
 );

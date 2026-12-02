@@ -30,11 +30,24 @@ switch (_mode) do {
         private _name = if (_town isEqualTo []) then { getText (_size >> "name") } else { format ["%1, %2", getText (_size >> "name"), text (_town select 0)] };
         private _faction = missionNamespace getVariable ["ALife_faction", "civ"];
         private _uid = getPlayerUID player;
-        (_house getVariable ["alife_house", []]) params [["_id", ""], ["_ownerUid", ""], ["_ownerName", ""], ["_keys", []]];
+        (_house getVariable ["alife_house", []]) params [["_id", ""], ["_ownerUid", ""], ["_ownerName", ""], ["_keys", []], ["_level", 0]];
         private _locked = _house getVariable ["alife_houseLocked", false];
         private _open = _house getVariable ["alife_houseOpen", 0];
         private _ask = { params ["_what", "_house"]; [_what, player, _house] remoteExecCall ["ALife_fnc_houseRequest", 2]; };
         private _options = [];
+        // Storage: items and cash (a trunk-like window), gear (a crate in Arma's inventory), and for the owner, upgrades.
+        private _scale = 1 + _level * getNumber (_cfg >> "Upgrades" >> "addPerLevel");
+        private _storageMenu = {
+            params ["_house", "_upgrade", "_sub"];
+            private _items = [
+                ["Items and cash", { ["storage", player, _this] remoteExecCall ["ALife_fnc_houseRequest", 2]; }, _house],
+                ["Weapons and gear", { ["gear", player, _this] remoteExecCall ["ALife_fnc_houseRequest", 2]; }, _house]
+            ];
+            if (_upgrade isNotEqualTo []) then { _items pushBack _upgrade; };
+            ["open", "Storage", _items, _sub] call ALife_fnc_radial;
+        };
+        private _storageSub = format ["Items %1 - gear %2 - level %3 of %4", round (getNumber (_size >> "storage") * _scale), round (getNumber (_size >> "gear") * _scale),
+            _level, getNumber (_cfg >> "Upgrades" >> "levels")];
 
         // For sale.
         if (_id isEqualTo "") exitWith {
@@ -57,7 +70,20 @@ switch (_mode) do {
         private _hasKey = _mine || { _uid in _keys };
         if (_hasKey) then {
             _options pushBack [["Lock", "Unlock"] select (_locked && { _open == 0 }), _ask, ["lock", _house]];
-            _options pushBack ["Storage", _ask, ["storage", _house]];
+            private _upgrade = [];
+            private _max = getNumber (_cfg >> "Upgrades" >> "levels");
+            if (_mine && { _level < _max }) then {
+                private _cost = round (getNumber (_size >> "price") * getNumber (_cfg >> "Upgrades" >> "costRate") * (_level + 1));
+                private _next = 1 + (_level + 1) * getNumber (_cfg >> "Upgrades" >> "addPerLevel");
+                _upgrade = [format ["Upgrade storage (%1)", _cost call _fnc_money], {
+                    params ["_house", "_cost", "_items", "_gear", "_level"];
+                    ["open", format ["Upgrade to level %1?", _level], [
+                        ["Yes, upgrade", { ["upgrade", player, _this] remoteExecCall ["ALife_fnc_houseRequest", 2]; }, _house],
+                        ["No", {}, []]
+                    ], format ["%1 from your bank: room for %2 items and %3 gear. Not paid back if you sell.", "$" + ([_cost] call BIS_fnc_numberText), _items, _gear]] call ALife_fnc_radial;
+                }, [_house, _cost, round (getNumber (_size >> "storage") * _next), round (getNumber (_size >> "gear") * _next), _level + 1]];
+            };
+            _options pushBack ["Storage", _storageMenu, [_house, _upgrade, _storageSub]];
             _options pushBack ["Garage", { ["open", _this] call ALife_fnc_garageMenu; }, "house:" + (_house call _fnc_key)];
             if (_mine) then {
                 private _near = allPlayers select { _x != player && { alive _x } && { _x distance player < 5 } };
@@ -81,11 +107,11 @@ switch (_mode) do {
                     ["open", "Sell it?", [
                         ["Yes, sell it", { ["sell", player, _this] remoteExecCall ["ALife_fnc_houseRequest", 2]; }, _this],
                         ["No", {}, []]
-                    ], format ["You get back %1%2 of what you paid. Empty the storage first.", round (getNumber (missionConfigFile >> "CfgHouses" >> "sellRate") * 100), "%"]] call ALife_fnc_radial;
+                    ], format ["You get back %1%2 of what you paid. Empty both storages first.", round (getNumber (missionConfigFile >> "CfgHouses" >> "sellRate") * 100), "%"]] call ALife_fnc_radial;
                 }, _house];
             };
         } else {
-            if (_faction == "civ" && { _open == 1 }) then { _options pushBack ["Storage", _ask, ["storage", _house]]; };
+            if (_faction == "civ" && { _open == 1 }) then { _options pushBack ["Storage", _storageMenu, [_house, [], _storageSub]]; };
             if (_faction == "cop") then {
                 if (_open == 2) then {
                     _options pushBack ["Search the storage", _ask, ["search", _house]];
