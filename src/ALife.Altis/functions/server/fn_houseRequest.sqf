@@ -13,5 +13,5 @@
 params [["_mode", "", [""]]];
 
 if (!isServer) exitWith {};
-if !(_mode in ["buy", "sell", "lock", "storage", "giveKey", "changeLocks", "raid", "breakIn", "finish", "search", "gear", "gearSave", "gearClose", "upgrade"]) exitWith {};
+if !(_mode in ["buy", "sell", "lock", "storage", "giveKey", "changeLocks", "raid", "breakIn", "finish", "search", "gear", "gearSave", "gearClose", "upgrade", "buildGarage"]) exitWith {};
 _this call ALife_fnc_house;

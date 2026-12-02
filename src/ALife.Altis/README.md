@@ -220,7 +220,7 @@ bought by a civilian: look at it up close, or stand inside, and press Windows.
 - Bought once from the bank, up to `maxOwned` (2) houses and `maxGarages` (2) garages each; selling pays back `sellRate` (half). Both
   storages must be empty to sell.
 - The owner and anyone they give a key to: lock / unlock (every door), storage, the garage
-  (vehicles come out beside you), and a spawn point. **Storage** has two parts:
+  (vehicles come out beside you) if it has one, and a spawn point. **Storage** has two parts:
   - *Items and cash*: the trunk-style window (virtual items), saved with the house.
   - *Weapons and gear*: a crate (`gearCrate`) appears beside you in Arma's own inventory, hidden
     from everyone else, holding the house's weapons, clothing, vests, backpacks and magazines.
@@ -229,6 +229,9 @@ bought by a civilian: look at it up close, or stand inside, and press Windows.
 - **Upgrades** (owner, Storage > Upgrade): each level adds `addPerLevel` (half) of the size's own
   item and gear room, up to `levels` (3). Level *n* costs the size's price x `costRate` (0.25) x *n*,
   from the bank, and isn't paid back on selling.
+- **Garage**: roller-door garages have one; a house doesn't until its owner builds it ("Build a
+  garage", `Garage` in CfgHouses: $60,000 from the bank, once the storage is at `minLevel`, 1).
+  Not paid back on selling.
   "Change the locks" takes every key back.
 - Police raid a house while its owner is wanted (`raidTime`); then "Search the storage" seizes
   illegal items (`illegal = 1` in CfgItems) into the evidence vault.
