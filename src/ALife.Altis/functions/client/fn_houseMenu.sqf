@@ -33,7 +33,7 @@ switch (_mode) do {
         (_house getVariable ["alife_house", []]) params [["_id", ""], ["_ownerUid", ""], ["_ownerName", ""], ["_keys", []]];
         private _locked = _house getVariable ["alife_houseLocked", false];
         private _open = _house getVariable ["alife_houseOpen", 0];
-        private _ask = { params ["_what", "_house"]; [player, _what, _house] remoteExecCall ["ALife_fnc_house", 2]; };
+        private _ask = { params ["_what", "_house"]; [_what, player, _house] remoteExecCall ["ALife_fnc_house", 2]; };
         private _options = [];
 
         // For sale.
@@ -44,7 +44,7 @@ switch (_mode) do {
                 [format ["Buy for %1 (bank)", _price call _fnc_money], {
                     params ["_house", "_price"];
                     ["open", format ["Buy it for %1?", _price call { "$" + ([_this] call BIS_fnc_numberText) }], [
-                        ["Yes, buy it", { [player, "buy", _this] remoteExecCall ["ALife_fnc_house", 2]; }, _house],
+                        ["Yes, buy it", { ["buy", player, _this] remoteExecCall ["ALife_fnc_house", 2]; }, _house],
                         ["No", {}, []]
                     ], "From your bank"] call ALife_fnc_radial;
                 }, [_house, _price]],
@@ -65,21 +65,21 @@ switch (_mode) do {
                     _options pushBack ["Give a key", {
                         params ["_house", "_near"];
                         ["open", "Give a key to", (_near select [0, 8]) apply {
-                            [_x getVariable ["alife_name", name _x], { [player, "giveKey", _this select 0, _this select 1] remoteExecCall ["ALife_fnc_house", 2]; }, [_house, _x]]
+                            [_x getVariable ["alife_name", name _x], { ["giveKey", player, _this select 0, _this select 1] remoteExecCall ["ALife_fnc_house", 2]; }, [_house, _x]]
                         }, "They can get in, use the storage and spawn here"] call ALife_fnc_radial;
                     }, [_house, _near]];
                 };
                 if (_keys isNotEqualTo []) then {
                     _options pushBack ["Change the locks", {
                         ["open", "Change the locks?", [
-                            ["Yes, change them", { [player, "changeLocks", _this] remoteExecCall ["ALife_fnc_house", 2]; }, _this],
+                            ["Yes, change them", { ["changeLocks", player, _this] remoteExecCall ["ALife_fnc_house", 2]; }, _this],
                             ["No", {}, []]
                         ], "Every key you've given stops working"] call ALife_fnc_radial;
                     }, _house];
                 };
                 _options pushBack ["Sell", {
                     ["open", "Sell it?", [
-                        ["Yes, sell it", { [player, "sell", _this] remoteExecCall ["ALife_fnc_house", 2]; }, _this],
+                        ["Yes, sell it", { ["sell", player, _this] remoteExecCall ["ALife_fnc_house", 2]; }, _this],
                         ["No", {}, []]
                     ], format ["You get back %1%2 of what you paid. Empty the storage first.", round (getNumber (missionConfigFile >> "CfgHouses" >> "sellRate") * 100), "%"]] call ALife_fnc_radial;
                 }, _house];
@@ -135,7 +135,7 @@ switch (_mode) do {
             "ALife_progress" cutText ["", "PLAIN"];
             if (alive player) then { player playMoveNow "AinvPknlMstpSnonWnonDnon_medicEnd"; };
             ALife_using = nil;
-            if (_done) then { [player, "finish", _house] remoteExecCall ["ALife_fnc_house", 2]; } else { ["Stopped.", "warning"] call ALife_fnc_toast; };
+            if (_done) then { ["finish", player, _house] remoteExecCall ["ALife_fnc_house", 2]; } else { ["Stopped.", "warning"] call ALife_fnc_toast; };
         };
     };
 
