@@ -82,7 +82,7 @@ column, *In progress* is **In progress**, *Ideas* is **To do**. Update both when
 
 **Vehicles**
 - Buy, store and retrieve from garages, impound, lock and unlock with keys, trunk storage,
-  faction skins, tyres and fuel.
+  faction skins, tyres and fuel. T opens the trunk of a vehicle you're looking at (within 5 m).
 
 **Crime**
 - Gas station robberies (hold up the cashier with a weapon out).

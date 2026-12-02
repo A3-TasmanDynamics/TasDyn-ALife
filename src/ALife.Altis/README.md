@@ -95,6 +95,9 @@ bag/trunk on the left, you on the right, with weights.
   things. Dropping leaves a bag at your feet (`CfgALife >> bagClass`, a placeholder backpack model —
   a simple object, so Arma's own inventory can't touch it). Bags vanish when emptied or after
   `bagLifetime` (15 min); they aren't saved over restarts.
+- **T** (`CfgALife >> trunkKey`): on foot, looking at a vehicle within `trunkRange` (5 m, to its
+  body or its centre) opens its trunk straight away. Looking at anything else, T does what Arma
+  normally does with it. A locked trunk still opens only for the owner and key holders.
 - **Moving things:** select rows (Ctrl/Shift for several), enter a quantity, **Take** / **Store**
   (**Drop** on the ground); **Take all** / **Store all**; double-click a row to move all of it.
 - **Dropping only cash** leaves a stack of money (`CfgALife >> cashClass`, `Land_Money_F`) instead of a
