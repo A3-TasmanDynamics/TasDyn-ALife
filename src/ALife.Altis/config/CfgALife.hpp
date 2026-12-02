@@ -8,6 +8,8 @@ class CfgALife
     // ---- Keys (DIK codes) -------------------------------------------------
     phoneKey = 21;                      // Y: phone
     lockKey = 22;                       // U: lock / unlock your own vehicle
+    trunkKey = 20;                      // T: the trunk of the vehicle you're looking at (on foot, within trunkRange)
+    trunkRange = 5;                     // metres
     interactKeys[] = { 219, 220 };      // left / right Windows: look at a bag, vehicle or ATM to open it;
                                         // at nothing for your own inventory (to drop things)
 

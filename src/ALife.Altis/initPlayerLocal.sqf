@@ -14,11 +14,12 @@ waitUntil { !isNil "ALife_fnc_startSession" };
 
 // Phone key (CfgALife >> phoneKey, Y by default), the interaction key
 // (CfgALife >> interactKeys, Windows): open a bag / trunk you're looking at,
-// or your own inventory to drop things; and the lock key (lockKey, U):
-// lock / unlock your vehicle; police: Left Shift + R (restrainKey) to
+// or your own inventory to drop things; the lock key (lockKey, U):
+// lock / unlock your vehicle; the trunk key (trunkKey, T): the trunk of the
+// vehicle you're looking at, on foot within trunkRange (5 m); police: Left Shift + R (restrainKey) to
 // restrain / release the player you're looking at; anyone: Left Shift + B
 // (surrenderKey) hands on head, Left Shift + H (holsterKey) weapon away /
-// out; staff: Left Shift + F1 (adminKey) the admin menu. While restrained, the phone, Windows key, lock key and Arma's
+// out; staff: Left Shift + F1 (adminKey) the admin menu. While restrained, the phone, Windows key, lock and trunk keys and Arma's
 // inventory don't work.
 [] spawn {
     waitUntil { !isNull (findDisplay 46) };
@@ -26,7 +27,7 @@ waitUntil { !isNil "ALife_fnc_startSession" };
         params ["", "_key", "_shift", "_ctrl", "_alt"];
         private _cfg = missionConfigFile >> "CfgALife";
         if ((player getVariable ["alife_restrained", false]) && { alive player }
-            && { _key in (getArray (_cfg >> "interactKeys") + [getNumber (_cfg >> "lockKey"), getNumber (_cfg >> "phoneKey")] + actionKeys "Gear") }) exitWith { true };
+            && { _key in (getArray (_cfg >> "interactKeys") + [getNumber (_cfg >> "lockKey"), getNumber (_cfg >> "trunkKey"), getNumber (_cfg >> "phoneKey")] + actionKeys "Gear") }) exitWith { true };
         if (_key == 42) then { ALife_leftShift = true; }; // Left Shift (Arma's _shift is either one)
         // Arma repeats KeyDown while a key is held: the Left Shift toggles
         // (restrain, surrender, holster) act once per press, not per repeat.
@@ -62,6 +63,20 @@ waitUntil { !isNil "ALife_fnc_startSession" };
             };
             if (isNull _veh) exitWith { false };
             [player, _veh] remoteExecCall ["ALife_fnc_vehicleLock", 2];
+            true
+        };
+        if (_key == getNumber (_cfg >> "trunkKey")) exitWith {
+            // Not looking at a vehicle close by: T keeps Arma's own use.
+            if (_repeat || { !alive player } || { dialog } || { vehicle player != player } || { !(missionNamespace getVariable ["ALife_spawned", false]) }) exitWith { false };
+            private _veh = cursorObject;
+            if (isNull _veh || { !alive _veh } || { !(_veh isKindOf "LandVehicle" || { _veh isKindOf "Air" } || { _veh isKindOf "Ship" }) }) exitWith { false };
+            // Within reach of its body along your view (big trucks are long), or of its centre.
+            private _range = getNumber (_cfg >> "trunkRange");
+            private _eye = eyePos player;
+            private _hits = lineIntersectsSurfaces [_eye, _eye vectorAdd ((getCameraViewDirection player) vectorMultiply _range), player, objNull, true, 3, "GEOM", "FIRE"];
+            private _close = player distance _veh <= _range || { (_hits findIf { (_x select 2) == _veh || { (_x select 3) == _veh } }) >= 0 };
+            if (!_close) exitWith { false };
+            [player, _veh] remoteExecCall ["ALife_fnc_containerOpen", 2];
             true
         };
         if (_key != getNumber (missionConfigFile >> "CfgALife" >> "phoneKey")) exitWith { false };
