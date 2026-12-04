@@ -27,6 +27,8 @@
 //   the nearest clear one in range is used (more can be listed).
 //   radius    -- metres from a marker / NPC
 //   vehicleSpawns[] -- vehicle shops: where bought vehicles appear
+//   landSpawns[] / airSpawns[] / shipSpawns[] -- optional: that kind's own
+//                markers in place of vehicleSpawns (the rebel base)
 //   mapMarker -- optional: a map marker with this text on each of its NPCs
 //
 // Shops are reached through their NPCs only (markers[] left empty): the
@@ -142,7 +144,11 @@ class CfgShops
         markers[] = {};
         npcs[] = { "rebel_trader_1", "rebel_trader_2", "rebel_trader_3", "rebel_trader_4", "rebel_trader_5", "rebel_trader_6" };
         radius = 8;
-        vehicleSpawns[] = { "spawn_civ_sofia" };
+        vehicleSpawns[] = {};
+        // The rebel base's own markers, shared with its garage (CfgGarage >> rebel_garage).
+        landSpawns[] = { "rebel_land_spawn_1", "rebel_land_spawn_2", "rebel_land_spawn_3" };
+        airSpawns[] = { "rebel_air_spawn_1", "rebel_air_spawn_2", "rebel_air_spawn_3" };
+        shipSpawns[] = { "rebel_ship_spawn_1", "rebel_ship_spawn_2", "rebel_ship_spawn_3" };
     };
 
     class civ_cars
