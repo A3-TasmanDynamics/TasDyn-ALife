@@ -20,7 +20,16 @@
 
 params ["_unit", "_place", ["_class", "", [""]]];
 
-private _spawns = (getArray (_place >> "vehicleSpawns") select { _x in allMapMarkers }) apply { [_unit distance2D getMarkerPos _x, _x] };
+// A garage keeping several kinds can have markers for each (landSpawns /
+// airSpawns / shipSpawns); otherwise vehicleSpawns.
+private _kind = switch (true) do {
+    case (_class isKindOf "Ship"): { "ship" };
+    case (_class isKindOf "Air"): { "air" };
+    default { "land" };
+};
+private _list = getArray (_place >> (_kind + "Spawns"));
+if (_list isEqualTo []) then { _list = getArray (_place >> "vehicleSpawns"); };
+private _spawns = (_list select { _x in allMapMarkers }) apply { [_unit distance2D getMarkerPos _x, _x] };
 _spawns sort true;
 private _range = getNumber (missionConfigFile >> "CfgALife" >> "vehicleSpawnRange") max 50;
 // The nearest clear one of the shop's markers within range (a station can

@@ -144,12 +144,16 @@ its kinds of vehicle: take out, store and sell those there.
 | Garage | `civ_vehiclegarage` | cars, trucks, quads | civilian |
 | Air Garage | `civ_airgarage` | aircraft | civilian |
 | Boat Garage | `civ_boatgarage` | boats | civilian |
-| Rebel Garage | `rebel_garage` | cars, trucks, quads | civilian |
+| Rebel Garage | `rebel_garage` | every vehicle (Rebel Training) | civilian |
+| Cartel Garage | `cartel_garage` | every vehicle | civilian |
 | Police Garage / Air / Boat | `police_vehiclegarage`, `police_airgarage`, `police_boatgarage` | by type | police |
 | EMS Garage / Air | `medic_vehiclegarage`, `medic_airgarage` | by type | EMS |
 
 - Vehicles come out at the garage's nearest clear `vehicleSpawns` marker within
   `vehicleSpawnRange`, else at a clear spot nearby (open water for boats).
+- Rebel and cartel bases keep every vehicle you own. Each kind comes out at its own markers:
+  `rebel_land_spawn_1`-`_3`, `rebel_air_spawn_1`-`_3` (helipads), `rebel_ship_spawn_1`-`_3` (water),
+  and the same with `cartel_`. Any not placed: a clear spot near you (open water for boats).
 - Impounded vehicles come back from a garage of their type for the release fee.
 - A house's garage keeps land vehicles only (`houseKinds`), and doesn't sell.
 

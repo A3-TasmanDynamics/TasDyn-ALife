@@ -133,6 +133,11 @@ if (_atHouse) then {
     if (!isNil "_place") then { _kinds = getArray (_place >> "kinds"); };
 };
 if (isNil "_place") exitWith { "You're not at the garage." call _fnc_reply; };
+// Its licence / rank, if it has one (a rebel base: Rebel Training).
+private _need = if (_atHouse) then { "" } else {
+    [_place, (_record getOrDefault [_faction + "_licence", []]) select { _x isEqualType "" }, _record getOrDefault [_faction + "_level", 0]] call ALife_fnc_shopAccess
+};
+if (_need != "") exitWith { format ["You need %1 to use this garage.", _need] call _fnc_reply; };
 // What kind of vehicle a class is: "land", "air", "ship" (or "").
 private _fnc_kind = {
     switch (true) do {
