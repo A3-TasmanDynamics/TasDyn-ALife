@@ -215,10 +215,14 @@ if (_npcName != "") then {
     private _g = ("true" configClasses (missionConfigFile >> "CfgGarage" >> "Places")) select { _npcName in getArray (_x >> "npcs") };
     if (_g isEqualTo []) exitWith {};
     private _mine = _g select { getText (_x >> "side") == _faction };
-    if (_mine isEqualTo []) then {
-        ["This garage isn't for your faction.", "info"] call ALife_fnc_toast;
-    } else {
-        ["open", configName (_mine select 0)] call ALife_fnc_garageMenu;
+    private _pdata = missionNamespace getVariable ["ALife_phone", createHashMap];
+    private _need = if (_mine isEqualTo []) then { "" } else {
+        [_mine select 0, _pdata getOrDefault ["licences", []], _pdata getOrDefault [_faction + "Level", 0]] call ALife_fnc_shopAccess
+    };
+    switch (true) do {
+        case (_mine isEqualTo []): { ["This garage isn't for your faction.", "info"] call ALife_fnc_toast; };
+        case (_need != ""): { [format ["You need %1 to use this garage.", _need], "warning"] call ALife_fnc_toast; };
+        default { ["open", configName (_mine select 0)] call ALife_fnc_garageMenu; };
     };
     _npcName = "#garage";
 };

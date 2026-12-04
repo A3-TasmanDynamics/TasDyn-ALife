@@ -193,7 +193,11 @@ class CfgGarage
     // skipped -- they stand still and can't be hurt), within radius of one;
     // vehicles come out at the nearest clear vehicleSpawns marker within
     // CfgALife >> vehicleSpawnRange, else at a clear spot nearby (open water
-    // for boats). mapMarker: optional, a map marker on each NPC.
+    // for boats). landSpawns[] / airSpawns[] / shipSpawns[]: optional, that
+    // kind's own markers in place of vehicleSpawns (a base keeping every
+    // kind: helipads for aircraft, water for boats). licence / level:
+    // optional, what the player needs (CfgLicences; rank for police / EMS).
+    // mapMarker: optional, a map marker on each NPC.
     class Places
     {
         class civ_vehiclegarage
@@ -229,15 +233,34 @@ class CfgGarage
             vehicleSpawns[] = { "spawn_civ_kavala", "spawn_civ_pyrgos" };
             mapMarker = "Boat Garage";
         };
+        // Rebel base: every vehicle you own (Rebel Training).
         class rebel_garage
         {
             name = "Rebel Garage";
             side = "civ";
-            kinds[] = { "land" };
+            licence = "rebel";
+            kinds[] = { "land", "air", "ship" };
             npcs[] = { "rebel_garage_1", "rebel_garage_2", "rebel_garage_3", "rebel_garage_4", "rebel_garage_5", "rebel_garage_6" };
             markers[] = {};
             radius = 8;
-            vehicleSpawns[] = { "spawn_civ_sofia" };
+            vehicleSpawns[] = {};
+            landSpawns[] = { "rebel_land_spawn_1", "rebel_land_spawn_2", "rebel_land_spawn_3" };
+            airSpawns[] = { "rebel_air_spawn_1", "rebel_air_spawn_2", "rebel_air_spawn_3" };
+            shipSpawns[] = { "rebel_ship_spawn_1", "rebel_ship_spawn_2", "rebel_ship_spawn_3" };
+        };
+        // Cartel base: every vehicle you own (open to civilians until cartel membership exists).
+        class cartel_garage
+        {
+            name = "Cartel Garage";
+            side = "civ";
+            kinds[] = { "land", "air", "ship" };
+            npcs[] = { "cartel_garage_1", "cartel_garage_2", "cartel_garage_3", "cartel_garage_4", "cartel_garage_5", "cartel_garage_6" };
+            markers[] = {};
+            radius = 8;
+            vehicleSpawns[] = {};
+            landSpawns[] = { "cartel_land_spawn_1", "cartel_land_spawn_2", "cartel_land_spawn_3" };
+            airSpawns[] = { "cartel_air_spawn_1", "cartel_air_spawn_2", "cartel_air_spawn_3" };
+            shipSpawns[] = { "cartel_ship_spawn_1", "cartel_ship_spawn_2", "cartel_ship_spawn_3" };
         };
         class police_vehiclegarage
         {
