@@ -1,0 +1,36 @@
+// The ALife in-game palette (the same colours as the SQF dialogs).
+$bg: #0f172a;
+$panel: #0f172af5;
+$panel-2: #16213a;
+$line: #24324f;
+$text: #e6ebf5;
+$muted: #8b98b3;
+$accent: #fbbf24;
+$good: #4acf97;
+$bad: #f87068;
+$info: #60a5fa;
+$radius: 6px;
+$font: "Roboto Condensed", "Segoe UI", system-ui, sans-serif;
+
+@mixin reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  html,
+  body {
+    margin: 0;
+    height: 100%;
+    background: $bg;
+    color: $text;
+    font-family: $font;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+    overflow: hidden;
+  }
+  button {
+    font: inherit;
+  }
+}

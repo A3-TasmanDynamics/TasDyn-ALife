@@ -46,6 +46,21 @@ private _statusText = {
 
 private _admin = missionNamespace getVariable ["ALife_garageAdmin", []]; // [uid, name] in staff mode
 
+// Prototype: the garage as a web page (ui\web\garage.html, src\ui-web;
+// ALife_fnc_webUI) when CfgALife >> webGarage is 1 -- and always for the
+// server owners, to test it. Everyone else gets this dialog.
+private _fnc_web = {
+    getNumber (missionConfigFile >> "CfgALife" >> "webGarage") == 1
+        || { (getPlayerUID player) in getArray (missionConfigFile >> "CfgALife" >> "owners") }
+};
+// One row for the web page: { id, name, plate, status, fee, sell, trunk, kind }.
+private _fnc_webRow = {
+    _this params ["_id", "_class", "_plate", "_status", "_fee", "", ["_sell", 0]];
+    createHashMapFromArray [["id", _id], ["name", _class call _name], ["plate", _plate], ["status", _status], ["fee", _fee], ["sell", _sell],
+        ["trunk", getNumber (missionConfigFile >> "CfgVehicles" >> _class >> "trunk")],
+        ["kind", switch (true) do { case (_class isKindOf "Ship"): { "ship" }; case (_class isKindOf "Air"): { "air" }; case (_class isKindOf "LandVehicle"): { "land" }; default { "" }; }]]
+};
+
 switch (_mode) do {
     case "openAdmin": {
         if (dialog) then { closeDialog 0; };
@@ -56,11 +71,42 @@ switch (_mode) do {
     };
 
     case "open": {
+        if (call _fnc_web) exitWith {
+            ALife_garageAdmin = [];
+            ALife_garagePlace = _arg;
+            ALife_garageRows = [];
+            ["open", ["garage", { ["web", _this] call ALife_fnc_garageMenu; }]] call ALife_fnc_webUI;
+        };
         if (dialog) then { closeDialog 0; };
         ALife_garageAdmin = [];
         ALife_garagePlace = _arg;
         ALife_garageRows = [];
         createDialog "ALife_Garage";
+    };
+
+    // The web page's requests: [type, hashmap] (ALife_fnc_webUI). The server checks them all again.
+    case "web": {
+        _arg params [["_type", ""], ["_msg", createHashMap]];
+        private _id = _msg getOrDefault ["id", ""];
+        if !(_id isEqualType "") then { _id = ""; };
+        switch (_type) do {
+            case "ready": {
+                private _atHouse = (_place select [0, 6]) == "house:";
+                private _cfg = missionConfigFile >> "CfgGarage";
+                private _kinds = if (_atHouse) then { getArray (_cfg >> "houseKinds") } else { getArray (_cfg >> "Places" >> _place >> "kinds") };
+                private _title = if (_atHouse) then { "House Garage" } else { getText (_cfg >> "Places" >> _place >> "name") };
+                ["send", ["init", [
+                    ["title", [_title, "Garage"] select (_title == "")],
+                    ["keeps", (_kinds apply { ["cars and trucks", "aircraft", "boats"] select ((["land", "air", "ship"] find _x) max 0) }) joinString ", "],
+                    ["atHouse", _atHouse],
+                    ["bank", _data getOrDefault ["bank", 0]]
+                ]]] call ALife_fnc_webUI;
+                [player, "list", _place] remoteExecCall ["ALife_fnc_garage", 2];
+            };
+            case "retrieve": { if (_id != "") then { [player, "retrieve", _place, _id] remoteExecCall ["ALife_fnc_garage", 2]; }; };
+            case "sell": { if (_id != "") then { [player, "sell", _place, _id] remoteExecCall ["ALife_fnc_garage", 2]; }; };
+            case "store": { [player, "store", _place] remoteExecCall ["ALife_fnc_garage", 2]; };
+        };
     };
 
     case "onLoad": {
@@ -88,6 +134,9 @@ switch (_mode) do {
 
     case "list": {
         ALife_garageRows = _arg;
+        if (["isOpen", "garage"] call ALife_fnc_webUI) exitWith {
+            ["send", ["list", [["bank", _data getOrDefault ["bank", 0]], ["rows", _arg apply { _x call _fnc_webRow }]]]] call ALife_fnc_webUI;
+        };
         if (isNull _display) exitWith {};
         (_display displayCtrl IDC_BALANCE) ctrlSetStructuredText parseText format [
             "<t align='right'><t color='#8b98b3'>Bank </t><t font='RobotoCondensedBold'>%1</t></t>", (_data getOrDefault ["bank", 0]) call _fnc_money];
