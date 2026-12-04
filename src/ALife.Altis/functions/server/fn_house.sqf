@@ -212,7 +212,7 @@ private _fnc_blocked = {
         {
             { private _o = missionNamespace getVariable [_x, objNull]; if (!isNull _o) then { _spots pushBack getPosWorld _o; }; } forEach getArray (_x >> "npcs");
             { if (_x in allMapMarkers) then { _spots pushBack getMarkerPos _x; }; } forEach getArray (_x >> "markers");
-        } forEach ("true" configClasses (missionConfigFile >> "CfgShops"));
+        } forEach (("true" configClasses (missionConfigFile >> "CfgShops")) + ("true" configClasses (missionConfigFile >> "CfgGarage" >> "Places")));
         { { if (_x in allMapMarkers) then { _spots pushBack getMarkerPos _x; }; } forEach getArray (_x >> "markers"); } forEach ("true" configClasses (missionConfigFile >> "CfgProcessing"));
         {
             private _o = missionNamespace getVariable [_x, objNull];

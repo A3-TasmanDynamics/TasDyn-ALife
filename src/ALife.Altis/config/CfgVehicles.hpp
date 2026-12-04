@@ -173,7 +173,11 @@ class CarShops
 // Read with missionConfigFile >> "CfgVehicles" (the mission's own list, not
 // Arma's configFile >> "CfgVehicles").
 
-// The garage (at every vehicle shop: Windows -> Garage, ALife_fnc_garage).
+// Garages (ALife_fnc_garage): their own NPCs, apart from the shops --
+// Windows on one opens your garage there. Each garage keeps only its kinds
+// of vehicle ("land": cars, trucks, quads; "air"; "ship"): it lists, takes
+// out, stores and sells those, for its side's faction. A house's garage
+// (CfgHouses >> Garage) takes houseKinds.
 class CfgGarage
 {
     impoundRate = 0.1;      // release fee: this share of the vehicle's shop price...
@@ -182,6 +186,110 @@ class CfgGarage
     // Selling back at a garage: the shop row's sell price (its 4th value),
     // or this share of its price when that's 0. Paid into the bank.
     sellRate = 0.5;
+    houseKinds[] = { "land" };
+
+    // The garages on the map. Like a shop placement (CfgShops): units placed
+    // in Eden with these names (npcs[], _1 to _6 each; any not placed are
+    // skipped -- they stand still and can't be hurt), within radius of one;
+    // vehicles come out at the nearest clear vehicleSpawns marker within
+    // CfgALife >> vehicleSpawnRange, else at a clear spot nearby (open water
+    // for boats). mapMarker: optional, a map marker on each NPC.
+    class Places
+    {
+        class civ_vehiclegarage
+        {
+            name = "Garage";
+            side = "civ";
+            kinds[] = { "land" };
+            npcs[] = { "civ_vehiclegarage_1", "civ_vehiclegarage_2", "civ_vehiclegarage_3", "civ_vehiclegarage_4", "civ_vehiclegarage_5", "civ_vehiclegarage_6" };
+            markers[] = {};
+            radius = 8;
+            vehicleSpawns[] = { "spawn_civ_kavala", "spawn_civ_athira", "spawn_civ_pyrgos", "spawn_civ_sofia" };
+            mapMarker = "Garage";
+        };
+        class civ_airgarage
+        {
+            name = "Air Garage";
+            side = "civ";
+            kinds[] = { "air" };
+            npcs[] = { "civ_airgarage_1", "civ_airgarage_2", "civ_airgarage_3", "civ_airgarage_4", "civ_airgarage_5", "civ_airgarage_6" };
+            markers[] = {};
+            radius = 8;
+            vehicleSpawns[] = { "spawn_civ_athira", "spawn_civ_pyrgos" };
+            mapMarker = "Air Garage";
+        };
+        class civ_boatgarage
+        {
+            name = "Boat Garage";
+            side = "civ";
+            kinds[] = { "ship" };
+            npcs[] = { "civ_boatgarage_1", "civ_boatgarage_2", "civ_boatgarage_3", "civ_boatgarage_4", "civ_boatgarage_5", "civ_boatgarage_6" };
+            markers[] = {};
+            radius = 8;
+            vehicleSpawns[] = { "spawn_civ_kavala", "spawn_civ_pyrgos" };
+            mapMarker = "Boat Garage";
+        };
+        class rebel_garage
+        {
+            name = "Rebel Garage";
+            side = "civ";
+            kinds[] = { "land" };
+            npcs[] = { "rebel_garage_1", "rebel_garage_2", "rebel_garage_3", "rebel_garage_4", "rebel_garage_5", "rebel_garage_6" };
+            markers[] = {};
+            radius = 8;
+            vehicleSpawns[] = { "spawn_civ_sofia" };
+        };
+        class police_vehiclegarage
+        {
+            name = "Police Garage";
+            side = "cop";
+            kinds[] = { "land" };
+            npcs[] = { "police_vehiclegarage_1", "police_vehiclegarage_2", "police_vehiclegarage_3", "police_vehiclegarage_4", "police_vehiclegarage_5", "police_vehiclegarage_6" };
+            markers[] = {};
+            radius = 8;
+            vehicleSpawns[] = { "police_car_spawn_kavala", "police_car_spawn_athira", "police_car_spawn_pyrgos" };
+        };
+        class police_airgarage
+        {
+            name = "Police Air Garage";
+            side = "cop";
+            kinds[] = { "air" };
+            npcs[] = { "police_airgarage_1", "police_airgarage_2", "police_airgarage_3", "police_airgarage_4", "police_airgarage_5", "police_airgarage_6" };
+            markers[] = {};
+            radius = 8;
+            vehicleSpawns[] = { "police_air_spawn_kavala", "police_air_spawn_athira" };
+        };
+        class police_boatgarage
+        {
+            name = "Police Boat Garage";
+            side = "cop";
+            kinds[] = { "ship" };
+            npcs[] = { "police_boatgarage_1", "police_boatgarage_2", "police_boatgarage_3", "police_boatgarage_4", "police_boatgarage_5", "police_boatgarage_6" };
+            markers[] = {};
+            radius = 8;
+            vehicleSpawns[] = { "police_ship_spawn_kavala", "police_ship_spawn_athira", "police_ship_spawn_pyrgos" };
+        };
+        class medic_vehiclegarage
+        {
+            name = "EMS Garage";
+            side = "medic";
+            kinds[] = { "land" };
+            npcs[] = { "medic_vehiclegarage_1", "medic_vehiclegarage_2", "medic_vehiclegarage_3", "medic_vehiclegarage_4", "medic_vehiclegarage_5", "medic_vehiclegarage_6" };
+            markers[] = {};
+            radius = 8;
+            vehicleSpawns[] = { "spawn_medic_kavala", "spawn_medic_athira", "spawn_medic_pyrgos" };
+        };
+        class medic_airgarage
+        {
+            name = "EMS Air Garage";
+            side = "medic";
+            kinds[] = { "air" };
+            npcs[] = { "medic_airgarage_1", "medic_airgarage_2", "medic_airgarage_3", "medic_airgarage_4", "medic_airgarage_5", "medic_airgarage_6" };
+            markers[] = {};
+            radius = 8;
+            vehicleSpawns[] = { "spawn_medic_kavala", "spawn_medic_athira" };
+        };
+    };
 };
 
 class CfgVehicles

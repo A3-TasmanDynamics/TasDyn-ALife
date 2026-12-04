@@ -9,7 +9,7 @@
 
     Arguments:
         0: OBJECT - the player
-        1: CONFIG - the CfgShops placement
+        1: CONFIG - the CfgShops placement or CfgGarage >> Places class (configNull: near the player)
         2: STRING - the vehicle's class
 
     Returns:

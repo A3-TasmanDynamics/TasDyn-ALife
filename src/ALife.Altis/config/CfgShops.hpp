@@ -9,9 +9,9 @@
 //   markers[] -- mission.sqm markers it's at
 //   npcs[]    -- and / or units placed in Eden (their variable names): look at
 //                one and press Windows to open the shop -- or, when the same
-//                NPC serves several shops, a wheel of them (with the Garage
-//                for vehicle shops, and the locker for your faction's
-//                receptionist). They stand still and can't be hurt
+//                NPC serves several shops, a wheel of them (and the locker
+//                for your faction's receptionist). Garages have their own
+//                NPCs (CfgGarage >> Places, CfgVehicles.hpp). They stand still and can't be hurt
 //                (ALife_fnc_serverInit). Names used, _1 to _6 each:
 //                  civ_generalstore (market + general store), civ_clothing,
 //                  civ_gunstore, civ_vehicleshop (cars + trucks),

@@ -207,9 +207,22 @@ if (_process != "") exitWith {
     true
 };
 // A shop NPC (CfgShops npcs[]) or your faction's receptionist: the one
-// shop it serves, or a wheel of them -- your faction's only, with the
-// Garage for vehicle shops and, at a receptionist, your locker.
+// shop it serves, or a wheel of them -- your faction's only, and, at a
+// receptionist, your locker.
 private _npcName = if (_near) then { vehicleVarName _target } else { "" };
+// A garage NPC (CfgGarage >> Places): your garage there, for its kinds of vehicle.
+if (_npcName != "") then {
+    private _g = ("true" configClasses (missionConfigFile >> "CfgGarage" >> "Places")) select { _npcName in getArray (_x >> "npcs") };
+    if (_g isEqualTo []) exitWith {};
+    private _mine = _g select { getText (_x >> "side") == _faction };
+    if (_mine isEqualTo []) then {
+        ["This garage isn't for your faction.", "info"] call ALife_fnc_toast;
+    } else {
+        ["open", configName (_mine select 0)] call ALife_fnc_garageMenu;
+    };
+    _npcName = "#garage";
+};
+if (_npcName == "#garage") exitWith { true };
 // A gas station cashier: the store, and holding up the till (a civilian with a weapon out).
 if (_npcName != "" && { _npcName in getArray (missionConfigFile >> "CfgShops" >> "gas_station" >> "npcs") }) exitWith {
     private _opts = [];
@@ -232,19 +245,16 @@ if (_npcName != "") then {
     } forEach ("true" configClasses (missionConfigFile >> "CfgShops"));
 };
 if (_npcName != "" && { _npcShops isNotEqualTo [] || { _isReception } }) exitWith {
-    if (count _npcShops == 1 && { !_isReception } && { ((_npcShops select 0) select 1) != "vehicles" }) exitWith { ((_npcShops select 0) select 0) call _openShop; true };
+    if (count _npcShops == 1 && { !_isReception }) exitWith { ((_npcShops select 0) select 0) call _openShop; true };
     private _options = [];
     if (_isReception) then { _options pushBack ["Locker", { ["open", player, _this] remoteExecCall ["ALife_fnc_locker", 2]; }, _target]; };
     private _vehicleShops = _npcShops select { (_x select 1) == "vehicles" };
     { _options pushBack [_x select 2, _openShop, _x select 0]; } forEach (_npcShops select { (_x select 1) != "vehicles" });
-    // Vehicle shops (and the garage) together on a second wheel when they'd overflow this one.
-    private _garage = ["Garage", { ["open", _this] call ALife_fnc_garageMenu; }, (_vehicleShops param [0, [""]]) select 0];
-    if (count _options + count _vehicleShops + 1 <= 8) then {
+    // Vehicle shops together on a second wheel when they'd overflow this one.
+    if (count _options + count _vehicleShops <= 8) then {
         { _options pushBack [_x select 2, _openShop, _x select 0]; } forEach _vehicleShops;
-        if (_vehicleShops isNotEqualTo []) then { _options pushBack _garage; };
     } else {
-        private _sub = (_vehicleShops apply { [_x select 2, _openShop, _x select 0] }) + [_garage];
-        _options pushBack ["Vehicles", { ["open", "Vehicles", _this] call ALife_fnc_radial; }, _sub];
+        _options pushBack ["Vehicles", { ["open", "Vehicles", _this] call ALife_fnc_radial; }, _vehicleShops apply { [_x select 2, _openShop, _x select 0] }];
     };
     ["open", if (_isReception) then { ["Police Reception", "EMS Reception"] select (_faction == "medic") } else { name _target }, _options select [0, 8],
         if (_isReception) then { "Your own locker, the same at every station" } else { "" }] call ALife_fnc_radial;

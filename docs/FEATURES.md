@@ -82,7 +82,8 @@ column, *In progress* is **In progress**, *Ideas* is **To do**. Update both when
 - Every economy action is logged per player (shown in the website's player history).
 
 **Vehicles**
-- Buy, store and retrieve from garages, impound, lock and unlock with keys, trunk storage,
+- Buy at vehicle shops; store, retrieve and sell at garages (their own NPCs: one each for
+  cars, aircraft and boats, per faction), impound, lock and unlock with keys, trunk storage,
   faction skins, tyres and fuel. T opens the trunk of a vehicle you're looking at (within 5 m).
 
 **Crime**
