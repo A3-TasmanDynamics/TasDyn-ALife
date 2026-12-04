@@ -133,6 +133,26 @@ buttons ($100 / $500 / $1,000 / $5,000), **Deposit**, **Withdraw**, **Deposit al
   `bank_transactions` ledger); cash uses the `*_cash` delta save. Nobody starts with money yet —
   staff can add some on the website (player profile → bank adjustment).
 
+## Garages (Windows key)
+
+Garages have their own NPCs, apart from the vehicle shops (`config/CfgVehicles.hpp`, `CfgGarage >>
+Places`). Windows on one opens your garage for the faction you're playing. Each garage keeps only
+its kinds of vehicle: take out, store and sell those there.
+
+| Garage | NPCs (`_1` to `_6`) | Keeps | Faction |
+|---|---|---|---|
+| Garage | `civ_vehiclegarage` | cars, trucks, quads | civilian |
+| Air Garage | `civ_airgarage` | aircraft | civilian |
+| Boat Garage | `civ_boatgarage` | boats | civilian |
+| Rebel Garage | `rebel_garage` | cars, trucks, quads | civilian |
+| Police Garage / Air / Boat | `police_vehiclegarage`, `police_airgarage`, `police_boatgarage` | by type | police |
+| EMS Garage / Air | `medic_vehiclegarage`, `medic_airgarage` | by type | EMS |
+
+- Vehicles come out at the garage's nearest clear `vehicleSpawns` marker within
+  `vehicleSpawnRange`, else at a clear spot nearby (open water for boats).
+- Impounded vehicles come back from a garage of their type for the release fee.
+- A house's garage keeps land vehicles only (`houseKinds`), and doesn't sell.
+
 ## Mining, processing and selling (Windows key)
 
 Set in `config\CfgResources.hpp` (mines) and `config\CfgSkills.hpp` (skills and perks); items in

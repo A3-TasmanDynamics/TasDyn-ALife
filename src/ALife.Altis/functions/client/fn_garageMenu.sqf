@@ -1,10 +1,11 @@
 /*
     ALife_fnc_garageMenu (client)
 
-    The garage window (ui\garage.hpp) at a vehicle shop: your vehicles for
+    The garage window (ui\garage.hpp) at a garage NPC (CfgGarage >> Places)
+    or a house: your vehicles of the kinds it keeps (land / air / ship) for
     the faction you're playing, with their plate and where they are (in
     the garage, out, impounded + the release fee). Take one out (it appears
-    at the shop's spawn point) or store one of yours parked nearby. The
+    at the garage's spawn point) or store one of yours parked nearby. The
     server does it all (ALife_fnc_garage) and sends the list back.
 
     Staff open it for another player from the admin menu ("Their
@@ -64,7 +65,11 @@ switch (_mode) do {
 
     case "onLoad": {
         _display = _arg;
-        (_display displayCtrl IDC_TITLE) ctrlSetText (if (_admin isEqualTo []) then { "GARAGE" } else { "GARAGE: " + toUpper (_admin select 1) });
+        (_display displayCtrl IDC_TITLE) ctrlSetText (if (_admin isEqualTo []) then {
+            if ((_place select [0, 6]) == "house:") exitWith { "HOUSE GARAGE" };
+            private _n = getText (missionConfigFile >> "CfgGarage" >> "Places" >> _place >> "name");
+            toUpper ([_n, "Garage"] select (_n == ""))
+        } else { "GARAGE: " + toUpper (_admin select 1) });
         ALife_garageSell = [];
         if (_admin isNotEqualTo []) then {
             (_display displayCtrl 5920) ctrlSetText "Pull out";

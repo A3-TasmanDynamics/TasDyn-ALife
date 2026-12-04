@@ -142,8 +142,8 @@ addMissionEventHandler ["EntityRespawned", {
             // Vehicles left out in the world when the server went down are
             // back in their owners' garages (with what was last saved).
             diag_log format ["[ALife] vehicles back in the garage: %1", ["vehicle", ["reset"]] call ALife_fnc_extension];
-            // The people you deal with: shop NPCs placed in Eden (CfgShops
-            // npcs[]) and a worker at each processor marker (CfgProcessing).
+            // The people you deal with: shop and garage NPCs placed in Eden
+            // (CfgShops / CfgGarage >> Places npcs[]) and a worker at each processor marker (CfgProcessing).
             // They stand still and can't be hurt.
             private _fnc_static = {
                 { _this disableAI _x; } forEach ["MOVE", "PATH", "FSM", "TARGET", "AUTOTARGET", "AUTOCOMBAT"];
@@ -166,7 +166,7 @@ addMissionEventHandler ["EntityRespawned", {
                         };
                     };
                 } forEach getArray (_x >> "npcs");
-            } forEach ("true" configClasses (missionConfigFile >> "CfgShops"));
+            } forEach (("true" configClasses (missionConfigFile >> "CfgShops")) + ("true" configClasses (missionConfigFile >> "CfgGarage" >> "Places")));
             // Police / EMS receptionists (CfgALife >> Lockers): they keep
             // your locker.
             {

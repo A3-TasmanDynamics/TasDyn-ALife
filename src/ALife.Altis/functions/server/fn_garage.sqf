@@ -1,10 +1,12 @@
 /*
     ALife_fnc_garage (server, called by the client: the garage window)
 
-    The garage at a vehicle shop (any CfgShops "vehicles" placement for the
-    player's faction), or at a house you own or have a key to (placement
-    "house:<house key>", ALife_fnc_house; vehicles come out beside you, and
-    aren't sold there). Lists the player's vehicles for that faction, takes
+    A garage (CfgGarage >> Places: its own NPCs, for the player's faction),
+    or at a house you own or have a key to (placement "house:<house key>",
+    ALife_fnc_house; vehicles come out beside you, and aren't sold there).
+    Each garage keeps only its kinds of vehicle (land / air / ship; a
+    house: CfgGarage >> houseKinds). Lists the player's vehicles of those
+    kinds for that faction, takes
     one out at the shop's spawn point (impounded ones for a release fee,
     from the bank -- CfgGarage), stores an owned vehicle parked nearby, and
     sells one that's in the garage back (its shop sell price, into the
@@ -20,7 +22,7 @@
     Arguments:
         0: OBJECT - the player's unit (staff for the admin modes)
         1: STRING - "list", "retrieve", "store" or "sell"; "adminList", "adminPull", "adminStore"
-        2: STRING - CfgShops placement (a vehicle shop); admin modes: the owner's uid
+        2: STRING - CfgGarage >> Places class, or "house:<key>"; admin modes: the owner's uid
         3: STRING - retrieve / sell / adminPull / adminStore: vehicles.id
 */
 
@@ -118,18 +120,29 @@ if (_mode in ["adminList", "adminPull", "adminStore"]) exitWith {
 private _faction = _unit getVariable ["alife_faction", ""];
 if ((_record getOrDefault ["status", ""]) != "OK" || { !alive _unit } || { _faction == "" }) exitWith {};
 private _atHouse = (_placement select [0, 6]) == "house:";
+private _cfg = missionConfigFile >> "CfgGarage";
 private _place = configNull;
+private _kinds = [];
 if (_atHouse) then {
     private _house = ((missionNamespace getVariable ["ALife_houses", createHashMap]) getOrDefault [_placement select [6], createHashMap]) getOrDefault ["object", objNull];
     if (!(["access", _unit, _house] call ALife_fnc_house)) then { _place = nil; };
+    _kinds = getArray (_cfg >> "houseKinds");
 } else {
-    private _info = [_placement] call ALife_fnc_shopInfo;
-    if (_info isEqualTo [] || { (_info select 0) != "vehicles" } || { getText ((_info select 2) >> "side") != _faction }) exitWith { _place = nil; };
-    _place = _info select 1;
-    if (!([_unit, _place] call ALife_fnc_atPlace)) then { _place = nil; };
+    _place = _cfg >> "Places" >> _placement;
+    if (_placement == "" || { !isClass _place } || { getText (_place >> "side") != _faction } || { !([_unit, _place] call ALife_fnc_atPlace) }) then { _place = nil; };
+    if (!isNil "_place") then { _kinds = getArray (_place >> "kinds"); };
 };
 if (isNil "_place") exitWith { "You're not at the garage." call _fnc_reply; };
-private _cfg = missionConfigFile >> "CfgGarage";
+// What kind of vehicle a class is: "land", "air", "ship" (or "").
+private _fnc_kind = {
+    switch (true) do {
+        case (_this isKindOf "Ship"): { "ship" };
+        case (_this isKindOf "Air"): { "air" };
+        case (_this isKindOf "LandVehicle"): { "land" };
+        default { "" };
+    }
+};
+private _kindText = (_kinds apply { ["cars and trucks", "aircraft", "boats"] select ((["land", "air", "ship"] find _x) max 0) }) joinString " and ";
 // The release fee: a share of what the vehicle costs in the shops.
 private _fnc_fee = {
     private _price = 0;
@@ -157,7 +170,7 @@ private _fnc_sell = {
 private _fnc_list = {
     private _raw = ["vehicle", ["list", _uid, _faction]] call ALife_fnc_extension;
     if (_raw select [0, 6] == "ERROR:") exitWith { diag_log format ["[ALife] garage list for %1 failed: %2", _uid, _raw]; [] };
-    (parseSimpleArray _raw) apply {
+    ((parseSimpleArray _raw) select { ((_x select 1) call _fnc_kind) in _kinds }) apply {
         _x params ["_vid", "_class", "_plate", "_status"];
         // "Out" only while it's really in the world.
         private _object = ALife_vehicleObjects getOrDefault [_vid, objNull];
@@ -173,7 +186,7 @@ switch (_mode) do {
 
     case "retrieve": {
         private _row = (call _fnc_list) select { (_x select 0) == _id };
-        if (_row isEqualTo []) exitWith { "That vehicle isn't in your garage." call _fnc_reply; };
+        if (_row isEqualTo []) exitWith { format ["That vehicle isn't in this garage (it keeps %1).", _kindText] call _fnc_reply; };
         (_row select 0) params ["", "_class", "_plate", "_status", "_fee"];
         if (_status == "spawned") exitWith { format ["Your %1 is already out.", _class call _name] call _fnc_reply; };
 
@@ -208,9 +221,9 @@ switch (_mode) do {
     case "sell": {
         // One in the garage (not out, not impounded): marked sold, paid into the bank.
         private _row = (call _fnc_list) select { (_x select 0) == _id };
-        if (_row isEqualTo []) exitWith { "That vehicle isn't in your garage." call _fnc_reply; };
+        if (_row isEqualTo []) exitWith { format ["That vehicle isn't in this garage (it keeps %1).", _kindText] call _fnc_reply; };
         (_row select 0) params ["", "_class", "_plate", "_status", "", "", "_price"];
-        if (_atHouse) exitWith { "Sell vehicles at a vehicle shop's garage." call _fnc_reply; };
+        if (_atHouse) exitWith { "Sell vehicles at a garage in town, not at a house." call _fnc_reply; };
         if (_status != "garaged") exitWith { (["Store it in the garage first.", "Get it out of the impound first."] select (_status == "impounded")) call _fnc_reply; };
         if (_price <= 0) exitWith { "That vehicle can't be sold here." call _fnc_reply; };
         private _token = format ["vsell-%1-%2-%3", _uid, _id, round (diag_tickTime * 1000)];
@@ -228,12 +241,13 @@ switch (_mode) do {
     };
 
     case "store": {
-        // The nearest vehicle of theirs within storeRange, with nobody in it.
+        // The nearest vehicle of theirs (of this garage's kinds) within storeRange, with nobody in it.
         private _range = getNumber (_cfg >> "storeRange");
         private _mine = (nearestObjects [_unit, ["LandVehicle", "Air", "Ship"], _range]) select {
             alive _x && { (_x getVariable ["alife_owner", ""]) == _uid } && { (_x getVariable ["alife_vehicleId", ""]) != "" }
+                && { ((typeOf _x) call _fnc_kind) in _kinds }
         };
-        if (_mine isEqualTo []) exitWith { format ["Park one of your vehicles within %1 m first.", _range] call _fnc_reply; };
+        if (_mine isEqualTo []) exitWith { format ["Park one of your %1 within %2 m first: this garage keeps %1.", _kindText, _range] call _fnc_reply; };
         private _vehicle = _mine select 0;
         if ((crew _vehicle) isNotEqualTo []) exitWith { "Get everyone out of it first." call _fnc_reply; };
         private _vid = _vehicle getVariable ["alife_vehicleId", ""];

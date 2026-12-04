@@ -1,4 +1,4 @@
-// Garage window (at a vehicle shop: Windows -> Garage). Driven by
+// Garage window (Windows on a garage NPC, or a house's Garage). Driven by
 // ALife_fnc_garageMenu; control IDs match the #defines there.
 //
 //   GARAGE                                      Bank $12,500
