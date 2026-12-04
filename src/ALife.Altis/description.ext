@@ -76,6 +76,7 @@ corpseRemovalMaxTime = 900;
 #include "ui\radial.hpp"
 #include "ui\admin.hpp"
 #include "ui\garage.hpp"
+#include "ui\webui.hpp"
 #include "ui\licenceShop.hpp"
 #include "ui\vaultCrack.hpp"
 

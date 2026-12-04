@@ -56,3 +56,6 @@ Thumbs.db
 
 # TeamSpeak 3 server (downloaded from teamspeak.com; holds its database and keys once run)
 src/teamspeak3/
+
+# --- In-game web UI (src/ui-web) ---
+node_modules/

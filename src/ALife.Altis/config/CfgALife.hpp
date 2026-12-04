@@ -26,6 +26,12 @@ class CfgALife
     // Everything they do is still written to the staff log (#staff-log).
     owners[] = { "76561198127262076" };   // Andrew Thompson
 
+    // ---- Web UI (prototype) -----------------------------------------------
+    // Screens built as web pages (src\ui-web -> ui\web\*.html, ALife_fnc_webUI).
+    // 1 = everyone gets the web garage; 0 = only the owners above (testing),
+    // everyone else the old dialog.
+    webGarage = 0;
+
     // ---- Players (Windows key on a player, ALife_fnc_personMenu) ----------
     restrainKey = 19;                   // police: Left Shift + R (DIK 19) restrains / releases
     surrenderKey = 48;                  // Left Shift + B (DIK 48): hands on your head / down
