@@ -14,7 +14,7 @@
 //                NPCs (CfgGarage >> Places, CfgVehicles.hpp). They stand still and can't be hurt
 //                (ALife_fnc_serverInit). Names used, _1 to _6 each:
 //                  civ_generalstore (market + general store), civ_clothing,
-//                  civ_gunstore, civ_vehicleshop (cars + trucks),
+//                  civ_gunstore, civ_vehicleshop (cars), civ_truckshop,
 //                  civ_airshop, civ_boatshop, rebel_trader (all rebel shops),
 //                  police_receptionist / medic_receptionist (every police /
 //                  EMS shop, and their lockers).
@@ -160,7 +160,7 @@ class CfgShops
         type = "vehicles";
         shop = "civ_truck";
         markers[] = {};
-        npcs[] = { "civ_vehicleshop_1", "civ_vehicleshop_2", "civ_vehicleshop_3", "civ_vehicleshop_4", "civ_vehicleshop_5", "civ_vehicleshop_6" };
+        npcs[] = { "civ_truckshop_1", "civ_truckshop_2", "civ_truckshop_3", "civ_truckshop_4", "civ_truckshop_5", "civ_truckshop_6" }; // its own dealership
         radius = 8;
         vehicleSpawns[] = { "spawn_civ_kavala", "spawn_civ_pyrgos" };
     };
