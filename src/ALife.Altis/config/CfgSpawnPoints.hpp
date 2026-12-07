@@ -42,6 +42,7 @@ class CfgSpawnPoints
         class athira { displayName = "Athira"; description = "Central Altis."; marker = "spawn_civ_athira"; radius = 25; };
         class pyrgos { displayName = "Pyrgos"; description = "South-east coast."; marker = "spawn_civ_pyrgos"; radius = 25; };
         class sofia  { displayName = "Sofia"; description = "The far north-east."; marker = "spawn_civ_sofia"; radius = 25; };
+        class rebel_base { displayName = "Rebel Base"; description = "The rebel base."; marker = "spawn_rebel_base"; radius = 25; };
     };
 
     class cartel
@@ -50,5 +51,6 @@ class CfgSpawnPoints
         class athira { displayName = "Athira"; description = "Central Altis."; marker = "spawn_civ_athira"; radius = 25; };
         class pyrgos { displayName = "Pyrgos"; description = "South-east coast."; marker = "spawn_civ_pyrgos"; radius = 25; };
         class sofia  { displayName = "Sofia"; description = "The far north-east."; marker = "spawn_civ_sofia"; radius = 25; };
+        class cartel_base { displayName = "Cartel Base"; description = "The cartel base."; marker = "spawn_cartel_base"; radius = 25; };
     };
 };
