@@ -216,7 +216,7 @@ class CfgGarage
             name = "Truck Garage";
             side = "civ";
             kinds[] = { "land" };
-            npcs[] = { "civ_truckshop_1" };
+            npcs[] = { "civ_truckgarage_1", "civ_truckgarage_2", "civ_truckgarage_3", "civ_truckgarage_4", "civ_truckgarage_5", "civ_truckgarage_6" }; // its own NPCs: a garage NPC opens only the garage
             markers[] = {};
             radius = 8;
             vehicleSpawns[] = { "spawn_civ_kavala" };

@@ -112,7 +112,6 @@ class ClothingShops
             {"V_PlateCarrierIA1_dgtl", "", 25000, "", 0}  // GA Carrier Lite (Digital)
         };
         backpacks[] = {
-            {"B_FieldPack_oli"          , "", 3000, "", 0},  // Field Pack (Olive)
             {"B_Kitbag_cbr"             , "", 4500, "", 0},  // Kitbag (Coyote)
             {"B_LegStrapBag_olive_F"    , "", 1000, "", 0},  // Leg Strap Bag (Olive) (+3 carry) -- DLC: Laws of War
             {"B_AssaultPack_khk"        , "", 2500, "", 0},  // Assault Pack (Khaki) (+6 carry)
