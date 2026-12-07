@@ -1,0 +1,23 @@
+{
+  "name": "alife-ui-web",
+  "private": true,
+  "version": "0.1.0",
+  "description": "In-game web UI pages (Arma 3 CT_WEBBROWSER): each page builds to one self-contained HTML file in the mission's ui\\web folder.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "vue-tsc --noEmit",
+    "build": "vue-tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.4",
+    "sass": "^1.89.0",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.5",
+    "vite-plugin-singlefile": "^2.2.0",
+    "vue-tsc": "^2.2.10"
+  }
+}
