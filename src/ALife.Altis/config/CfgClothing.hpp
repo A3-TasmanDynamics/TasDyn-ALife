@@ -21,41 +21,126 @@ class ClothingShops
         licence = "";
         level = 0;
         uniforms[] = {
-            {"U_C_Poloshirt_blue"     , "", 250, "", 0},  // Commoner Clothes (Blue)
-            {"U_C_Poloshirt_burgundy" , "", 275, "", 0},  // Commoner Clothes (Burgundy)
-            {"U_C_Poloshirt_redwhite" , "", 150, "", 0},  // Commoner Clothes (Red-White)
-            {"U_C_Poloshirt_salmon"   , "", 175, "", 0},  // Commoner Clothes (Salmon)
-            {"U_C_Poloshirt_stripped" , "", 125, "", 0},  // Commoner Clothes (Striped)
-            {"U_C_Poloshirt_tricolour", "", 350, "", 0},  // Commoner Clothes (Tricolor)
-            {"U_C_Commoner1_1"        , "", 200, "", 0},  // Commoner Clothes 2
-            {"U_C_WorkerCoveralls"    , "", 450, "", 0},  // Worker Coveralls
-            {"U_C_HunterBody_grn"     , "", 1500, "", 0},  // Hunting Clothes
-            {"U_C_Journalist"         , "", 1200, "", 0},  // Journalist Clothes
-            {"U_OrestesBody"          , "", 1100, "", 0},  // Jacket and Shorts
-            {"U_Rangemaster"          , "", 1250, "", 0},  // Rangemaster Suit
-            {"U_C_Scientist"          , "", 900, "", 0},  // Scientist Clothes
-            {"U_C_man_sport_1_F"      , "", 500, "", 0},  // Sport Clothes (Beach) -- DLC: Apex
-            {"U_C_Man_casual_1_F"     , "", 600, "", 0},  // Casual Clothes (Navy) -- DLC: Apex
-            {"U_C_Mechanic_01_F"      , "", 700, "", 0}  // Mechanic Clothes -- DLC: Laws of War
+            {"U_C_Poloshirt_blue"              , "", 250, "", 0},  // Commoner Clothes (Blue)
+            {"U_C_Poloshirt_burgundy"          , "", 275, "", 0},  // Commoner Clothes (Burgundy)
+            {"U_C_Poloshirt_redwhite"          , "", 150, "", 0},  // Commoner Clothes (Red-White)
+            {"U_C_Poloshirt_salmon"            , "", 175, "", 0},  // Commoner Clothes (Salmon)
+            {"U_C_Poloshirt_stripped"          , "", 125, "", 0},  // Commoner Clothes (Striped)
+            {"U_C_Poloshirt_tricolour"         , "", 350, "", 0},  // Commoner Clothes (Tricolor)
+            {"U_C_Poor_1"                      , "", 500, "", 0},  // Worn Clothes
+            {"U_C_WorkerCoveralls"             , "", 450, "", 0},  // Worker Coveralls
+            {"U_C_Man_casual_1_F"              , "", 600, "", 0},  // Casual Clothes (Navy) -- DLC: Apex
+            {"U_C_Man_casual_2_F"              , "", 500, "", 0},  // Casual Clothes (Blue) -- DLC: Apex
+            {"U_C_Man_casual_3_F"              , "", 500, "", 0},  // Casual Clothes (Green) -- DLC: Apex
+            {"U_C_Man_casual_4_F"              , "", 500, "", 0},  // Summer Clothes (Sky) -- DLC: Apex
+            {"U_C_Man_casual_5_F"              , "", 500, "", 0},  // Summer Clothes (Yellow) -- DLC: Apex
+            {"U_C_Man_casual_6_F"              , "", 500, "", 0},  // Summer Clothes (Red) -- DLC: Apex
+            {"U_C_man_sport_1_F"               , "", 500, "", 0},  // Sport Clothes (Beach) -- DLC: Apex
+            {"U_C_man_sport_2_F"               , "", 300, "", 0},  // Sport Clothes (Orange) -- DLC: Apex
+            {"U_C_man_sport_3_F"               , "", 300, "", 0},  // Sport Clothes (Blue) -- DLC: Apex
+            {"U_C_ArtTShirt_01_v1_F"           , "", 300, "", 0},  // Casual Clothes (Art of War) -- DLC: Contact
+            {"U_C_ArtTShirt_01_v2_F"           , "", 300, "", 0},  // Casual Clothes (Drones) -- DLC: Contact
+            {"U_C_ArtTShirt_01_v4_F"           , "", 300, "", 0},  // Casual Clothes (Exhibition) -- DLC: Contact
+            {"U_C_ArtTShirt_01_v6_F"           , "", 300, "", 0},  // Casual Clothes (Abstract) -- DLC: Contact
+            {"U_OrestesBody"                   , "", 1100, "", 0},  // Jacket and Shorts
+            {"U_C_Uniform_Farmer_01_F"         , "", 400, "", 0},  // Farmer Outfit -- DLC: Contact
+            {"U_C_Mechanic_01_F"               , "", 700, "", 0},  // Mechanic Clothes -- DLC: Laws of War
+            {"U_C_ConstructionCoverall_Black_F", "", 600, "", 0},  // Construction Coverall (Black) -- DLC: Laws of War
+            {"U_C_ConstructionCoverall_Blue_F" , "", 600, "", 0},  // Construction Coverall (Blue) -- DLC: Laws of War
+            {"U_C_ConstructionCoverall_Red_F"  , "", 600, "", 0},  // Construction Coverall (Red) -- DLC: Laws of War
+            {"U_C_ConstructionCoverall_Vrana_F", "", 600, "", 0},  // Construction Coverall (Vrana) -- DLC: Laws of War
+            {"U_C_Driver_1_black"              , "", 800, "", 0},  // Driver Coverall (Black) -- DLC: Karts
+            {"U_C_Driver_1_blue"               , "", 800, "", 0},  // Driver Coverall (Blue) -- DLC: Karts
+            {"U_C_Driver_1_red"                , "", 800, "", 0},  // Driver Coverall (Red) -- DLC: Karts
+            {"U_C_Driver_1_white"              , "", 800, "", 0},  // Driver Coverall (White) -- DLC: Karts
+            {"U_C_Driver_2"                    , "", 800, "", 0},  // Driver Coverall (Bluking) -- DLC: Karts
+            {"U_C_Driver_3"                    , "", 800, "", 0},  // Driver Coverall (Redstone) -- DLC: Karts
+            {"U_C_Scientist"                   , "", 900, "", 0},  // Scientist Clothes
+            {"U_C_Uniform_Scientist_01_F"      , "", 900, "", 0},  // Scientist Outfit (Formal, White) -- DLC: Contact
+            {"U_C_Uniform_Scientist_02_F"      , "", 900, "", 0},  // Scientist Outfit (Informal, Black) -- DLC: Contact
+            {"U_C_Journalist"                  , "", 1200, "", 0},  // Journalist Clothes
+            {"U_C_HunterBody_grn"              , "", 1500, "", 0},  // Hunting Clothes
+            {"U_Rangemaster"                   , "", 1250, "", 0},  // Rangemaster Suit
+            {"U_Competitor"                    , "", 1000, "", 0},  // Competitor Suit
+            {"U_C_FormalSuit_01_black_F"       , "", 1500, "", 0},  // Formal Suit (Black) -- DLC: Contact
+            {"U_C_FormalSuit_01_blue_F"        , "", 1500, "", 0},  // Formal Suit (Blue) -- DLC: Contact
+            {"U_C_FormalSuit_01_gray_F"        , "", 1500, "", 0},  // Formal Suit (Gray) -- DLC: Contact
+            {"U_C_FormalSuit_01_khaki_F"       , "", 1500, "", 0},  // Formal Suit (Khaki) -- DLC: Contact
+            {"U_C_FormalSuit_01_tshirt_black_F", "", 1500, "", 0},  // Formal Suit (T-Shirt, Black) -- DLC: Contact
+            {"U_C_FormalSuit_01_tshirt_gray_F" , "", 1500, "", 0},  // Formal Suit (T-Shirt, Gray) -- DLC: Contact
+            {"U_C_CBRN_Suit_01_Blue_F"         , "", 3000, "", 0},  // CBRN Suit (Blue) -- DLC: Contact
+            {"U_C_CBRN_Suit_01_White_F"        , "", 3000, "", 0},  // CBRN Suit (White) -- DLC: Contact
+            {"U_I_Wetsuit"                     , "", 2500, "dive", 0}  // Wetsuit [AAF] (licence dive)
         };
         headgear[] = {
-            {"H_Cap_red"      , "", 100, "", 0},  // Cap (Red)
-            {"H_Cap_blu"      , "", 100, "", 0},  // Cap (Blue)
-            {"H_Cap_grn"      , "", 100, "", 0},  // Cap (Green)
-            {"H_Cap_blk"      , "", 100, "", 0},  // Cap (Black)
-            {"H_Bandanna_gry" , "", 150, "", 0},  // Bandana (Black)
-            {"H_Hat_brown"    , "", 250, "", 0},  // Hat (Brown)
-            {"H_Hat_tan"      , "", 250, "", 0},  // Hat (Tan)
-            {"H_StrawHat"     , "", 225, "", 0},  // Straw Hat
-            {"H_Booniehat_tan", "", 300, "", 0}  // Boonie Hat (Sand)
+            {"H_Cap_red"                      , "", 100, "", 0},  // Cap (Red)
+            {"H_Cap_blu"                      , "", 100, "", 0},  // Cap (Blue)
+            {"H_Cap_grn"                      , "", 100, "", 0},  // Cap (Green)
+            {"H_Cap_blk"                      , "", 100, "", 0},  // Cap (Black)
+            {"H_Cap_oli"                      , "", 100, "", 0},  // Cap (Olive)
+            {"H_Cap_tan"                      , "", 100, "", 0},  // Cap (Tan)
+            {"H_Cap_surfer"                   , "", 100, "", 0},  // Cap (Surfer)
+            {"H_Cap_Lyfe"                     , "", 100, "", 0},  // Cap (Lyfe)
+            {"H_Cap_MaldenTours"              , "", 100, "", 0},  // Cap (Malden Tours)
+            {"H_Cap_grn_BI"                   , "", 100, "", 0},  // Cap (BI)
+            {"H_Cap_blk_CMMG"                 , "", 100, "", 0},  // Cap (CMMG)
+            {"H_Cap_blk_ION"                  , "", 100, "", 0},  // Cap (ION)
+            {"H_Cap_press"                    , "", 1000, "", 0},  // Cap (Press)
+            {"H_Bandanna_gry"                 , "", 150, "", 0},  // Bandana (Black)
+            {"H_Bandanna_blu"                 , "", 150, "", 0},  // Bandana (Blue)
+            {"H_Bandanna_sand"                , "", 150, "", 0},  // Bandana (Sand)
+            {"H_Bandanna_surfer"              , "", 150, "", 0},  // Bandana (Surfer)
+            {"H_Bandanna_surfer_blk"          , "", 150, "", 0},  // Bandana (Surfer, Black)
+            {"H_Bandanna_surfer_grn"          , "", 150, "", 0},  // Bandana (Surfer, Green)
+            {"H_Watchcap_blk"                 , "", 100, "", 0},  // Beanie
+            {"H_Watchcap_cbr"                 , "", 100, "", 0},  // Beanie (Coyote)
+            {"H_Watchcap_khk"                 , "", 100, "", 0},  // Beanie (Khaki)
+            {"H_Hat_blue"                     , "", 250, "", 0},  // Hat (Blue)
+            {"H_Hat_brown"                    , "", 250, "", 0},  // Hat (Brown)
+            {"H_Hat_camo"                     , "", 250, "", 0},  // Hat (Camo)
+            {"H_Hat_checker"                  , "", 250, "", 0},  // Hat (Checker)
+            {"H_Hat_grey"                     , "", 250, "", 0},  // Hat (Grey)
+            {"H_Hat_tan"                      , "", 250, "", 0},  // Hat (Tan)
+            {"H_Hat_Safari_olive_F"           , "", 250, "", 0},  // Safari Hat (Olive) -- DLC: Laws of War
+            {"H_Hat_Safari_sand_F"            , "", 250, "", 0},  // Safari Hat (Sand) -- DLC: Laws of War
+            {"H_StrawHat"                     , "", 225, "", 0},  // Straw Hat
+            {"H_StrawHat_dark"                , "", 225, "", 0},  // Straw Hat (Dark)
+            {"H_Booniehat_tan"                , "", 300, "", 0},  // Boonie Hat (Sand)
+            {"H_Construction_basic_yellow_F"  , "", 300, "", 0},  // Hard Hat (Yellow) -- DLC: Laws of War
+            {"H_Construction_basic_orange_F"  , "", 300, "", 0},  // Hard Hat (Orange) -- DLC: Laws of War
+            {"H_Construction_basic_white_F"   , "", 300, "", 0},  // Hard Hat (White) -- DLC: Laws of War
+            {"H_Construction_earprot_yellow_F", "", 300, "", 0},  // Hard Hat (Yellow, Ear Protectors) -- DLC: Laws of War
+            {"H_EarProtectors_yellow_F"       , "", 150, "", 0},  // Ear Protectors (Yellow) -- DLC: Laws of War
+            {"H_RacingHelmet_1_black_F"       , "", 800, "", 0},  // Racing Helmet (Black) -- DLC: Karts
+            {"H_RacingHelmet_1_red_F"         , "", 800, "", 0},  // Racing Helmet (Red) -- DLC: Karts
+            {"H_RacingHelmet_1_white_F"       , "", 800, "", 0},  // Racing Helmet (White) -- DLC: Karts
+            {"H_Helmet_Skate"                 , "", 500, "", 0},  // Skate Helmet -- DLC: Apex
+            {"H_PASGT_basic_blue_press_F"     , "", 1000, "", 0},  // Press Helmet -- DLC: Laws of War
+            {"H_Hat_Tinfoil_F"                , "", 50, "", 0}  // Tin Foil Hat -- DLC: Contact
         };
         goggles[] = {
-            {"G_Shades_Black"  , "", 50, "", 0},  // Shades (Black)
-            {"G_Shades_Blue"   , "", 50, "", 0},  // Shades (Blue)
-            {"G_Sport_Blackred", "", 75, "", 0},  // Sport Shades (Vulcan)
-            {"G_Squares"       , "", 50, "", 0},  // Square Spectacles
-            {"G_Aviator"       , "", 100, "", 0},  // Aviator Glasses
-            {"G_Spectacles"    , "", 50, "", 0}  // Spectacle Glasses
+            {"G_Shades_Black"       , "", 50, "", 0},  // Shades (Black)
+            {"G_Shades_Blue"        , "", 50, "", 0},  // Shades (Blue)
+            {"G_Shades_Green"       , "", 50, "", 0},  // Shades (Green)
+            {"G_Shades_Red"         , "", 50, "", 0},  // Shades (Red)
+            {"G_Sport_Blackred"     , "", 75, "", 0},  // Sport Shades (Vulcan)
+            {"G_Sport_BlackWhite"   , "", 75, "", 0},  // Sport Shades (Shadow)
+            {"G_Sport_Blackyellow"  , "", 75, "", 0},  // Sport Shades (Poison)
+            {"G_Sport_Checkered"    , "", 75, "", 0},  // Sport Shades (Style)
+            {"G_Sport_Greenblack"   , "", 75, "", 0},  // Sport Shades (Yetti)
+            {"G_Sport_Red"          , "", 75, "", 0},  // Sport Shades (Fire)
+            {"G_Squares"            , "", 50, "", 0},  // Square Spectacles
+            {"G_Squares_Tinted"     , "", 50, "", 0},  // Square Shades
+            {"G_Spectacles"         , "", 50, "", 0},  // Spectacle Glasses
+            {"G_Spectacles_Tinted"  , "", 50, "", 0},  // Tinted Spectacles
+            {"G_Aviator"            , "", 100, "", 0},  // Aviator Glasses
+            {"G_Lady_Blue"          , "", 100, "", 0},  // Ladies Shades
+            {"G_Tactical_Clear"     , "", 100, "", 0},  // Tactical Glasses
+            {"G_EyeProtectors_F"    , "", 150, "", 0},  // Safety Goggles -- DLC: Laws of War
+            {"G_Respirator_white_F" , "", 400, "", 0},  // Respirator (White) -- DLC: Laws of War
+            {"G_Respirator_yellow_F", "", 400, "", 0},  // Respirator (Yellow) -- DLC: Laws of War
+            {"G_WirelessEarpiece_F" , "", 300, "", 0},  // Wireless Earpiece -- DLC: Laws of War
+            {"G_I_Diving"           , "", 500, "dive", 0}  // Diving Goggles [AAF] (licence dive)
         };
         backpacks[] = {
             {"B_Messenger_Black_F"                   , "", 1500, "", 0},  // Messenger Bag (Black) (+4 carry) -- DLC: Laws of War
@@ -88,28 +173,93 @@ class ClothingShops
         licence = "rebel";
         level = 0;
         uniforms[] = {
-            {"U_IG_Guerilla1_1"         , "", 5000, "", 0},  // Guerilla Garment
-            {"U_IG_Guerilla2_1"         , "", 5500, "", 0},  // Guerilla Outfit (Plain, Dark)
-            {"U_IG_Guerilla3_1"         , "", 5500, "", 0},  // Guerilla Smocks
-            {"U_I_G_resistanceLeader_F" , "", 11500, "", 0},  // Combat Fatigues (Stavrou)
-            {"U_I_G_Story_Protagonist_F", "", 7500, "", 0},  // Worn Combat Fatigues (Kerry)
-            {"U_O_SpecopsUniform_ocamo" , "", 17500, "", 0}  // Recon Fatigues (Hex)
+            {"U_BG_Guerilla1_1"             , "", 5000, "", 0},  // Guerilla Garment
+            {"U_BG_Guerilla1_2_F"           , "", 5000, "", 0},  // Guerilla Garment (Olive) -- DLC: Laws of War
+            {"U_BG_Guerilla2_1"             , "", 5000, "", 0},  // Guerilla Outfit (Plain, Dark)
+            {"U_BG_Guerilla2_2"             , "", 5000, "", 0},  // Guerilla Outfit (Pattern)
+            {"U_BG_Guerilla2_3"             , "", 5000, "", 0},  // Guerilla Outfit (Plain, Light)
+            {"U_BG_Guerilla3_1"             , "", 5500, "", 0},  // Guerilla Smocks
+            {"U_BG_Guerrilla_6_1"           , "", 5000, "", 0},  // Guerilla Apparel
+            {"U_BG_leader"                  , "", 7500, "", 0},  // Guerilla Uniform
+            {"U_I_G_resistanceLeader_F"     , "", 11500, "", 0},  // Combat Fatigues (Stavrou)
+            {"U_I_G_Story_Protagonist_F"    , "", 7500, "", 0},  // Worn Combat Fatigues (Kerry)
+            {"U_I_C_Soldier_Para_1_F"       , "", 7500, "", 0},  // Paramilitary Garb (Tee) -- DLC: Apex
+            {"U_I_C_Soldier_Para_2_F"       , "", 7500, "", 0},  // Paramilitary Garb (Jacket) -- DLC: Apex
+            {"U_I_C_Soldier_Para_3_F"       , "", 7500, "", 0},  // Paramilitary Garb (Shirt) -- DLC: Apex
+            {"U_I_C_Soldier_Para_4_F"       , "", 7500, "", 0},  // Paramilitary Garb (Tank Top) -- DLC: Apex
+            {"U_I_C_Soldier_Para_5_F"       , "", 7500, "", 0},  // Paramilitary Garb (Shorts) -- DLC: Apex
+            {"U_I_L_Uniform_01_camo_F"      , "", 7500, "", 0},  // Deserter Clothes (Jacket) -- DLC: Contact
+            {"U_I_L_Uniform_01_deserter_F"  , "", 7500, "", 0},  // Deserter Clothes (T-Shirt) -- DLC: Contact
+            {"U_I_CombatUniform"            , "", 10000, "", 0},  // Combat Fatigues [AAF]
+            {"U_I_CombatUniform_shortsleeve", "", 10000, "", 0},  // Combat Fatigues [AAF] (Rolled-up)
+            {"U_I_E_Uniform_01_F"           , "", 10000, "", 0},  // Combat Fatigues [LDF] -- DLC: Contact
+            {"U_I_E_Uniform_01_sweater_F"   , "", 10000, "", 0},  // Combat Fatigues (Sweater) [LDF] -- DLC: Contact
+            {"U_B_CombatUniform_mcam_wdl_f" , "", 10000, "", 0},  // Combat Fatigues (Woodland) -- DLC: Contact
+            {"U_I_GhillieSuit"              , "", 17500, "", 0},  // Ghillie Suit [AAF]
+            {"U_I_FullGhillie_lsh"          , "", 17500, "", 0},  // Full Ghillie (Lush) [AAF] -- DLC: Marksmen
+            {"U_O_SpecopsUniform_ocamo"     , "", 17500, "", 0}  // Recon Fatigues (Hex)
         };
         headgear[] = {
-            {"H_Shemag_olive"  , "", 850, "", 0},  // Shemag (Olive)
-            {"H_ShemagOpen_khk", "", 800, "", 0},  // Shemag (White)
-            {"H_Bandanna_khk"  , "", 500, "", 0},  // Bandana (Khaki)
-            {"H_Booniehat_khk" , "", 650, "", 0}  // Boonie Hat (Khaki)
+            {"H_Shemag_olive"       , "", 850, "", 0},  // Shemag (Olive)
+            {"H_Shemag_olive_hs"    , "", 850, "", 0},  // Shemag (Olive, Headset)
+            {"H_ShemagOpen_khk"     , "", 800, "", 0},  // Shemag (White)
+            {"H_ShemagOpen_tan"     , "", 850, "", 0},  // Shemag (Tan)
+            {"H_Bandanna_khk"       , "", 500, "", 0},  // Bandana (Khaki)
+            {"H_Bandanna_khk_hs"    , "", 500, "", 0},  // Bandana (Headset)
+            {"H_Bandanna_camo"      , "", 500, "", 0},  // Bandana (Woodland)
+            {"H_Bandanna_cbr"       , "", 500, "", 0},  // Bandana (Coyote)
+            {"H_Bandanna_sgg"       , "", 500, "", 0},  // Bandana (Sage)
+            {"H_Booniehat_khk"      , "", 650, "", 0},  // Boonie Hat (Khaki)
+            {"H_Booniehat_oli"      , "", 650, "", 0},  // Boonie Hat (Olive)
+            {"H_Booniehat_mgrn"     , "", 650, "", 0},  // Boonie Hat (Green) -- DLC: Contact
+            {"H_Booniehat_wdl"      , "", 650, "", 0},  // Boonie Hat (Woodland) -- DLC: Contact
+            {"H_Booniehat_dgtl"     , "", 650, "", 0},  // Boonie Hat [AAF]
+            {"H_MilCap_grn"         , "", 600, "", 0},  // Military Cap (Green) -- DLC: Contact
+            {"H_MilCap_wdl"         , "", 600, "", 0},  // Military Cap (Woodland) -- DLC: Contact
+            {"H_MilCap_dgtl"        , "", 600, "", 0},  // Military Cap [AAF]
+            {"H_Watchcap_camo"      , "", 400, "", 0},  // Beanie (Green)
+            {"H_Cap_oli_hs"         , "", 300, "", 0},  // Cap (Olive, Headset)
+            {"H_HelmetIA"           , "", 6000, "", 0},  // Modular Helmet
+            {"H_HelmetB_plain_wdl"  , "", 6000, "", 0},  // Combat Helmet (Woodland) -- DLC: Contact
+            {"H_HelmetHBK_F"        , "", 6000, "", 0},  // Advanced Modular Helmet (Olive) -- DLC: Contact
+            {"H_HelmetHBK_headset_F", "", 6000, "", 0}  // Advanced Modular Helmet -- DLC: Contact
         };
         goggles[] = {
-            {"G_Balaclava_blk", "", 2000, "", 0},  // Balaclava (Black)
-            {"G_Bandanna_blk" , "", 1500, "", 0}  // Bandana (Black)
+            {"G_Balaclava_blk"       , "", 2000, "", 0},  // Balaclava (Black)
+            {"G_Balaclava_oli"       , "", 2000, "", 0},  // Balaclava (Olive)
+            {"G_Balaclava_combat"    , "", 2000, "", 0},  // Balaclava (Combat Goggles)
+            {"G_Balaclava_lowprofile", "", 2000, "", 0},  // Balaclava (Low Profile Goggles)
+            {"G_Bandanna_blk"        , "", 1500, "", 0},  // Bandana (Black)
+            {"G_Bandanna_oli"        , "", 1500, "", 0},  // Bandana (Olive)
+            {"G_Bandanna_khk"        , "", 1500, "", 0},  // Bandana (Khaki)
+            {"G_Bandanna_tan"        , "", 1500, "", 0},  // Bandana (Tan)
+            {"G_Bandanna_shades"     , "", 1500, "", 0},  // Bandana (Shades)
+            {"G_Combat"              , "", 1000, "", 0},  // Combat Goggles
+            {"G_Lowprofile"          , "", 1000, "", 0}  // Low Profile Goggles
         };
         vests[] = {
-            {"V_BandollierB_cbr"     , "", 4500, "", 0},  // Slash Bandolier (Coyote)
-            {"V_HarnessO_brn"        , "", 7500, "", 0},  // LBV Harness
-            {"V_TacVest_khk"         , "", 12500, "", 0},  // Tactical Vest (Khaki)
-            {"V_PlateCarrierIA1_dgtl", "", 25000, "", 0}  // GA Carrier Lite (Digital)
+            {"V_BandollierB_cbr"               , "", 4500, "", 0},  // Slash Bandolier (Coyote)
+            {"V_BandollierB_khk"               , "", 4500, "", 0},  // Slash Bandolier (Khaki)
+            {"V_BandollierB_oli"               , "", 4500, "", 0},  // Slash Bandolier (Olive)
+            {"V_BandollierB_rgr"               , "", 4500, "", 0},  // Slash Bandolier (Green)
+            {"V_Chestrig_khk"                  , "", 6500, "", 0},  // Chest Rig (Khaki)
+            {"V_Chestrig_oli"                  , "", 6500, "", 0},  // Chest Rig (Olive)
+            {"V_Chestrig_rgr"                  , "", 6500, "", 0},  // Chest Rig (Green)
+            {"V_TacChestrig_grn_F"             , "", 6500, "", 0},  // Tactical Chest Rig (Green) -- DLC: Apex
+            {"V_TacChestrig_oli_F"             , "", 6500, "", 0},  // Tactical Chest Rig (Olive) -- DLC: Apex
+            {"V_TacChestrig_cbr_F"             , "", 6500, "", 0},  // Tactical Chest Rig (Coyote) -- DLC: Apex
+            {"V_HarnessO_brn"                  , "", 7500, "", 0},  // LBV Harness
+            {"V_HarnessOGL_brn"                , "", 6000, "", 0},  // LBV Grenadier Harness
+            {"V_SmershVest_01_F"               , "", 7500, "", 0},  // Kipchak Vest -- DLC: Contact
+            {"V_TacVest_khk"                   , "", 12500, "", 0},  // Tactical Vest (Khaki)
+            {"V_TacVest_oli"                   , "", 12500, "", 0},  // Tactical Vest (Olive)
+            {"V_TacVest_camo"                  , "", 12500, "", 0},  // Tactical Vest (Camo)
+            {"V_TacVest_brn"                   , "", 12500, "", 0},  // Tactical Vest (Brown)
+            {"V_I_G_resistanceLeader_F"        , "", 12500, "", 0},  // Tactical Vest (Stavrou)
+            {"V_PlateCarrierIA1_dgtl"          , "", 25000, "", 0},  // GA Carrier Lite (Digital)
+            {"V_PlateCarrierIA2_dgtl"          , "", 25000, "", 0},  // GA Carrier Rig (Digital)
+            {"V_CarrierRigKBT_01_light_Olive_F", "", 25000, "", 0},  // Modular Carrier Lite (Olive) -- DLC: Contact
+            {"V_PlateCarrier1_wdl"             , "", 25000, "", 0}  // Carrier Lite (Woodland) -- DLC: Contact
         };
         backpacks[] = {
             {"B_Kitbag_cbr"             , "", 4500, "", 0},  // Kitbag (Coyote)
