@@ -139,6 +139,19 @@ class CfgShops
         radius = 8;
     };
 
+    // Rebel Training (CfgLicences >> rebel), which every rebel shop and the
+    // rebel garage need: bought at the rebel trader itself.
+    class rebel_training
+    {
+        type = "licences";
+        name = "Rebel Training";
+        side = "civ";
+        licences[] = { "rebel" };
+        markers[] = {};
+        npcs[] = { "rebel_trader_1", "rebel_trader_2", "rebel_trader_3", "rebel_trader_4", "rebel_trader_5", "rebel_trader_6" };
+        radius = 8;
+    };
+
     // The cartel base: the same four shops as the rebels', at cartel_trader
     // NPCs, for the cartel licence (CfgLicences >> cartel).
     class cartel_market
