@@ -168,7 +168,7 @@ class CfgShops
         markers[] = {};
         npcs[] = { "civ_truckshop_1", "civ_truckshop_2", "civ_truckshop_3", "civ_truckshop_4", "civ_truckshop_5", "civ_truckshop_6" }; // its own dealership
         radius = 8;
-        vehicleSpawns[] = { "spawn_civ_kavala", "spawn_civ_pyrgos" };
+        vehicleSpawns[] = { "kavala_truck_spawn" };
     };
 
     class civ_air
