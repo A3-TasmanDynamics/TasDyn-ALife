@@ -296,9 +296,9 @@ class ClothingShops
             {"U_Rangemaster"      , "", 25, "", 0},  // Rangemaster Suit
             {"U_B_HeliPilotCoveralls", "", 100, "cAir", 1},  // Heli Pilot Coveralls
             {"U_B_Wetsuit", "", 100, "cg", 1},  // Wetsuit
-            {"U_B_CombatUniform_mcam_tshirt"  , "csrg", 150, "", 2},  // Combat Fatigues (MTP) (Tee)
+            {"U_B_CombatUniform_mcam_tshirt", "", 150, "csrg", 2},  // Combat Fatigues (MTP) (Tee)
             {"U_B_CombatUniform_mcam", "", 250, "csrg", 2},  // Combat Fatigues (MTP)
-            {"U_B_CombatUniform_mcam_vest", "csrg", 350, "", 2} // Recon Fatigues (MTP)
+            {"U_B_CombatUniform_mcam_vest", "", 350, "csrg", 2} // Recon Fatigues (MTP)
         };
         headgear[] = {
             {"H_Cap_police"  , "", 25, "", 0},  // Cap (Police)
