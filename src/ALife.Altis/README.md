@@ -129,6 +129,8 @@ buttons ($100 / $500 / $1,000 / $5,000), **Deposit**, **Withdraw**, **Deposit al
   `players.<faction>_items`.
 - Shops: `config/CfgShops.hpp`. **Medical Supplies** (medics only) at the three hospital spawn
   markers: Medkit $250, paid by cash or bank. Press **Windows** there and pick the shop.
+- The cartel base mirrors the rebels': Cartel Market, Clothing, Vehicles and Armoury at
+  `cartel_trader_*`, all for the `cartel` licence (Cartel Connections, given by staff).
 - Armouries: the Rebel Armoury (`rebel_trader_*`, Rebel Training), the Cartel Armoury
   (`cartel_trader_*`, the `cartel` licence) and the Gang Armoury at gang hideouts
   (`gang_trader_*`, anyone in a gang) sell one list: `WeaponShops >> rebel` in

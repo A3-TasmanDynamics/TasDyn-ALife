@@ -286,6 +286,92 @@ class ClothingShops
         };
     };
 
+    // Hex, green hex, Syndikat and Spetsnaz, priced 1.5x rebel (docs/CLOTHING.md),
+    // and the cartel backpacks (docs/BACKPACKS.md). At the cartel_trader NPCs.
+    class cartel
+    {
+        name = "Cartel Clothing";
+        side = "civ";
+        licence = "cartel";
+        level = 0;
+        uniforms[] = {
+            {"U_I_C_Soldier_Camo_F"        , "", 11250, "", 0},  // Syndikat Uniform -- DLC: Apex
+            {"U_O_CombatUniform_ocamo"     , "", 15000, "", 0},  // Fatigues (Hex) [CSAT]
+            {"U_O_T_Soldier_F"             , "", 15000, "", 0},  // Fatigues (Green Hex) [CSAT] -- DLC: Apex
+            {"U_O_officer_noInsignia_hex_F", "", 15000, "", 0},  // Light Fatigues (Hex)
+            {"U_O_SpecopsUniform_ocamo"    , "", 15000, "", 0},  // Recon Fatigues (Hex)
+            {"U_O_OfficerUniform_ocamo"    , "", 15000, "", 0},  // Officer Fatigues (Hex)
+            {"U_O_T_Officer_F"             , "", 15000, "", 0},  // Officer Fatigues (Green Hex) [CSAT] -- DLC: Apex
+            {"U_O_R_Gorka_01_F"            , "", 15000, "", 0},  // Granit-B Suit -- DLC: Contact
+            {"U_O_R_Gorka_01_brown_F"      , "", 15000, "", 0},  // Granit-B Suit (Weathered) -- DLC: Contact
+            {"U_O_R_Gorka_01_camo_F"       , "", 15000, "", 0},  // Granit-T Suit -- DLC: Contact
+            {"U_O_V_Soldier_Viper_F"       , "", 30000, "", 0},  // Special Purpose Suit (Green Hex) -- DLC: Apex
+            {"U_O_V_Soldier_Viper_hex_F"   , "", 30000, "", 0},  // Special Purpose Suit (Hex) -- DLC: Apex
+            {"U_O_GhillieSuit"             , "", 26250, "", 0},  // Ghillie Suit [CSAT]
+            {"U_O_T_Sniper_F"              , "", 15000, "", 0},  // Ghillie Suit (Green Hex) [CSAT] -- DLC: Apex
+            {"U_O_FullGhillie_ard"         , "", 26250, "", 0}  // Full Ghillie (Arid) [CSAT] -- DLC: Marksmen
+        };
+        headgear[] = {
+            {"H_MilCap_ocamo"                 , "", 900, "", 0},  // Military Cap (Hex)
+            {"H_MilCap_ghex_F"                , "", 900, "", 0},  // Military Cap (Green Hex) -- DLC: Apex
+            {"H_Cap_brn_SPECOPS"              , "", 450, "", 0},  // Cap [OPFOR]
+            {"H_Beret_CSAT_01_F"              , "", 1500, "", 0},  // Beret (Red) [CSAT] -- DLC: Old Man
+            {"H_HelmetO_ocamo"                , "", 12000, "", 0},  // Protector Helmet (Hex)
+            {"H_HelmetO_ghex_F"               , "", 12000, "", 0},  // Protector Helmet (Green Hex) -- DLC: Apex
+            {"H_HelmetSpecO_ocamo"            , "", 15000, "", 0},  // Assassin Helmet (Hex)
+            {"H_HelmetSpecO_ghex_F"           , "", 15000, "", 0},  // Assassin Helmet (Green Hex) -- DLC: Apex
+            {"H_HelmetLeaderO_ocamo"          , "", 18000, "", 0},  // Defender Helmet (Hex)
+            {"H_HelmetLeaderO_ghex_F"         , "", 18000, "", 0},  // Defender Helmet (Green Hex) -- DLC: Apex
+            {"H_HelmetAggressor_F"            , "", 15000, "", 0},  // Avenger Helmet -- DLC: Contact
+            {"H_HelmetAggressor_cover_F"      , "", 15000, "", 0},  // Avenger Helmet (Cover B) -- DLC: Contact
+            {"H_HelmetAggressor_cover_taiga_F", "", 15000, "", 0},  // Avenger Helmet (Cover T) -- DLC: Contact
+            {"H_HelmetO_ViperSP_hex_F"        , "", 18000, "", 0},  // Special Purpose Helmet (Hex) -- DLC: Apex
+            {"H_HelmetO_ViperSP_ghex_F"       , "", 18000, "", 0}  // Special Purpose Helmet (Green Hex) -- DLC: Apex
+        };
+        goggles[] = {
+            {"G_Bandanna_Syndikat1"               , "", 2250, "", 0},  // Bandana (Skull) [Syndikat]
+            {"G_Bandanna_Syndikat2"               , "", 2250, "", 0},  // Bandana [Syndikat]
+            {"G_Tactical_Black"                   , "", 150, "", 0},  // Tactical Shades
+            {"G_Combat_Goggles_tna_F"             , "", 1500, "", 0},  // Combat Goggles (Green) -- DLC: Apex
+            {"G_Balaclava_TI_blk_F"               , "", 6000, "", 0},  // Stealth Balaclava (Black) -- DLC: Apex
+            {"G_Balaclava_TI_G_blk_F"             , "", 6000, "", 0},  // Stealth Balaclava (Black, Goggles) -- DLC: Apex
+            {"G_Balaclava_TI_tna_F"               , "", 6000, "", 0},  // Stealth Balaclava (Green) -- DLC: Apex
+            {"G_Balaclava_TI_G_tna_F"             , "", 6000, "", 0},  // Stealth Balaclava (Green, Goggles) -- DLC: Apex
+            {"G_AirPurifyingRespirator_02_black_F", "", 4500, "", 0},  // APR (Black) [CSAT] -- DLC: Contact
+            {"G_AirPurifyingRespirator_02_olive_F", "", 4500, "", 0},  // APR (Olive) [CSAT] -- DLC: Contact
+            {"G_AirPurifyingRespirator_02_sand_F" , "", 4500, "", 0}  // APR (Sand) [CSAT] -- DLC: Contact
+        };
+        vests[] = {
+            {"V_BandollierB_ghex_F"            , "", 6750, "", 0},  // Slash Bandolier (Green Hex) -- DLC: Apex
+            {"V_HarnessO_ghex_F"               , "", 11250, "", 0},  // LBV Harness (Green Hex) -- DLC: Apex
+            {"V_HarnessOGL_ghex_F"             , "", 9000, "", 0},  // LBV Grenadier Harness (Green Hex) -- DLC: Apex
+            {"V_TacVestIR_blk"                 , "", 18750, "", 0},  // Raven Vest
+            {"V_SmershVest_01_radio_F"         , "", 11250, "", 0},  // Kipchak Vest (Tactical Radio) -- DLC: Contact
+            {"V_CarrierRigKBT_01_Olive_F"      , "", 37500, "", 0},  // Modular Carrier Vest (Olive) -- DLC: Contact
+            {"V_CarrierRigKBT_01_heavy_Olive_F", "", 37500, "", 0},  // Modular Carrier GL Rig (Olive) -- DLC: Contact
+            {"V_PlateCarrierIAGL_oli"          , "", 75000, "", 0},  // GA Carrier GL Rig (Olive) -- DLC: Marksmen
+            {"V_PlateCarrierSpec_rgr"          , "", 52500, "", 0},  // Carrier Special Rig (Green) -- DLC: Marksmen
+            {"V_PlateCarrierH_CTRG"            , "", 45000, "", 0}  // CTRG Plate Carrier Rig Mk.2 (Heavy)
+        };
+        backpacks[] = {
+            {"B_AssaultPack_ocamo"       , "", 2500, "", 0},  // Assault Pack (Hex) (+6 carry)
+            {"B_AssaultPack_dgtl"        , "", 2500, "", 0},  // Assault Pack (Digital) (+6 carry)
+            {"B_FieldPack_ocamo"         , "", 3000, "", 0},  // Field Pack (Hex) (+10 carry)
+            {"B_FieldPack_ghex_F"        , "", 3000, "", 0},  // Field Pack (Green Hex) (+10 carry) -- DLC: Apex
+            {"B_TacticalPack_ocamo"      , "", 4000, "", 0},  // Tactical Backpack (Hex) (+12 carry)
+            {"B_ViperLightHarness_hex_F" , "", 4500, "", 0},  // Viper Light Harness (Hex) (+13 carry) -- DLC: Apex
+            {"B_ViperLightHarness_ghex_F", "", 4500, "", 0},  // Viper Light Harness (Green Hex) (+13 carry) -- DLC: Apex
+            {"B_ViperHarness_hex_F"      , "", 5500, "", 0},  // Viper Harness (Hex) (+16 carry) -- DLC: Apex
+            {"B_ViperHarness_ghex_F"     , "", 5500, "", 0},  // Viper Harness (Green Hex) (+16 carry) -- DLC: Apex
+            {"B_ViperHarness_khk_F"      , "", 5500, "", 0},  // Viper Harness (Khaki) (+16 carry) -- DLC: Apex
+            {"B_ViperHarness_oli_F"      , "", 5500, "", 0},  // Viper Harness (Olive) (+16 carry) -- DLC: Apex
+            {"B_Carryall_ocamo"          , "", 6500, "", 0},  // Carryall Backpack (Hex) (+20 carry)
+            {"B_Carryall_ghex_F"         , "", 6500, "", 0},  // Carryall Backpack (Green Hex) (+20 carry) -- DLC: Apex
+            {"B_Bergen_hex_F"            , "", 9000, "", 0},  // Bergen Backpack (Hex) (+24 carry) -- DLC: Apex
+            {"B_Bergen_dgtl_F"           , "", 9000, "", 0}  // Bergen Backpack (Digital) (+24 carry) -- DLC: Apex
+        };
+    };
+
     class cop
     {
         name = "Police Uniforms";

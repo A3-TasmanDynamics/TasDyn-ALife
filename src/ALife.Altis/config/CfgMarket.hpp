@@ -54,6 +54,13 @@ class VirtualShops
         items[] = { "water", "tbacon", "firstaid", "lockpick", "zipties", "toolkit", "fuelcan", "boltcutter", "blastingcharge", "keypaddecoder" };
     };
 
+    // The Rebel Market's stock (inherited), for the cartel licence.
+    class cartel: rebel
+    {
+        name = "Cartel Market";
+        licence = "cartel";
+    };
+
     class cop
     {
         name = "Police Market";
