@@ -13,6 +13,13 @@ Each group ends with paste-ready blocks: they keep every row the shop sells now 
 its current price and name) and add the rest, so pasting a block over a shop's list drops nothing.
 Prices are suggestions anchored to the current shops; sell is half the buy price.
 
+**Shared lists:** rows several shops sell are kept once, in `WeaponLists` at the top of `CfgWeapons.hpp`.
+`kit` (map, compass, watch, radio, GPS, binoculars) is sold by the General Store, the Police Armoury and
+EMS Equipment; `civ_pistols` (the civilian pistols, the PDW2000, their magazines and pistol / SMG
+attachments) by the Gun Store and the Rebel, Cartel and Gang Armouries. A shop names them in
+`lists[]` and sells them after its own rows; a class in both uses the shop's own row. The tables count
+the shared rows as the shop's (**now**); the paste blocks leave them out, so they stay shared.
+
 Magazines: each group lists the standard magazine of every weapon in it. A weapon takes more than
 one (tracers, other colours); the full list is in the game's Arsenal, or ask for it.
 
@@ -34,58 +41,54 @@ Pistols and a PDW at the Gun Store (`WeaponShops >> gun`, `gun` licence). The hu
 | Weapon | Class | Type | Magazine | Buy | Sell | DLC |
 |---|---|---|---|---|---|---|
 | P07 9 mm | `hgun_P07_F` | Pistol | `16Rnd_9x21_Mag` | $1,500 **now** | $750 | base game |
-| Rook-40 9 mm | `hgun_Rook40_F` | Pistol | `16Rnd_9x21_Mag` | $2,000 **now** | $1,000 | base game |
-| ACP-C2 .45 ACP | `hgun_ACPC2_F` | Pistol | `9Rnd_45ACP_Mag` | $3,500 **now** | $1,750 | base game |
-| Zubr .45 ACP | `hgun_Pistol_heavy_02_F` | Pistol | `6Rnd_45ACP_Cylinder` | $4,500 **now** | $2,250 | base game |
 | 4-five .45 ACP | `hgun_Pistol_heavy_01_F` | Pistol | `11Rnd_45ACP_Mag` | $6,000 **now** | $3,000 | base game |
-| PDW2000 9 mm | `hgun_PDW2000_F` | SMG | `30Rnd_9x21_Mag` | $15,000 **now** | $7,500 | base game |
 | Starter Pistol | `hgun_Pistol_Signal_F` | Pistol | `6Rnd_GreenSignal_F` | $500 **now** | $250 | Karts |
-| PM 9 mm | `hgun_Pistol_01_F` | Pistol | `10Rnd_9x21_Mag` | $1,000 **now** | $500 | base game |
 | P07 9 mm (Black) | `hgun_P07_blk_F` | Pistol | `16Rnd_9x21_Mag` | $1,500 **now** | $750 | base game |
 | P07 9 mm (Khaki) | `hgun_P07_khk_F` | Pistol | `16Rnd_9x21_Mag` | $1,500 **now** | $750 | base game |
 | 4-five .45 ACP (Green) | `hgun_Pistol_heavy_01_green_F` | Pistol | `11Rnd_45ACP_Mag` | $6,000 **now** | $3,000 | base game |
 | Kozlice 12G | `sgun_HunterShotgun_01_F` | Shotgun | `2Rnd_12Gauge_Pellets` | $8,000 **now**, hunting | $4,000 | Contact |
 | Mk14 7.62 mm (Classic) | `srifle_DMR_06_hunter_F` | Marksman / sniper | `10Rnd_Mk14_762x51_Mag` | $12,000 **now**, hunting | $6,000 | Contact |
+| PM 9 mm | `hgun_Pistol_01_F` | Pistol | `10Rnd_9x21_Mag` | $1,000 **now** | $500 | base game |
+| Rook-40 9 mm | `hgun_Rook40_F` | Pistol | `16Rnd_9x21_Mag` | $2,000 **now** | $1,000 | base game |
+| ACP-C2 .45 ACP | `hgun_ACPC2_F` | Pistol | `9Rnd_45ACP_Mag` | $3,500 **now** | $1,750 | base game |
+| Zubr .45 ACP | `hgun_Pistol_heavy_02_F` | Pistol | `6Rnd_45ACP_Cylinder` | $4,500 **now** | $2,250 | base game |
+| PDW2000 9 mm | `hgun_PDW2000_F` | SMG | `30Rnd_9x21_Mag` | $15,000 **now** | $7,500 | base game |
 
 ### Magazines
 
 | Magazine | Class | Rounds | Buy | Sell |
 |---|---|---|---|---|
-| 9 mm 16Rnd Mag | `16Rnd_9x21_Mag` | 16 | $25 **now** | $12 |
-| .45 ACP 9Rnd Mag | `9Rnd_45ACP_Mag` | 9 | $45 **now** | $22 |
 | .45 ACP 6Rnd Cylinder | `6Rnd_45ACP_Cylinder` | 6 | $50 **now** | $25 |
 | .45 ACP 11Rnd Mag | `11Rnd_45ACP_Mag` | 11 | $60 **now** | $30 |
 | 9 mm 30Rnd Mag | `30Rnd_9x21_Mag` | 30 | $75 **now** | $37 |
 | 6Rnd Signal Cylinder (Green) | `6Rnd_GreenSignal_F` | 6 | $30 **now** | $15 |
-| 9 mm 10Rnd Mag | `10Rnd_9x21_Mag` | 10 | $15 **now** | $7 |
 | 12 Gauge 2Rnd Pellets | `2Rnd_12Gauge_Pellets` | 2 | $50 **now** | $25 |
 | 7.62 mm 10rnd Mk14 Mag | `10Rnd_Mk14_762x51_Mag` | 10 | $250 **now** | $125 |
+| 9 mm 10Rnd Mag | `10Rnd_9x21_Mag` | 10 | $15 **now** | $7 |
+| 9 mm 16Rnd Mag | `16Rnd_9x21_Mag` | 16 | $25 **now** | $12 |
+| .45 ACP 9Rnd Mag | `9Rnd_45ACP_Mag` | 9 | $45 **now** | $22 |
 
 ### Attachments
 
 | Attachment | Class | Kind | Buy | Sell |
 |---|---|---|---|---|
-| Yorris J2 | `optic_Yorris` | optic | $1,000 **now** | $500 |
 | MRD | `optic_MRD` | optic | $1,000 **now** | $500 |
 | ACO SMG (Green) | `optic_ACO_grn_smg` | optic | $1,500 **now** | $750 |
+| Mk17 Holosight SMG | `optic_Holosight_smg` | optic | $1,500 **now** | $750 |
 | Pistol Flashlight | `acc_flashlight_pistol` | rail | $500 **now** | $250 |
 | MRD (Black) | `optic_MRD_black` | optic | $1,000 **now** | $500 |
+| Yorris J2 | `optic_Yorris` | optic | $1,000 **now** | $500 |
 | ACO SMG (Red) | `optic_Aco_smg` | optic | $1,500 **now** | $750 |
-| Mk17 Holosight SMG | `optic_Holosight_smg` | optic | $1,500 **now** | $750 |
 | Flashlight | `acc_flashlight_smg_01` | rail | $1,500 **now** | $750 |
 
-Paste into `WeaponShops >> gun`:
+Paste into `WeaponShops >> gun` (the shared lists' rows are left out: they stay in `WeaponLists`):
 
 ```cpp
+lists[] = { "civ_pistols" };  // shared: WeaponLists
 items[] = {
     {"hgun_P07_F"                  , "", 1500, 750, "", 0},  // P07 9 mm
-    {"hgun_Rook40_F"               , "", 2000, 1000, "", 0},  // Rook-40 9 mm
-    {"hgun_ACPC2_F"                , "", 3500, 1750, "", 0},  // ACP-C2 .45 ACP
-    {"hgun_Pistol_heavy_02_F"      , "", 4500, 2250, "", 0},  // Zubr .45 ACP -- Zubr
     {"hgun_Pistol_heavy_01_F"      , "", 6000, 3000, "", 0},  // 4-five .45 ACP -- 4-five
-    {"hgun_PDW2000_F"              , "", 15000, 7500, "", 0},  // PDW2000 9 mm
     {"hgun_Pistol_Signal_F"        , "", 500, 250, "", 0},  // Starter Pistol -- DLC: Karts
-    {"hgun_Pistol_01_F"            , "", 1000, 500, "", 0},  // PM 9 mm
     {"hgun_P07_blk_F"              , "", 1500, 750, "", 0},  // P07 9 mm (Black)
     {"hgun_P07_khk_F"              , "", 1500, 750, "", 0},  // P07 9 mm (Khaki)
     {"hgun_Pistol_heavy_01_green_F", "", 6000, 3000, "", 0},  // 4-five .45 ACP (Green)
@@ -93,25 +96,17 @@ items[] = {
     {"srifle_DMR_06_hunter_F"      , "", 12000, 6000, "hunting", 0}  // Mk14 7.62 mm (Classic) -- DLC: Contact
 };
 mags[] = {
-    {"16Rnd_9x21_Mag"       , "", 25, 12, "", 0},  // 9 mm 16Rnd Mag
-    {"9Rnd_45ACP_Mag"       , "", 45, 22, "", 0},  // .45 ACP 9Rnd Mag
     {"6Rnd_45ACP_Cylinder"  , "", 50, 25, "", 0},  // .45 ACP 6Rnd Cylinder
     {"11Rnd_45ACP_Mag"      , "", 60, 30, "", 0},  // .45 ACP 11Rnd Mag
     {"30Rnd_9x21_Mag"       , "", 75, 37, "", 0},  // 9 mm 30Rnd Mag
     {"6Rnd_GreenSignal_F"   , "", 30, 15, "", 0},  // 6Rnd Signal Cylinder (Green)
-    {"10Rnd_9x21_Mag"       , "", 15, 7, "", 0},  // 9 mm 10Rnd Mag
     {"2Rnd_12Gauge_Pellets" , "", 50, 25, "", 0},  // 12 Gauge 2Rnd Pellets
     {"10Rnd_Mk14_762x51_Mag", "", 250, 125, "", 0}  // 7.62 mm 10rnd Mk14 Mag
 };
 accs[] = {
-    {"optic_Yorris"         , "", 1000, 500, "", 0},  // Yorris J2
-    {"optic_MRD"            , "", 1000, 500, "", 0},  // MRD
-    {"optic_ACO_grn_smg"    , "", 1500, 750, "", 0},  // ACO SMG (Green)
-    {"acc_flashlight_pistol", "", 500, 250, "", 0},  // Pistol Flashlight
-    {"optic_MRD_black"      , "", 1000, 500, "", 0},  // MRD (Black)
-    {"optic_Aco_smg"        , "", 1500, 750, "", 0},  // ACO SMG (Red)
-    {"optic_Holosight_smg"  , "", 1500, 750, "", 0},  // Mk17 Holosight SMG
-    {"acc_flashlight_smg_01", "", 1500, 750, "", 0}  // Flashlight
+    {"optic_MRD"          , "", 1000, 500, "", 0},  // MRD
+    {"optic_ACO_grn_smg"  , "", 1500, 750, "", 0},  // ACO SMG (Green)
+    {"optic_Holosight_smg", "", 1500, 750, "", 0}  // Mk17 Holosight SMG
 };
 ```
 
@@ -178,9 +173,9 @@ One list for all three: the Rebel Armoury (`WeaponShops >> rebel`, `rebel` licen
 | 9 mm 10Rnd Mag | `10Rnd_9x21_Mag` | 10 | $15 **now** | $7 |
 | 9 mm 16Rnd Mag | `16Rnd_9x21_Mag` | 16 | $25 **now** | $12 |
 | .45 ACP 6Rnd Cylinder | `6Rnd_45ACP_Cylinder` | 6 | $30 **now** | $15 |
-| .45 ACP 9Rnd Mag | `9Rnd_45ACP_Mag` | 9 | $45 **now** | $22 |
 | 9 mm 30Rnd Mag | `30Rnd_9x21_Mag_SMG_02` | 30 | $45 **now** | $22 |
 | 9 mm 30Rnd Mag | `30Rnd_9x21_Mag` | 30 | $45 **now** | $22 |
+| .45 ACP 9Rnd Mag | `9Rnd_45ACP_Mag` | 9 | $45 **now** | $22 |
 | 12 Gauge 2Rnd Pellets | `2Rnd_12Gauge_Pellets` | 2 | $50 **now** | $25 |
 | 5.56 mm 20Rnd Dual Purpose Mag | `20Rnd_556x45_UW_mag` | 20 | $100 **now** | $50 |
 | 5.7 mm 50Rnd ADR-97 Mag | `50Rnd_570x28_SMG_03` | 50 | $100 **now** | $50 |
@@ -217,8 +212,8 @@ One list for all three: the Rebel Armoury (`WeaponShops >> rebel`, `rebel` licen
 | Bipod (Lush) [Spetsnaz] | `bipod_02_F_lush` | bipod | $1,500 **now** | $750 |
 | Bipod (Sand) [NATO] | `bipod_01_F_snd` | bipod | $1,500 **now** | $750 |
 | Bipod (Hex) [CSAT] | `bipod_02_F_hex` | bipod | $1,500 **now** | $750 |
-| ACO SMG (Red) | `optic_Aco_smg` | optic | $1,500 **now** | $750 |
 | Mk17 Holosight SMG (Black) | `optic_Holosight_smg_blk_F` | optic | $1,500 **now** | $750 |
+| ACO SMG (Red) | `optic_Aco_smg` | optic | $1,500 **now** | $750 |
 | Flashlight | `acc_flashlight_smg_01` | rail | $1,500 **now** | $750 |
 | IR Laser Pointer | `acc_pointer_IR` | rail | $2,000 **now** | $1,000 |
 | ACO (Green) | `optic_ACO_grn` | optic | $3,500 **now** | $1,750 |
@@ -248,18 +243,14 @@ One list for all three: the Rebel Armoury (`WeaponShops >> rebel`, `rebel` licen
 | NVS | `optic_NVS` | optic | $30,000 **now** | $15,000 |
 | Nightstalker | `optic_Nightstalker` | optic | $40,000 **now** | $20,000 |
 
-Paste into `WeaponShops >> rebel`:
+Paste into `WeaponShops >> rebel` (the shared lists' rows are left out: they stay in `WeaponLists`):
 
 ```cpp
+lists[] = { "civ_pistols" };  // shared: WeaponLists
 items[] = {
-    {"hgun_Pistol_01_F"                , "", 1000, 500, "", 0},  // PM 9 mm
-    {"hgun_Rook40_F"                   , "", 2000, 1000, "", 0},  // Rook-40 9 mm
-    {"hgun_ACPC2_F"                    , "", 3500, 1750, "", 0},  // ACP-C2 .45 ACP
-    {"hgun_Pistol_heavy_02_F"          , "", 4500, 2250, "", 0},  // Zubr .45 ACP
     {"sgun_HunterShotgun_01_sawedoff_F", "", 6000, 3000, "", 0},  // Kozlice 12G (Sawed-Off) -- DLC: Contact
     {"SMG_05_F"                        , "", 12000, 6000, "", 0},  // Protector 9 mm
     {"SMG_02_F"                        , "", 15000, 7500, "", 0},  // Sting 9 mm
-    {"hgun_PDW2000_F"                  , "", 15000, 7500, "", 0},  // PDW2000 9 mm
     {"SMG_01_F"                        , "", 18000, 9000, "", 0},  // Vermin SMG .45 ACP
     {"arifle_SDAR_F"                   , "", 20000, 10000, "", 0},  // SDAR 5.56 mm
     {"SMG_03C_black"                   , "", 20000, 10000, "", 0},  // ADR-97C 5.7 mm (Black) -- DLC: ADR-97 pack (free)
@@ -301,10 +292,7 @@ items[] = {
     {"srifle_GM6_camo_F"               , "", 250000, 125000, "", 0}  // GM6 Lynx 12.7 mm (Camo)
 };
 mags[] = {
-    {"10Rnd_9x21_Mag"               , "", 15, 7, "", 0},  // 9 mm 10Rnd Mag
-    {"16Rnd_9x21_Mag"               , "", 25, 12, "", 0},  // 9 mm 16Rnd Mag
     {"6Rnd_45ACP_Cylinder"          , "", 30, 15, "", 0},  // .45 ACP 6Rnd Cylinder
-    {"9Rnd_45ACP_Mag"               , "", 45, 22, "", 0},  // .45 ACP 9Rnd Mag
     {"30Rnd_9x21_Mag_SMG_02"        , "", 45, 22, "", 0},  // 9 mm 30Rnd Mag
     {"30Rnd_9x21_Mag"               , "", 45, 22, "", 0},  // 9 mm 30Rnd Mag
     {"2Rnd_12Gauge_Pellets"         , "", 50, 25, "", 0},  // 12 Gauge 2Rnd Pellets
@@ -332,17 +320,12 @@ mags[] = {
     {"150Rnd_93x64_Mag"             , "", 3600, 1800, "", 0}  // 9.3mm 150Rnd Belt
 };
 accs[] = {
-    {"acc_flashlight_pistol"    , "", 500, 250, "", 0},  // Pistol Flashlight
     {"acc_flashlight"           , "", 1000, 500, "", 0},  // Flashlight
-    {"optic_MRD_black"          , "", 1000, 500, "", 0},  // MRD (Black)
-    {"optic_Yorris"             , "", 1000, 500, "", 0},  // Yorris J2
     {"bipod_03_F_oli"           , "", 1500, 750, "", 0},  // Bipod (Olive) [AAF]
     {"bipod_02_F_lush"          , "", 1500, 750, "", 0},  // Bipod (Lush) [AAF]
     {"bipod_01_F_snd"           , "", 1500, 750, "", 0},  // Bipod (Sand) [AAF]
     {"bipod_02_F_hex"           , "", 1500, 750, "", 0},  // Bipod (Hex) [CSAT]
-    {"optic_Aco_smg"            , "", 1500, 750, "", 0},  // ACO SMG (Red)
     {"optic_Holosight_smg_blk_F", "", 1500, 750, "", 0},  // Mk17 Holosight SMG (Black)
-    {"acc_flashlight_smg_01"    , "", 1500, 750, "", 0},  // Flashlight
     {"acc_pointer_IR"           , "", 2000, 1000, "", 0},  // IR Laser Pointer
     {"optic_ACO_grn"            , "", 3500, 1750, "", 0},  // ACO (Green)
     {"optic_Aco"                , "", 3500, 1750, "", 0},  // ACO (Red)
@@ -403,7 +386,7 @@ Everything the Police Armoury sells now (`WeaponShops >> cop`, kept as is: the t
 | SDAR 5.56 mm | `arifle_SDAR_F` | Rifle | `20Rnd_556x45_UW_mag` | $20,000, cg, level 2 | $10,000 | base game |
 | CMR-76 6.5 mm (Black) | `srifle_DMR_07_blk_F` | Marksman / sniper | `20Rnd_650x39_Cased_Mag_F` | $55,000, level 5 | $27,500 | Apex |
 
-Also kept in the block: `SmokeShell`, `SmokeShellBlue`, `ItemMap`, `ItemCompass`, `ItemWatch`, `ItemRadio`, `ItemGPS`, `Binocular`, `Rangefinder`, `NVGoggles_OPFOR` (kit, grenades).
+Also kept in the block: `SmokeShell`, `SmokeShellBlue`, `Rangefinder`, `NVGoggles_OPFOR`, `ItemMap`, `ItemCompass`, `ItemWatch`, `ItemRadio`, `ItemGPS`, `Binocular` (kit, grenades).
 
 ### Magazines
 
@@ -448,9 +431,10 @@ Also kept in the block: `SmokeShell`, `SmokeShellBlue`, `ItemMap`, `ItemCompass`
 | IR Laser Pointer | `acc_pointer_IR` | rail | $800, level 2 | $400 |
 | Sound Suppressor (5.7 mm) | `muzzle_snds_570` | muzzle | $3,000, level 3 | $1,500 |
 
-Paste into `WeaponShops >> cop`:
+Paste into `WeaponShops >> cop` (the shared lists' rows are left out: they stay in `WeaponLists`):
 
 ```cpp
+lists[] = { "kit" };  // shared: WeaponLists
 items[] = {
     {"hgun_P07_snds_F"       , "Taser Pistol", 2000, 1000, "", 0},  // P07 9 mm, black suppressor (ALife_fnc_taser)
     {"arifle_Mk20_plain_F"   , "Taser Rifle", 6000, 3000, "", 0},  // Mk20 5.56 mm (ALife_fnc_taser)
@@ -469,12 +453,6 @@ items[] = {
     {"srifle_DMR_02_F"       , "", 50000, 25000, "", 6},  // MAR-10 .338 (Black)
     {"SmokeShell"            , "", 50, 25, "", 2},  // Smoke Shell (White)
     {"SmokeShellBlue"        , "", 50, 25, "", 2},  // Smoke Shell (Blue)
-    {"ItemMap"               , "", 50, 25, "", 0},  // Map
-    {"ItemCompass"           , "", 50, 25, "", 0},  // Compass
-    {"ItemWatch"             , "", 50, 25, "", 0},  // Watch
-    {"ItemRadio"             , "", 100, 50, "", 0},  // Radio
-    {"ItemGPS"               , "", 100, 50, "", 0},  // GPS
-    {"Binocular"             , "", 150, 75, "", 0},  // Binoculars
     {"Rangefinder"           , "", 500, 250, "", 2},  // Rangefinder
     {"NVGoggles_OPFOR"       , "", 1200, 600, "", 1},  // NV Goggles (Black)
     {"hgun_P07_blk_F"        , "", 1500, 750, "", 0},  // P07 9 mm (Black)
@@ -525,7 +503,7 @@ accs[] = {
 
 ## EMS
 
-EMS carry no weapons: `WeaponShops >> medic_kit` sells kit only (map, GPS, binoculars, NVGs...).
+EMS carry no weapons: `WeaponShops >> medic_kit` sells kit only: the shared `kit` list, a chemlight and NVGs.
 
 ## Everything else
 

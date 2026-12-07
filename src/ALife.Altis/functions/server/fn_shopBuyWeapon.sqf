@@ -75,7 +75,7 @@ private _slotsUsed = [];
 {
     _x params ["_list", "_class", "_qty", ["_kit", [], [[]]]];
     _qty = floor _qty;
-    private _rows = getArray (_shop >> _list);
+    private _rows = [_shop, _list] call ALife_fnc_shopRows;
     private _index = _rows findIf { (_x param [0, ""]) == _class };
     if (_index < 0) exitWith { _problem = "You can't buy that here."; };
     (_rows select _index) params ["", ["_name", ""], ["_price", 0], "", ["_licence", ""], ["_level", 0]];
@@ -118,7 +118,7 @@ private _slotsUsed = [];
         {
             _x params ["_part", "_slot"];
             if (_part != "" && { _problem == "" }) then {
-                private _accs = getArray (_shop >> "accs");
+                private _accs = [_shop, "accs"] call ALife_fnc_shopRows;
                 private _j = _accs findIf { (_x param [0, ""]) == _part };
                 if (_j < 0 || { !(toLower _part in ((compatibleItems [_class, _slot]) apply { toLower _x })) }) exitWith { _problem = "That attachment doesn't fit or isn't sold here."; };
                 (_accs select _j) params ["", "", ["_p", 0], "", ["_l", ""], ["_v", 0]];
@@ -129,7 +129,7 @@ private _slotsUsed = [];
             };
         } forEach [[_muzzle, "MuzzleSlot"], [_pointer, "PointerSlot"], [_optic, "CowsSlot"], [_bipod, "UnderBarrelSlot"]];
         if (_problem == "" && { _mags > 0 }) then {
-            private _magRows = getArray (_shop >> "mags");
+            private _magRows = [_shop, "mags"] call ALife_fnc_shopRows;
             private _j = _magRows findIf { (_x param [0, ""]) == _mag };
             if (_j < 0 || { !(toLower _mag in ((compatibleMagazines _class) apply { toLower _x })) }) exitWith { _problem = "That magazine doesn't fit or isn't sold here."; };
             (_magRows select _j) params ["", "", ["_p", 0], "", ["_l", ""], ["_v", 0]];

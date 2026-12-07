@@ -137,11 +137,11 @@ switch (_mode) do {
             };
             {
                 private _shop = _x;
-                { { (_x param [0, ""]) call _allow; } forEach getArray (_shop >> _x); } forEach ["items", "mags", "accs"];
+                { { (_x param [0, ""]) call _allow; } forEach ([_shop, _x] call ALife_fnc_shopRows); } forEach ["items", "mags", "accs"];
             } forEach ("true" configClasses (missionConfigFile >> "WeaponShops"));
             {
                 private _shop = _x;
-                { { (_x param [0, ""]) call _allow; } forEach getArray (_shop >> _x); } forEach ["uniforms", "headgear", "goggles", "vests", "backpacks"];
+                { { (_x param [0, ""]) call _allow; } forEach ([_shop, _x] call ALife_fnc_shopRows); } forEach ["uniforms", "headgear", "goggles", "vests", "backpacks"];
             } forEach ("true" configClasses (missionConfigFile >> "ClothingShops"));
             { _x call _allow; } forEach getArray (_cfg >> "alwaysAllowed");
             // Every class name in a loadout (getUnitLoadout), nested.
