@@ -131,6 +131,8 @@ buttons ($100 / $500 / $1,000 / $5,000), **Deposit**, **Withdraw**, **Deposit al
   markers: Medkit $250, paid by cash or bank. Press **Windows** there and pick the shop.
 - The cartel base mirrors the rebels': Cartel Market, Clothing, Vehicles and Armoury at
   `cartel_trader_*`, all for the `cartel` licence (Cartel Connections, given by staff).
+- Rebel Training (the `rebel` licence, $75,000 from the bank) is bought at the rebel trader
+  (`rebel_trader_*`: Windows -> Rebel Training); every rebel shop and the rebel garage need it.
 - Armouries: the Rebel Armoury (`rebel_trader_*`, Rebel Training), the Cartel Armoury
   (`cartel_trader_*`, the `cartel` licence) and the Gang Armoury at gang hideouts
   (`gang_trader_*`, anyone in a gang) sell one list: `WeaponShops >> rebel` in
