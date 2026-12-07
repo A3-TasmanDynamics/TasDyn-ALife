@@ -24,6 +24,13 @@ class CarShops
         };
     };
 
+    // The Rebel Vehicles stock (inherited), for the cartel licence.
+    class cartel: rebel
+    {
+        name = "Cartel Vehicles";
+        licence = "cartel";
+    };
+
     class civ_car
     {
         name = "Car Dealership";
@@ -259,7 +266,7 @@ class CfgGarage
             airSpawns[] = { "rebel_air_spawn_1", "rebel_air_spawn_2", "rebel_air_spawn_3" };
             shipSpawns[] = { "rebel_ship_spawn_1", "rebel_ship_spawn_2", "rebel_ship_spawn_3" };
         };
-        // Cartel base: every vehicle you own (open to civilians until cartel membership exists).
+        // Cartel base: every vehicle you own (the cartel licence).
         class cartel_garage
         {
             name = "Cartel Garage";

@@ -30,8 +30,6 @@ They're hidden duplicates (scope 1: not in the Arsenal) and work fine; the visib
 `U_BG_Guerilla1_1`, `U_BG_Guerilla2_1`, `U_BG_Guerilla3_1` and `H_Cap_blk`, which the blocks
 below use.
 
-**Fixed in the blocks below:** `U_B_CombatUniform_mcam_tshirt`, `U_B_CombatUniform_mcam_vest` in `cop` have the `csrg` licence in the name field, so the shop shows "csrg" as the name and doesn't check the licence. The blocks put it in the licence field.
-
 ## Civilian
 
 Everyday, work and sports clothes. The Clothing Store (`ClothingShops >> civ`). Diving kit needs the `dive` licence.
@@ -46,50 +44,50 @@ Everyday, work and sports clothes. The Clothing Store (`ClothingShops >> civ`). 
 | Commoner Clothes (Salmon) | `U_C_Poloshirt_salmon` | 20 | C | $175 **now** | base game |
 | Commoner Clothes (Striped) | `U_C_Poloshirt_stripped` | 20 | C | $125 **now** | base game |
 | Commoner Clothes (Tricolor) | `U_C_Poloshirt_tricolour` | 20 | C | $350 **now** | base game |
-| Worn Clothes | `U_C_Poor_1` | 30 | C | $500 | base game |
+| Worn Clothes | `U_C_Poor_1` | 30 | C | $500 **now** | base game |
 | Worker Coveralls | `U_C_WorkerCoveralls` | 30 | C | $450 **now** | base game |
 | Casual Clothes (Navy) | `U_C_Man_casual_1_F` | 30 | C | $600 **now** | Apex |
-| Casual Clothes (Blue) | `U_C_Man_casual_2_F` | 30 | C | $500 | Apex |
-| Casual Clothes (Green) | `U_C_Man_casual_3_F` | 30 | C | $500 | Apex |
-| Summer Clothes (Sky) | `U_C_Man_casual_4_F` | 30 | C | $500 | Apex |
-| Summer Clothes (Yellow) | `U_C_Man_casual_5_F` | 30 | C | $500 | Apex |
-| Summer Clothes (Red) | `U_C_Man_casual_6_F` | 30 | C | $500 | Apex |
+| Casual Clothes (Blue) | `U_C_Man_casual_2_F` | 30 | C | $500 **now** | Apex |
+| Casual Clothes (Green) | `U_C_Man_casual_3_F` | 30 | C | $500 **now** | Apex |
+| Summer Clothes (Sky) | `U_C_Man_casual_4_F` | 30 | C | $500 **now** | Apex |
+| Summer Clothes (Yellow) | `U_C_Man_casual_5_F` | 30 | C | $500 **now** | Apex |
+| Summer Clothes (Red) | `U_C_Man_casual_6_F` | 30 | C | $500 **now** | Apex |
 | Sport Clothes (Beach) | `U_C_man_sport_1_F` | 20 | C | $500 **now** | Apex |
-| Sport Clothes (Orange) | `U_C_man_sport_2_F` | 20 | C | $300 | Apex |
-| Sport Clothes (Blue) | `U_C_man_sport_3_F` | 20 | C | $300 | Apex |
-| Casual Clothes (Art of War) | `U_C_ArtTShirt_01_v1_F` | 20 | C | $300 | Contact |
-| Casual Clothes (Drones) | `U_C_ArtTShirt_01_v2_F` | 20 | C | $300 | Contact |
-| Casual Clothes (Exhibition) | `U_C_ArtTShirt_01_v4_F` | 20 | C | $300 | Contact |
-| Casual Clothes (Abstract) | `U_C_ArtTShirt_01_v6_F` | 20 | C | $300 | Contact |
+| Sport Clothes (Orange) | `U_C_man_sport_2_F` | 20 | C | $300 **now** | Apex |
+| Sport Clothes (Blue) | `U_C_man_sport_3_F` | 20 | C | $300 **now** | Apex |
+| Casual Clothes (Art of War) | `U_C_ArtTShirt_01_v1_F` | 20 | C | $300 **now** | Contact |
+| Casual Clothes (Drones) | `U_C_ArtTShirt_01_v2_F` | 20 | C | $300 **now** | Contact |
+| Casual Clothes (Exhibition) | `U_C_ArtTShirt_01_v4_F` | 20 | C | $300 **now** | Contact |
+| Casual Clothes (Abstract) | `U_C_ArtTShirt_01_v6_F` | 20 | C | $300 **now** | Contact |
 | Jacket and Shorts | `U_OrestesBody` | 20 | C | $1,100 **now** | base game |
-| Farmer Outfit | `U_C_Uniform_Farmer_01_F` | 20 | C | $400 | Contact |
+| Farmer Outfit | `U_C_Uniform_Farmer_01_F` | 20 | C | $400 **now** | Contact |
 | Mechanic Clothes | `U_C_Mechanic_01_F` | 30 | CE | $700 **now** | Laws of War |
-| Construction Coverall (Black) | `U_C_ConstructionCoverall_Black_F` | 30 | C | $600 | Laws of War |
-| Construction Coverall (Blue) | `U_C_ConstructionCoverall_Blue_F` | 30 | C | $600 | Laws of War |
-| Construction Coverall (Red) | `U_C_ConstructionCoverall_Red_F` | 30 | C | $600 | Laws of War |
-| Construction Coverall (Vrana) | `U_C_ConstructionCoverall_Vrana_F` | 30 | C | $600 | Laws of War |
-| Driver Coverall (Black) | `U_C_Driver_1_black` | 20 | C | $800 | Karts |
-| Driver Coverall (Blue) | `U_C_Driver_1_blue` | 20 | C | $800 | Karts |
-| Driver Coverall (Red) | `U_C_Driver_1_red` | 20 | C | $800 | Karts |
-| Driver Coverall (White) | `U_C_Driver_1_white` | 20 | C | $800 | Karts |
-| Driver Coverall (Bluking) | `U_C_Driver_2` | 20 | C | $800 | Karts |
-| Driver Coverall (Redstone) | `U_C_Driver_3` | 20 | C | $800 | Karts |
+| Construction Coverall (Black) | `U_C_ConstructionCoverall_Black_F` | 30 | C | $600 **now** | Laws of War |
+| Construction Coverall (Blue) | `U_C_ConstructionCoverall_Blue_F` | 30 | C | $600 **now** | Laws of War |
+| Construction Coverall (Red) | `U_C_ConstructionCoverall_Red_F` | 30 | C | $600 **now** | Laws of War |
+| Construction Coverall (Vrana) | `U_C_ConstructionCoverall_Vrana_F` | 30 | C | $600 **now** | Laws of War |
+| Driver Coverall (Black) | `U_C_Driver_1_black` | 20 | C | $800 **now** | Karts |
+| Driver Coverall (Blue) | `U_C_Driver_1_blue` | 20 | C | $800 **now** | Karts |
+| Driver Coverall (Red) | `U_C_Driver_1_red` | 20 | C | $800 **now** | Karts |
+| Driver Coverall (White) | `U_C_Driver_1_white` | 20 | C | $800 **now** | Karts |
+| Driver Coverall (Bluking) | `U_C_Driver_2` | 20 | C | $800 **now** | Karts |
+| Driver Coverall (Redstone) | `U_C_Driver_3` | 20 | C | $800 **now** | Karts |
 | Scientist Clothes | `U_C_Scientist` | 20 | C | $900 **now** | base game |
-| Scientist Outfit (Formal, White) | `U_C_Uniform_Scientist_01_F` | 20 | C | $900 | Contact |
-| Scientist Outfit (Informal, Black) | `U_C_Uniform_Scientist_02_F` | 20 | C | $900 | Contact |
+| Scientist Outfit (Formal, White) | `U_C_Uniform_Scientist_01_F` | 20 | C | $900 **now** | Contact |
+| Scientist Outfit (Informal, Black) | `U_C_Uniform_Scientist_02_F` | 20 | C | $900 **now** | Contact |
 | Journalist Clothes | `U_C_Journalist` | 20 | C | $1,200 **now** | base game |
 | Hunting Clothes | `U_C_HunterBody_grn` | 30 | CE | $1,500 **now** | base game |
 | Rangemaster Suit | `U_Rangemaster` | 20 | CP | $1,250 **now** | base game |
-| Competitor Suit | `U_Competitor` | 30 | CP | $1,000 | base game |
-| Formal Suit (Black) | `U_C_FormalSuit_01_black_F` | 20 | C | $1,500 | Contact |
-| Formal Suit (Blue) | `U_C_FormalSuit_01_blue_F` | 20 | C | $1,500 | Contact |
-| Formal Suit (Gray) | `U_C_FormalSuit_01_gray_F` | 20 | C | $1,500 | Contact |
-| Formal Suit (Khaki) | `U_C_FormalSuit_01_khaki_F` | 20 | C | $1,500 | Contact |
-| Formal Suit (T-Shirt, Black) | `U_C_FormalSuit_01_tshirt_black_F` | 20 | C | $1,500 | Contact |
-| Formal Suit (T-Shirt, Gray) | `U_C_FormalSuit_01_tshirt_gray_F` | 20 | C | $1,500 | Contact |
-| CBRN Suit (Blue) | `U_C_CBRN_Suit_01_Blue_F` | 30 | CPE | $3,000 | Contact |
-| CBRN Suit (White) | `U_C_CBRN_Suit_01_White_F` | 30 | CPE | $3,000 | Contact |
-| Wetsuit [AAF] | `U_I_Wetsuit` | 80 | CE | $2,500 | base game |
+| Competitor Suit | `U_Competitor` | 30 | CP | $1,000 **now** | base game |
+| Formal Suit (Black) | `U_C_FormalSuit_01_black_F` | 20 | C | $1,500 **now** | Contact |
+| Formal Suit (Blue) | `U_C_FormalSuit_01_blue_F` | 20 | C | $1,500 **now** | Contact |
+| Formal Suit (Gray) | `U_C_FormalSuit_01_gray_F` | 20 | C | $1,500 **now** | Contact |
+| Formal Suit (Khaki) | `U_C_FormalSuit_01_khaki_F` | 20 | C | $1,500 **now** | Contact |
+| Formal Suit (T-Shirt, Black) | `U_C_FormalSuit_01_tshirt_black_F` | 20 | C | $1,500 **now** | Contact |
+| Formal Suit (T-Shirt, Gray) | `U_C_FormalSuit_01_tshirt_gray_F` | 20 | C | $1,500 **now** | Contact |
+| CBRN Suit (Blue) | `U_C_CBRN_Suit_01_Blue_F` | 30 | CPE | $3,000 **now** | Contact |
+| CBRN Suit (White) | `U_C_CBRN_Suit_01_White_F` | 30 | CPE | $3,000 **now** | Contact |
+| Wetsuit [AAF] | `U_I_Wetsuit` | 80 | CE | $2,500 **now** | base game |
 
 ### Headgear
 
@@ -99,46 +97,46 @@ Everyday, work and sports clothes. The Clothing Store (`ClothingShops >> civ`). 
 | Cap (Blue) | `H_Cap_blu` | - | $100 **now** | base game |
 | Cap (Green) | `H_Cap_grn` | - | $100 **now** | base game |
 | Cap (Black) | `H_Cap_blk` | - | $100 **now** | base game |
-| Cap (Olive) | `H_Cap_oli` | - | $100 | base game |
-| Cap (Tan) | `H_Cap_tan` | - | $100 | base game |
-| Cap (Surfer) | `H_Cap_surfer` | - | $100 | base game |
-| Cap (Lyfe) | `H_Cap_Lyfe` | - | $100 | base game |
-| Cap (Malden Tours) | `H_Cap_MaldenTours` | - | $100 | base game |
-| Cap (BI) | `H_Cap_grn_BI` | - | $100 | base game |
-| Cap (CMMG) | `H_Cap_blk_CMMG` | - | $100 | base game |
-| Cap (ION) | `H_Cap_blk_ION` | - | $100 | base game |
-| Cap (Press) | `H_Cap_press` | - | $1,000 | base game |
+| Cap (Olive) | `H_Cap_oli` | - | $100 **now** | base game |
+| Cap (Tan) | `H_Cap_tan` | - | $100 **now** | base game |
+| Cap (Surfer) | `H_Cap_surfer` | - | $100 **now** | base game |
+| Cap (Lyfe) | `H_Cap_Lyfe` | - | $100 **now** | base game |
+| Cap (Malden Tours) | `H_Cap_MaldenTours` | - | $100 **now** | base game |
+| Cap (BI) | `H_Cap_grn_BI` | - | $100 **now** | base game |
+| Cap (CMMG) | `H_Cap_blk_CMMG` | - | $100 **now** | base game |
+| Cap (ION) | `H_Cap_blk_ION` | - | $100 **now** | base game |
+| Cap (Press) | `H_Cap_press` | - | $1,000 **now** | base game |
 | Bandana (Black) | `H_Bandanna_gry` | - | $150 **now** | base game |
-| Bandana (Blue) | `H_Bandanna_blu` | - | $150 | base game |
-| Bandana (Sand) | `H_Bandanna_sand` | - | $150 | base game |
-| Bandana (Surfer) | `H_Bandanna_surfer` | - | $150 | base game |
-| Bandana (Surfer, Black) | `H_Bandanna_surfer_blk` | - | $150 | base game |
-| Bandana (Surfer, Green) | `H_Bandanna_surfer_grn` | - | $150 | base game |
-| Beanie | `H_Watchcap_blk` | - | $100 | base game |
-| Beanie (Coyote) | `H_Watchcap_cbr` | - | $100 | base game |
-| Beanie (Khaki) | `H_Watchcap_khk` | - | $100 | base game |
-| Hat (Blue) | `H_Hat_blue` | - | $250 | base game |
+| Bandana (Blue) | `H_Bandanna_blu` | - | $150 **now** | base game |
+| Bandana (Sand) | `H_Bandanna_sand` | - | $150 **now** | base game |
+| Bandana (Surfer) | `H_Bandanna_surfer` | - | $150 **now** | base game |
+| Bandana (Surfer, Black) | `H_Bandanna_surfer_blk` | - | $150 **now** | base game |
+| Bandana (Surfer, Green) | `H_Bandanna_surfer_grn` | - | $150 **now** | base game |
+| Beanie | `H_Watchcap_blk` | - | $100 **now** | base game |
+| Beanie (Coyote) | `H_Watchcap_cbr` | - | $100 **now** | base game |
+| Beanie (Khaki) | `H_Watchcap_khk` | - | $100 **now** | base game |
+| Hat (Blue) | `H_Hat_blue` | - | $250 **now** | base game |
 | Hat (Brown) | `H_Hat_brown` | - | $250 **now** | base game |
-| Hat (Camo) | `H_Hat_camo` | - | $250 | base game |
-| Hat (Checker) | `H_Hat_checker` | - | $250 | base game |
-| Hat (Grey) | `H_Hat_grey` | - | $250 | base game |
+| Hat (Camo) | `H_Hat_camo` | - | $250 **now** | base game |
+| Hat (Checker) | `H_Hat_checker` | - | $250 **now** | base game |
+| Hat (Grey) | `H_Hat_grey` | - | $250 **now** | base game |
 | Hat (Tan) | `H_Hat_tan` | - | $250 **now** | base game |
-| Safari Hat (Olive) | `H_Hat_Safari_olive_F` | - | $250 | Laws of War |
-| Safari Hat (Sand) | `H_Hat_Safari_sand_F` | - | $250 | Laws of War |
+| Safari Hat (Olive) | `H_Hat_Safari_olive_F` | - | $250 **now** | Laws of War |
+| Safari Hat (Sand) | `H_Hat_Safari_sand_F` | - | $250 **now** | Laws of War |
 | Straw Hat | `H_StrawHat` | - | $225 **now** | base game |
-| Straw Hat (Dark) | `H_StrawHat_dark` | - | $225 | base game |
+| Straw Hat (Dark) | `H_StrawHat_dark` | - | $225 **now** | base game |
 | Boonie Hat (Sand) | `H_Booniehat_tan` | - | $300 **now** | base game |
-| Hard Hat (Yellow) | `H_Construction_basic_yellow_F` | 2 | $300 | Laws of War |
-| Hard Hat (Orange) | `H_Construction_basic_orange_F` | 2 | $300 | Laws of War |
-| Hard Hat (White) | `H_Construction_basic_white_F` | 2 | $300 | Laws of War |
-| Hard Hat (Yellow, Ear Protectors) | `H_Construction_earprot_yellow_F` | 2 | $300 | Laws of War |
-| Ear Protectors (Yellow) | `H_EarProtectors_yellow_F` | - | $150 | Laws of War |
-| Racing Helmet (Black) | `H_RacingHelmet_1_black_F` | 4 | $800 | Karts |
-| Racing Helmet (Red) | `H_RacingHelmet_1_red_F` | 4 | $800 | Karts |
-| Racing Helmet (White) | `H_RacingHelmet_1_white_F` | 4 | $800 | Karts |
-| Skate Helmet | `H_Helmet_Skate` | 4 | $500 | Apex |
-| Press Helmet | `H_PASGT_basic_blue_press_F` | 6 | $1,000 | Laws of War |
-| Tin Foil Hat | `H_Hat_Tinfoil_F` | - | $50 | Contact |
+| Hard Hat (Yellow) | `H_Construction_basic_yellow_F` | 2 | $300 **now** | Laws of War |
+| Hard Hat (Orange) | `H_Construction_basic_orange_F` | 2 | $300 **now** | Laws of War |
+| Hard Hat (White) | `H_Construction_basic_white_F` | 2 | $300 **now** | Laws of War |
+| Hard Hat (Yellow, Ear Protectors) | `H_Construction_earprot_yellow_F` | 2 | $300 **now** | Laws of War |
+| Ear Protectors (Yellow) | `H_EarProtectors_yellow_F` | - | $150 **now** | Laws of War |
+| Racing Helmet (Black) | `H_RacingHelmet_1_black_F` | 4 | $800 **now** | Karts |
+| Racing Helmet (Red) | `H_RacingHelmet_1_red_F` | 4 | $800 **now** | Karts |
+| Racing Helmet (White) | `H_RacingHelmet_1_white_F` | 4 | $800 **now** | Karts |
+| Skate Helmet | `H_Helmet_Skate` | 4 | $500 **now** | Apex |
+| Press Helmet | `H_PASGT_basic_blue_press_F` | 6 | $1,000 **now** | Laws of War |
+| Tin Foil Hat | `H_Hat_Tinfoil_F` | - | $50 **now** | Contact |
 
 ### Facewear (`goggles[]`)
 
@@ -146,26 +144,26 @@ Everyday, work and sports clothes. The Clothing Store (`ClothingShops >> civ`). 
 |---|---|---|---|
 | Shades (Black) | `G_Shades_Black` | $50 **now** | base game |
 | Shades (Blue) | `G_Shades_Blue` | $50 **now** | base game |
-| Shades (Green) | `G_Shades_Green` | $50 | base game |
-| Shades (Red) | `G_Shades_Red` | $50 | base game |
+| Shades (Green) | `G_Shades_Green` | $50 **now** | base game |
+| Shades (Red) | `G_Shades_Red` | $50 **now** | base game |
 | Sport Shades (Vulcan) | `G_Sport_Blackred` | $75 **now** | base game |
-| Sport Shades (Shadow) | `G_Sport_BlackWhite` | $75 | base game |
-| Sport Shades (Poison) | `G_Sport_Blackyellow` | $75 | base game |
-| Sport Shades (Style) | `G_Sport_Checkered` | $75 | base game |
-| Sport Shades (Yetti) | `G_Sport_Greenblack` | $75 | base game |
-| Sport Shades (Fire) | `G_Sport_Red` | $75 | base game |
+| Sport Shades (Shadow) | `G_Sport_BlackWhite` | $75 **now** | base game |
+| Sport Shades (Poison) | `G_Sport_Blackyellow` | $75 **now** | base game |
+| Sport Shades (Style) | `G_Sport_Checkered` | $75 **now** | base game |
+| Sport Shades (Yetti) | `G_Sport_Greenblack` | $75 **now** | base game |
+| Sport Shades (Fire) | `G_Sport_Red` | $75 **now** | base game |
 | Square Spectacles | `G_Squares` | $50 **now** | base game |
-| Square Shades | `G_Squares_Tinted` | $50 | base game |
+| Square Shades | `G_Squares_Tinted` | $50 **now** | base game |
 | Spectacle Glasses | `G_Spectacles` | $50 **now** | base game |
-| Tinted Spectacles | `G_Spectacles_Tinted` | $50 | base game |
+| Tinted Spectacles | `G_Spectacles_Tinted` | $50 **now** | base game |
 | Aviator Glasses | `G_Aviator` | $100 **now** | base game |
-| Ladies Shades | `G_Lady_Blue` | $100 | base game |
-| Tactical Glasses | `G_Tactical_Clear` | $100 | base game |
-| Safety Goggles | `G_EyeProtectors_F` | $150 | Laws of War |
-| Respirator (White) | `G_Respirator_white_F` | $400 | Laws of War |
-| Respirator (Yellow) | `G_Respirator_yellow_F` | $400 | Laws of War |
-| Wireless Earpiece | `G_WirelessEarpiece_F` | $300 | Laws of War |
-| Diving Goggles [AAF] | `G_I_Diving` | $500 | base game |
+| Ladies Shades | `G_Lady_Blue` | $100 **now** | base game |
+| Tactical Glasses | `G_Tactical_Clear` | $100 **now** | base game |
+| Safety Goggles | `G_EyeProtectors_F` | $150 **now** | Laws of War |
+| Respirator (White) | `G_Respirator_white_F` | $400 **now** | Laws of War |
+| Respirator (Yellow) | `G_Respirator_yellow_F` | $400 **now** | Laws of War |
+| Wireless Earpiece | `G_WirelessEarpiece_F` | $300 **now** | Laws of War |
+| Diving Goggles [AAF] | `G_I_Diving` | $500 **now** | base game |
 
 ### Vests
 
@@ -331,30 +329,30 @@ Guerilla greens, woodland and stolen AAF / LDF kit. The rebel clothing shop (`Cl
 
 | Uniform | Class | Load | Wear | Price | DLC |
 |---|---|---|---|---|---|
-| Guerilla Garment | `U_BG_Guerilla1_1` | 30 | CP | $5,000 | base game |
-| Guerilla Garment (Olive) | `U_BG_Guerilla1_2_F` | 30 | CP | $5,000 | Laws of War |
-| Guerilla Outfit (Plain, Dark) | `U_BG_Guerilla2_1` | 30 | CP | $5,000 | base game |
-| Guerilla Outfit (Pattern) | `U_BG_Guerilla2_2` | 30 | CP | $5,000 | base game |
-| Guerilla Outfit (Plain, Light) | `U_BG_Guerilla2_3` | 30 | CP | $5,000 | base game |
-| Guerilla Smocks | `U_BG_Guerilla3_1` | 50 | CP | $5,500 | base game |
-| Guerilla Apparel | `U_BG_Guerrilla_6_1` | 30 | CP | $5,000 | base game |
-| Guerilla Uniform | `U_BG_leader` | 40 | CP | $7,500 | base game |
+| Guerilla Garment | `U_BG_Guerilla1_1` | 30 | CP | $5,000 **now** | base game |
+| Guerilla Garment (Olive) | `U_BG_Guerilla1_2_F` | 30 | CP | $5,000 **now** | Laws of War |
+| Guerilla Outfit (Plain, Dark) | `U_BG_Guerilla2_1` | 30 | CP | $5,000 **now** | base game |
+| Guerilla Outfit (Pattern) | `U_BG_Guerilla2_2` | 30 | CP | $5,000 **now** | base game |
+| Guerilla Outfit (Plain, Light) | `U_BG_Guerilla2_3` | 30 | CP | $5,000 **now** | base game |
+| Guerilla Smocks | `U_BG_Guerilla3_1` | 50 | CP | $5,500 **now** | base game |
+| Guerilla Apparel | `U_BG_Guerrilla_6_1` | 30 | CP | $5,000 **now** | base game |
+| Guerilla Uniform | `U_BG_leader` | 40 | CP | $7,500 **now** | base game |
 | Combat Fatigues (Stavrou) | `U_I_G_resistanceLeader_F` | 40 | CP | $11,500 **now** | base game |
 | Worn Combat Fatigues (Kerry) | `U_I_G_Story_Protagonist_F` | 40 | CP | $7,500 **now** | base game |
-| Paramilitary Garb (Tee) | `U_I_C_Soldier_Para_1_F` | 40 | CE | $7,500 | Apex |
-| Paramilitary Garb (Jacket) | `U_I_C_Soldier_Para_2_F` | 40 | CE | $7,500 | Apex |
-| Paramilitary Garb (Shirt) | `U_I_C_Soldier_Para_3_F` | 40 | CE | $7,500 | Apex |
-| Paramilitary Garb (Tank Top) | `U_I_C_Soldier_Para_4_F` | 40 | CE | $7,500 | Apex |
-| Paramilitary Garb (Shorts) | `U_I_C_Soldier_Para_5_F` | 40 | CE | $7,500 | Apex |
-| Deserter Clothes (Jacket) | `U_I_L_Uniform_01_camo_F` | 40 | CE | $7,500 | Contact |
-| Deserter Clothes (T-Shirt) | `U_I_L_Uniform_01_deserter_F` | 40 | CE | $7,500 | Contact |
-| Combat Fatigues [AAF] | `U_I_CombatUniform` | 40 | CE | $10,000 | base game |
-| Combat Fatigues [AAF] (Rolled-up) | `U_I_CombatUniform_shortsleeve` | 40 | CE | $10,000 | base game |
-| Combat Fatigues [LDF] | `U_I_E_Uniform_01_F` | 40 | CE | $10,000 | Contact |
-| Combat Fatigues (Sweater) [LDF] | `U_I_E_Uniform_01_sweater_F` | 40 | CE | $10,000 | Contact |
-| Combat Fatigues (Woodland) | `U_B_CombatUniform_mcam_wdl_f` | 40 | CP | $10,000 | Contact |
-| Ghillie Suit [AAF] | `U_I_GhillieSuit` | 60 | CE | $17,500 | base game |
-| Full Ghillie (Lush) [AAF] | `U_I_FullGhillie_lsh` | 60 | CE | $17,500 | Marksmen |
+| Paramilitary Garb (Tee) | `U_I_C_Soldier_Para_1_F` | 40 | CE | $7,500 **now** | Apex |
+| Paramilitary Garb (Jacket) | `U_I_C_Soldier_Para_2_F` | 40 | CE | $7,500 **now** | Apex |
+| Paramilitary Garb (Shirt) | `U_I_C_Soldier_Para_3_F` | 40 | CE | $7,500 **now** | Apex |
+| Paramilitary Garb (Tank Top) | `U_I_C_Soldier_Para_4_F` | 40 | CE | $7,500 **now** | Apex |
+| Paramilitary Garb (Shorts) | `U_I_C_Soldier_Para_5_F` | 40 | CE | $7,500 **now** | Apex |
+| Deserter Clothes (Jacket) | `U_I_L_Uniform_01_camo_F` | 40 | CE | $7,500 **now** | Contact |
+| Deserter Clothes (T-Shirt) | `U_I_L_Uniform_01_deserter_F` | 40 | CE | $7,500 **now** | Contact |
+| Combat Fatigues [AAF] | `U_I_CombatUniform` | 40 | CE | $10,000 **now** | base game |
+| Combat Fatigues [AAF] (Rolled-up) | `U_I_CombatUniform_shortsleeve` | 40 | CE | $10,000 **now** | base game |
+| Combat Fatigues [LDF] | `U_I_E_Uniform_01_F` | 40 | CE | $10,000 **now** | Contact |
+| Combat Fatigues (Sweater) [LDF] | `U_I_E_Uniform_01_sweater_F` | 40 | CE | $10,000 **now** | Contact |
+| Combat Fatigues (Woodland) | `U_B_CombatUniform_mcam_wdl_f` | 40 | CP | $10,000 **now** | Contact |
+| Ghillie Suit [AAF] | `U_I_GhillieSuit` | 60 | CE | $17,500 **now** | base game |
+| Full Ghillie (Lush) [AAF] | `U_I_FullGhillie_lsh` | 60 | CE | $17,500 **now** | Marksmen |
 | Recon Fatigues (Hex) | `U_O_SpecopsUniform_ocamo` | 40 | C | $17,500 **now** | base game |
 
 ### Headgear
@@ -362,71 +360,71 @@ Guerilla greens, woodland and stolen AAF / LDF kit. The rebel clothing shop (`Cl
 | Headgear | Class | Armour | Price | DLC |
 |---|---|---|---|---|
 | Shemag (Olive) | `H_Shemag_olive` | - | $850 **now** | base game |
-| Shemag (Olive, Headset) | `H_Shemag_olive_hs` | - | $850 | base game |
+| Shemag (Olive, Headset) | `H_Shemag_olive_hs` | - | $850 **now** | base game |
 | Shemag (White) | `H_ShemagOpen_khk` | - | $800 **now** | base game |
-| Shemag (Tan) | `H_ShemagOpen_tan` | - | $850 | base game |
+| Shemag (Tan) | `H_ShemagOpen_tan` | - | $850 **now** | base game |
 | Bandana (Khaki) | `H_Bandanna_khk` | - | $500 **now** | base game |
-| Bandana (Headset) | `H_Bandanna_khk_hs` | - | $500 | base game |
-| Bandana (Woodland) | `H_Bandanna_camo` | - | $500 | base game |
-| Bandana (Coyote) | `H_Bandanna_cbr` | - | $500 | base game |
-| Bandana (Sage) | `H_Bandanna_sgg` | - | $500 | base game |
+| Bandana (Headset) | `H_Bandanna_khk_hs` | - | $500 **now** | base game |
+| Bandana (Woodland) | `H_Bandanna_camo` | - | $500 **now** | base game |
+| Bandana (Coyote) | `H_Bandanna_cbr` | - | $500 **now** | base game |
+| Bandana (Sage) | `H_Bandanna_sgg` | - | $500 **now** | base game |
 | Boonie Hat (Khaki) | `H_Booniehat_khk` | - | $650 **now** | base game |
-| Boonie Hat (Olive) | `H_Booniehat_oli` | - | $650 | base game |
-| Boonie Hat (Green) | `H_Booniehat_mgrn` | - | $650 | Contact |
-| Boonie Hat (Woodland) | `H_Booniehat_wdl` | - | $650 | Contact |
-| Boonie Hat [AAF] | `H_Booniehat_dgtl` | - | $650 | base game |
-| Military Cap (Green) | `H_MilCap_grn` | - | $600 | Contact |
-| Military Cap (Woodland) | `H_MilCap_wdl` | - | $600 | Contact |
-| Military Cap [AAF] | `H_MilCap_dgtl` | - | $600 | base game |
-| Beanie (Green) | `H_Watchcap_camo` | - | $400 | base game |
-| Cap (Olive, Headset) | `H_Cap_oli_hs` | - | $300 | base game |
-| Modular Helmet | `H_HelmetIA` | 6 | $6,000 | base game |
-| Combat Helmet (Woodland) | `H_HelmetB_plain_wdl` | 6 | $6,000 | Contact |
-| Advanced Modular Helmet (Olive) | `H_HelmetHBK_F` | 6 | $6,000 | Contact |
-| Advanced Modular Helmet | `H_HelmetHBK_headset_F` | 6 | $6,000 | Contact |
+| Boonie Hat (Olive) | `H_Booniehat_oli` | - | $650 **now** | base game |
+| Boonie Hat (Green) | `H_Booniehat_mgrn` | - | $650 **now** | Contact |
+| Boonie Hat (Woodland) | `H_Booniehat_wdl` | - | $650 **now** | Contact |
+| Boonie Hat [AAF] | `H_Booniehat_dgtl` | - | $650 **now** | base game |
+| Military Cap (Green) | `H_MilCap_grn` | - | $600 **now** | Contact |
+| Military Cap (Woodland) | `H_MilCap_wdl` | - | $600 **now** | Contact |
+| Military Cap [AAF] | `H_MilCap_dgtl` | - | $600 **now** | base game |
+| Beanie (Green) | `H_Watchcap_camo` | - | $400 **now** | base game |
+| Cap (Olive, Headset) | `H_Cap_oli_hs` | - | $300 **now** | base game |
+| Modular Helmet | `H_HelmetIA` | 6 | $6,000 **now** | base game |
+| Combat Helmet (Woodland) | `H_HelmetB_plain_wdl` | 6 | $6,000 **now** | Contact |
+| Advanced Modular Helmet (Olive) | `H_HelmetHBK_F` | 6 | $6,000 **now** | Contact |
+| Advanced Modular Helmet | `H_HelmetHBK_headset_F` | 6 | $6,000 **now** | Contact |
 
 ### Facewear (`goggles[]`)
 
 | Facewear | Class | Price | DLC |
 |---|---|---|---|
 | Balaclava (Black) | `G_Balaclava_blk` | $2,000 **now** | base game |
-| Balaclava (Olive) | `G_Balaclava_oli` | $2,000 | base game |
-| Balaclava (Combat Goggles) | `G_Balaclava_combat` | $2,000 | base game |
-| Balaclava (Low Profile Goggles) | `G_Balaclava_lowprofile` | $2,000 | base game |
+| Balaclava (Olive) | `G_Balaclava_oli` | $2,000 **now** | base game |
+| Balaclava (Combat Goggles) | `G_Balaclava_combat` | $2,000 **now** | base game |
+| Balaclava (Low Profile Goggles) | `G_Balaclava_lowprofile` | $2,000 **now** | base game |
 | Bandana (Black) | `G_Bandanna_blk` | $1,500 **now** | base game |
-| Bandana (Olive) | `G_Bandanna_oli` | $1,500 | base game |
-| Bandana (Khaki) | `G_Bandanna_khk` | $1,500 | base game |
-| Bandana (Tan) | `G_Bandanna_tan` | $1,500 | base game |
-| Bandana (Shades) | `G_Bandanna_shades` | $1,500 | base game |
-| Combat Goggles | `G_Combat` | $1,000 | base game |
-| Low Profile Goggles | `G_Lowprofile` | $1,000 | base game |
+| Bandana (Olive) | `G_Bandanna_oli` | $1,500 **now** | base game |
+| Bandana (Khaki) | `G_Bandanna_khk` | $1,500 **now** | base game |
+| Bandana (Tan) | `G_Bandanna_tan` | $1,500 **now** | base game |
+| Bandana (Shades) | `G_Bandanna_shades` | $1,500 **now** | base game |
+| Combat Goggles | `G_Combat` | $1,000 **now** | base game |
+| Low Profile Goggles | `G_Lowprofile` | $1,000 **now** | base game |
 
 ### Vests
 
 | Vest | Class | Load / Armour | Price | DLC |
 |---|---|---|---|---|
 | Slash Bandolier (Coyote) | `V_BandollierB_cbr` | 80 / - | $4,500 **now** | base game |
-| Slash Bandolier (Khaki) | `V_BandollierB_khk` | 80 / - | $4,500 | base game |
-| Slash Bandolier (Olive) | `V_BandollierB_oli` | 80 / - | $4,500 | base game |
-| Slash Bandolier (Green) | `V_BandollierB_rgr` | 80 / - | $4,500 | base game |
-| Chest Rig (Khaki) | `V_Chestrig_khk` | 140 / - | $6,500 | base game |
-| Chest Rig (Olive) | `V_Chestrig_oli` | 140 / - | $6,500 | base game |
-| Chest Rig (Green) | `V_Chestrig_rgr` | 140 / - | $6,500 | base game |
-| Tactical Chest Rig (Green) | `V_TacChestrig_grn_F` | 140 / - | $6,500 | Apex |
-| Tactical Chest Rig (Olive) | `V_TacChestrig_oli_F` | 140 / - | $6,500 | Apex |
-| Tactical Chest Rig (Coyote) | `V_TacChestrig_cbr_F` | 140 / - | $6,500 | Apex |
+| Slash Bandolier (Khaki) | `V_BandollierB_khk` | 80 / - | $4,500 **now** | base game |
+| Slash Bandolier (Olive) | `V_BandollierB_oli` | 80 / - | $4,500 **now** | base game |
+| Slash Bandolier (Green) | `V_BandollierB_rgr` | 80 / - | $4,500 **now** | base game |
+| Chest Rig (Khaki) | `V_Chestrig_khk` | 140 / - | $6,500 **now** | base game |
+| Chest Rig (Olive) | `V_Chestrig_oli` | 140 / - | $6,500 **now** | base game |
+| Chest Rig (Green) | `V_Chestrig_rgr` | 140 / - | $6,500 **now** | base game |
+| Tactical Chest Rig (Green) | `V_TacChestrig_grn_F` | 140 / - | $6,500 **now** | Apex |
+| Tactical Chest Rig (Olive) | `V_TacChestrig_oli_F` | 140 / - | $6,500 **now** | Apex |
+| Tactical Chest Rig (Coyote) | `V_TacChestrig_cbr_F` | 140 / - | $6,500 **now** | Apex |
 | LBV Harness | `V_HarnessO_brn` | 160 / - | $7,500 **now** | base game |
-| LBV Grenadier Harness | `V_HarnessOGL_brn` | 120 / - | $6,000 | base game |
-| Kipchak Vest | `V_SmershVest_01_F` | 160 / - | $7,500 | Contact |
+| LBV Grenadier Harness | `V_HarnessOGL_brn` | 120 / - | $6,000 **now** | base game |
+| Kipchak Vest | `V_SmershVest_01_F` | 160 / - | $7,500 **now** | Contact |
 | Tactical Vest (Khaki) | `V_TacVest_khk` | 100 / 8 | $12,500 **now** | base game |
-| Tactical Vest (Olive) | `V_TacVest_oli` | 100 / 8 | $12,500 | base game |
-| Tactical Vest (Camo) | `V_TacVest_camo` | 100 / 8 | $12,500 | base game |
-| Tactical Vest (Brown) | `V_TacVest_brn` | 100 / 8 | $12,500 | base game |
-| Tactical Vest (Stavrou) | `V_I_G_resistanceLeader_F` | 100 / 8 | $12,500 | base game |
+| Tactical Vest (Olive) | `V_TacVest_oli` | 100 / 8 | $12,500 **now** | base game |
+| Tactical Vest (Camo) | `V_TacVest_camo` | 100 / 8 | $12,500 **now** | base game |
+| Tactical Vest (Brown) | `V_TacVest_brn` | 100 / 8 | $12,500 **now** | base game |
+| Tactical Vest (Stavrou) | `V_I_G_resistanceLeader_F` | 100 / 8 | $12,500 **now** | base game |
 | GA Carrier Lite (Digital) | `V_PlateCarrierIA1_dgtl` | 120 / 16 | $25,000 **now** | base game |
-| GA Carrier Rig (Digital) | `V_PlateCarrierIA2_dgtl` | 120 / 16 | $25,000 | base game |
-| Modular Carrier Lite (Olive) | `V_CarrierRigKBT_01_light_Olive_F` | 130 / 16 | $25,000 | Contact |
-| Carrier Lite (Woodland) | `V_PlateCarrier1_wdl` | 140 / 16 | $25,000 | Contact |
+| GA Carrier Rig (Digital) | `V_PlateCarrierIA2_dgtl` | 120 / 16 | $25,000 **now** | base game |
+| Modular Carrier Lite (Olive) | `V_CarrierRigKBT_01_light_Olive_F` | 130 / 16 | $25,000 **now** | Contact |
+| Carrier Lite (Woodland) | `V_PlateCarrier1_wdl` | 140 / 16 | $25,000 **now** | Contact |
 
 Paste into `ClothingShops >> rebel` (adjust prices, licences, levels to taste):
 
@@ -524,78 +522,78 @@ vests[] = {
 
 ## Cartel
 
-Hex, green hex, Syndikat and Spetsnaz: well-funded and the best armour, priced 1.5x rebel. There's no cartel clothing shop yet: add `ClothingShops >> cartel` and a `cartel_clothing` entry in CfgShops.
+Hex, green hex, Syndikat and Spetsnaz: well-funded and the best armour, priced 1.5x rebel. Cartel Clothing (`ClothingShops >> cartel`, `cartel` licence) at the cartel_trader NPCs.
 
 ### Uniforms
 
 | Uniform | Class | Load | Wear | Price | DLC |
 |---|---|---|---|---|---|
-| Syndikat Uniform | `U_I_C_Soldier_Camo_F` | 40 | CE | $11,250 | Apex |
-| Fatigues (Hex) [CSAT] | `U_O_CombatUniform_ocamo` | 40 | C | $15,000 | base game |
-| Fatigues (Green Hex) [CSAT] | `U_O_T_Soldier_F` | 40 | C | $15,000 | Apex |
-| Light Fatigues (Hex) | `U_O_officer_noInsignia_hex_F` | 40 | C | $15,000 | base game |
-| Recon Fatigues (Hex) | `U_O_SpecopsUniform_ocamo` | 40 | C | $15,000 | base game |
-| Officer Fatigues (Hex) | `U_O_OfficerUniform_ocamo` | 40 | C | $15,000 | base game |
-| Officer Fatigues (Green Hex) [CSAT] | `U_O_T_Officer_F` | 40 | C | $15,000 | Apex |
-| Granit-B Suit | `U_O_R_Gorka_01_F` | 40 | C | $15,000 | Contact |
-| Granit-B Suit (Weathered) | `U_O_R_Gorka_01_brown_F` | 40 | C | $15,000 | Contact |
-| Granit-T Suit | `U_O_R_Gorka_01_camo_F` | 40 | C | $15,000 | Contact |
-| Special Purpose Suit (Green Hex) | `U_O_V_Soldier_Viper_F` | 20 | C | $30,000 | Apex |
-| Special Purpose Suit (Hex) | `U_O_V_Soldier_Viper_hex_F` | 20 | C | $30,000 | Apex |
-| Ghillie Suit [CSAT] | `U_O_GhillieSuit` | 60 | C | $26,250 | base game |
-| Ghillie Suit (Green Hex) [CSAT] | `U_O_T_Sniper_F` | 40 | C | $15,000 | Apex |
-| Full Ghillie (Arid) [CSAT] | `U_O_FullGhillie_ard` | 60 | C | $26,250 | Marksmen |
+| Syndikat Uniform | `U_I_C_Soldier_Camo_F` | 40 | CE | $11,250 **now** | Apex |
+| Fatigues (Hex) [CSAT] | `U_O_CombatUniform_ocamo` | 40 | C | $15,000 **now** | base game |
+| Fatigues (Green Hex) [CSAT] | `U_O_T_Soldier_F` | 40 | C | $15,000 **now** | Apex |
+| Light Fatigues (Hex) | `U_O_officer_noInsignia_hex_F` | 40 | C | $15,000 **now** | base game |
+| Recon Fatigues (Hex) | `U_O_SpecopsUniform_ocamo` | 40 | C | $15,000 **now** | base game |
+| Officer Fatigues (Hex) | `U_O_OfficerUniform_ocamo` | 40 | C | $15,000 **now** | base game |
+| Officer Fatigues (Green Hex) [CSAT] | `U_O_T_Officer_F` | 40 | C | $15,000 **now** | Apex |
+| Granit-B Suit | `U_O_R_Gorka_01_F` | 40 | C | $15,000 **now** | Contact |
+| Granit-B Suit (Weathered) | `U_O_R_Gorka_01_brown_F` | 40 | C | $15,000 **now** | Contact |
+| Granit-T Suit | `U_O_R_Gorka_01_camo_F` | 40 | C | $15,000 **now** | Contact |
+| Special Purpose Suit (Green Hex) | `U_O_V_Soldier_Viper_F` | 20 | C | $30,000 **now** | Apex |
+| Special Purpose Suit (Hex) | `U_O_V_Soldier_Viper_hex_F` | 20 | C | $30,000 **now** | Apex |
+| Ghillie Suit [CSAT] | `U_O_GhillieSuit` | 60 | C | $26,250 **now** | base game |
+| Ghillie Suit (Green Hex) [CSAT] | `U_O_T_Sniper_F` | 40 | C | $15,000 **now** | Apex |
+| Full Ghillie (Arid) [CSAT] | `U_O_FullGhillie_ard` | 60 | C | $26,250 **now** | Marksmen |
 
 ### Headgear
 
 | Headgear | Class | Armour | Price | DLC |
 |---|---|---|---|---|
-| Military Cap (Hex) | `H_MilCap_ocamo` | - | $900 | base game |
-| Military Cap (Green Hex) | `H_MilCap_ghex_F` | - | $900 | Apex |
-| Cap [OPFOR] | `H_Cap_brn_SPECOPS` | - | $450 | base game |
-| Beret (Red) [CSAT] | `H_Beret_CSAT_01_F` | - | $1,500 | Old Man |
-| Protector Helmet (Hex) | `H_HelmetO_ocamo` | 8 | $12,000 | base game |
-| Protector Helmet (Green Hex) | `H_HelmetO_ghex_F` | 8 | $12,000 | Apex |
-| Assassin Helmet (Hex) | `H_HelmetSpecO_ocamo` | 10 | $15,000 | base game |
-| Assassin Helmet (Green Hex) | `H_HelmetSpecO_ghex_F` | 10 | $15,000 | Apex |
-| Defender Helmet (Hex) | `H_HelmetLeaderO_ocamo` | 12 | $18,000 | base game |
-| Defender Helmet (Green Hex) | `H_HelmetLeaderO_ghex_F` | 12 | $18,000 | Apex |
-| Avenger Helmet | `H_HelmetAggressor_F` | 10 | $15,000 | Contact |
-| Avenger Helmet (Cover B) | `H_HelmetAggressor_cover_F` | 10 | $15,000 | Contact |
-| Avenger Helmet (Cover T) | `H_HelmetAggressor_cover_taiga_F` | 10 | $15,000 | Contact |
-| Special Purpose Helmet (Hex) | `H_HelmetO_ViperSP_hex_F` | 12 | $18,000 | Apex |
-| Special Purpose Helmet (Green Hex) | `H_HelmetO_ViperSP_ghex_F` | 12 | $18,000 | Apex |
+| Military Cap (Hex) | `H_MilCap_ocamo` | - | $900 **now** | base game |
+| Military Cap (Green Hex) | `H_MilCap_ghex_F` | - | $900 **now** | Apex |
+| Cap [OPFOR] | `H_Cap_brn_SPECOPS` | - | $450 **now** | base game |
+| Beret (Red) [CSAT] | `H_Beret_CSAT_01_F` | - | $1,500 **now** | Old Man |
+| Protector Helmet (Hex) | `H_HelmetO_ocamo` | 8 | $12,000 **now** | base game |
+| Protector Helmet (Green Hex) | `H_HelmetO_ghex_F` | 8 | $12,000 **now** | Apex |
+| Assassin Helmet (Hex) | `H_HelmetSpecO_ocamo` | 10 | $15,000 **now** | base game |
+| Assassin Helmet (Green Hex) | `H_HelmetSpecO_ghex_F` | 10 | $15,000 **now** | Apex |
+| Defender Helmet (Hex) | `H_HelmetLeaderO_ocamo` | 12 | $18,000 **now** | base game |
+| Defender Helmet (Green Hex) | `H_HelmetLeaderO_ghex_F` | 12 | $18,000 **now** | Apex |
+| Avenger Helmet | `H_HelmetAggressor_F` | 10 | $15,000 **now** | Contact |
+| Avenger Helmet (Cover B) | `H_HelmetAggressor_cover_F` | 10 | $15,000 **now** | Contact |
+| Avenger Helmet (Cover T) | `H_HelmetAggressor_cover_taiga_F` | 10 | $15,000 **now** | Contact |
+| Special Purpose Helmet (Hex) | `H_HelmetO_ViperSP_hex_F` | 12 | $18,000 **now** | Apex |
+| Special Purpose Helmet (Green Hex) | `H_HelmetO_ViperSP_ghex_F` | 12 | $18,000 **now** | Apex |
 
 ### Facewear (`goggles[]`)
 
 | Facewear | Class | Price | DLC |
 |---|---|---|---|
-| Bandana (Skull) [Syndikat] | `G_Bandanna_Syndikat1` | $2,250 | base game |
-| Bandana [Syndikat] | `G_Bandanna_Syndikat2` | $2,250 | base game |
-| Tactical Shades | `G_Tactical_Black` | $150 | base game |
-| Combat Goggles (Green) | `G_Combat_Goggles_tna_F` | $1,500 | Apex |
-| Stealth Balaclava (Black) | `G_Balaclava_TI_blk_F` | $6,000 | Apex |
-| Stealth Balaclava (Black, Goggles) | `G_Balaclava_TI_G_blk_F` | $6,000 | Apex |
-| Stealth Balaclava (Green) | `G_Balaclava_TI_tna_F` | $6,000 | Apex |
-| Stealth Balaclava (Green, Goggles) | `G_Balaclava_TI_G_tna_F` | $6,000 | Apex |
-| APR (Black) [CSAT] | `G_AirPurifyingRespirator_02_black_F` | $4,500 | Contact |
-| APR (Olive) [CSAT] | `G_AirPurifyingRespirator_02_olive_F` | $4,500 | Contact |
-| APR (Sand) [CSAT] | `G_AirPurifyingRespirator_02_sand_F` | $4,500 | Contact |
+| Bandana (Skull) [Syndikat] | `G_Bandanna_Syndikat1` | $2,250 **now** | base game |
+| Bandana [Syndikat] | `G_Bandanna_Syndikat2` | $2,250 **now** | base game |
+| Tactical Shades | `G_Tactical_Black` | $150 **now** | base game |
+| Combat Goggles (Green) | `G_Combat_Goggles_tna_F` | $1,500 **now** | Apex |
+| Stealth Balaclava (Black) | `G_Balaclava_TI_blk_F` | $6,000 **now** | Apex |
+| Stealth Balaclava (Black, Goggles) | `G_Balaclava_TI_G_blk_F` | $6,000 **now** | Apex |
+| Stealth Balaclava (Green) | `G_Balaclava_TI_tna_F` | $6,000 **now** | Apex |
+| Stealth Balaclava (Green, Goggles) | `G_Balaclava_TI_G_tna_F` | $6,000 **now** | Apex |
+| APR (Black) [CSAT] | `G_AirPurifyingRespirator_02_black_F` | $4,500 **now** | Contact |
+| APR (Olive) [CSAT] | `G_AirPurifyingRespirator_02_olive_F` | $4,500 **now** | Contact |
+| APR (Sand) [CSAT] | `G_AirPurifyingRespirator_02_sand_F` | $4,500 **now** | Contact |
 
 ### Vests
 
 | Vest | Class | Load / Armour | Price | DLC |
 |---|---|---|---|---|
-| Slash Bandolier (Green Hex) | `V_BandollierB_ghex_F` | 80 / - | $6,750 | Apex |
-| LBV Harness (Green Hex) | `V_HarnessO_ghex_F` | 160 / - | $11,250 | Apex |
-| LBV Grenadier Harness (Green Hex) | `V_HarnessOGL_ghex_F` | 120 / - | $9,000 | Apex |
-| Raven Vest | `V_TacVestIR_blk` | 140 / 8 | $18,750 | base game |
-| Kipchak Vest (Tactical Radio) | `V_SmershVest_01_radio_F` | 160 / - | $11,250 | Contact |
-| Modular Carrier Vest (Olive) | `V_CarrierRigKBT_01_Olive_F` | 60 / 16 | $37,500 | Contact |
-| Modular Carrier GL Rig (Olive) | `V_CarrierRigKBT_01_heavy_Olive_F` | 130 / 16 | $37,500 | Contact |
-| GA Carrier GL Rig (Olive) | `V_PlateCarrierIAGL_oli` | 120 / 78 | $75,000 | Marksmen |
-| Carrier Special Rig (Green) | `V_PlateCarrierSpec_rgr` | 100 / 24 | $52,500 | Marksmen |
-| CTRG Plate Carrier Rig Mk.2 (Heavy) | `V_PlateCarrierH_CTRG` | 140 / 20 | $45,000 | base game |
+| Slash Bandolier (Green Hex) | `V_BandollierB_ghex_F` | 80 / - | $6,750 **now** | Apex |
+| LBV Harness (Green Hex) | `V_HarnessO_ghex_F` | 160 / - | $11,250 **now** | Apex |
+| LBV Grenadier Harness (Green Hex) | `V_HarnessOGL_ghex_F` | 120 / - | $9,000 **now** | Apex |
+| Raven Vest | `V_TacVestIR_blk` | 140 / 8 | $18,750 **now** | base game |
+| Kipchak Vest (Tactical Radio) | `V_SmershVest_01_radio_F` | 160 / - | $11,250 **now** | Contact |
+| Modular Carrier Vest (Olive) | `V_CarrierRigKBT_01_Olive_F` | 60 / 16 | $37,500 **now** | Contact |
+| Modular Carrier GL Rig (Olive) | `V_CarrierRigKBT_01_heavy_Olive_F` | 130 / 16 | $37,500 **now** | Contact |
+| GA Carrier GL Rig (Olive) | `V_PlateCarrierIAGL_oli` | 120 / 78 | $75,000 **now** | Marksmen |
+| Carrier Special Rig (Green) | `V_PlateCarrierSpec_rgr` | 100 / 24 | $52,500 **now** | Marksmen |
+| CTRG Plate Carrier Rig Mk.2 (Heavy) | `V_PlateCarrierH_CTRG` | 140 / 20 | $45,000 **now** | base game |
 
 Paste into `ClothingShops >> cartel` (adjust prices, licences, levels to taste):
 

@@ -16,7 +16,7 @@
 //                  civ_generalstore (market + general store), civ_clothing,
 //                  civ_gunstore, civ_vehicleshop (cars), civ_truckshop,
 //                  civ_airshop, civ_boatshop, rebel_trader (all rebel shops),
-//                  cartel_trader (Cartel Armoury), gang_trader (Gang Armoury,
+//                  cartel_trader (all cartel shops), gang_trader (Gang Armoury,
 //                  at gang hideouts: anyone in a gang),
 //                  police_receptionist / medic_receptionist (every police /
 //                  EMS shop, and their lockers).
@@ -139,7 +139,41 @@ class CfgShops
         radius = 8;
     };
 
-    // The Cartel Armoury: the rebel stock, for the cartel licence.
+    // The cartel base: the same four shops as the rebels', at cartel_trader
+    // NPCs, for the cartel licence (CfgLicences >> cartel).
+    class cartel_market
+    {
+        type = "market";
+        shop = "cartel";
+        markers[] = {};
+        npcs[] = { "cartel_trader_1", "cartel_trader_2", "cartel_trader_3", "cartel_trader_4", "cartel_trader_5", "cartel_trader_6" };
+        radius = 8;
+    };
+
+    class cartel_clothing
+    {
+        type = "clothing";
+        shop = "cartel";
+        markers[] = {};
+        npcs[] = { "cartel_trader_1", "cartel_trader_2", "cartel_trader_3", "cartel_trader_4", "cartel_trader_5", "cartel_trader_6" };
+        radius = 8;
+    };
+
+    class cartel_vehicles
+    {
+        type = "vehicles";
+        shop = "cartel";
+        markers[] = {};
+        npcs[] = { "cartel_trader_1", "cartel_trader_2", "cartel_trader_3", "cartel_trader_4", "cartel_trader_5", "cartel_trader_6" };
+        radius = 8;
+        vehicleSpawns[] = {};
+        // The cartel base's own markers, shared with its garage (CfgGarage >> cartel_garage).
+        landSpawns[] = { "cartel_land_spawn_1", "cartel_land_spawn_2", "cartel_land_spawn_3" };
+        airSpawns[] = { "cartel_air_spawn_1", "cartel_air_spawn_2", "cartel_air_spawn_3" };
+        shipSpawns[] = { "cartel_ship_spawn_1", "cartel_ship_spawn_2", "cartel_ship_spawn_3" };
+    };
+
+    // The Cartel Armoury: the rebel stock.
     class cartel_armoury
     {
         type = "weapons";
