@@ -63,7 +63,7 @@ if (!([_unit, _place] call ALife_fnc_atPlace)) exitWith { "You're too far from t
 
 private _licences = (_record getOrDefault [_faction + "_licence", []]) select { _x isEqualType "" };
 private _rank = _record getOrDefault [_faction + "_level", 0];
-private _missing = [_shop, _licences, _rank] call ALife_fnc_shopAccess;
+private _missing = [_shop, _licences, _rank, _record getOrDefault ["gang_tag", ""]] call ALife_fnc_shopAccess;
 if (_missing != "") exitWith { format ["%1 needed.", _missing] call _fnc_reply; };
 
 // Each line: in this shop, allowed, priced; and what it weighs that needs room.

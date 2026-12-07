@@ -129,6 +129,11 @@ buttons ($100 / $500 / $1,000 / $5,000), **Deposit**, **Withdraw**, **Deposit al
   `players.<faction>_items`.
 - Shops: `config/CfgShops.hpp`. **Medical Supplies** (medics only) at the three hospital spawn
   markers: Medkit $250, paid by cash or bank. Press **Windows** there and pick the shop.
+- Armouries: the Rebel Armoury (`rebel_trader_*`, Rebel Training), the Cartel Armoury
+  (`cartel_trader_*`, the `cartel` licence) and the Gang Armoury at gang hideouts
+  (`gang_trader_*`, anyone in a gang) sell one list: `WeaponShops >> rebel` in
+  `config/CfgWeapons.hpp` (`cartel` and `gang` inherit it). What else is in the game:
+  `docs/WEAPONS.md`, `docs/CLOTHING.md`, `docs/BACKPACKS.md`.
 - Money: bank payments and transfers go through the extension's `bank` command (the
   `bank_transactions` ledger); cash uses the `*_cash` delta save. Nobody starts with money yet —
   staff can add some on the website (player profile → bank adjustment).
