@@ -141,7 +141,7 @@ switch (_mode) do {
             "<t align='center' color='#8b98b3' shadow='1'>Drag to turn  ·  Scroll to zoom  ·  Double-click an item to add it</t>";
 
         // ---- The catalogue: every row with its tab and group ----------------
-        private _rows = getArray (_cfg >> "items");
+        private _rows = [_cfg, "items"] call ALife_fnc_shopRows;
         _catalogue = [];
         private _weapons = []; // [name, compatible magazines] for grouping magazines
         {
@@ -169,7 +169,7 @@ switch (_mode) do {
             if (_name == "") then { _name = getText (configFile >> "CfgMagazines" >> _class >> "displayName"); };
             private _i = _weapons findIf { toLower _class in (_x select 1) };
             _catalogue pushBack [1, ["Other", "For " + ((_weapons select _i) select 0)] select (_i >= 0), "mags", _class, _name, _price, [_licence, _level] call _fnc_missing];
-        } forEach getArray (_cfg >> "mags");
+        } forEach ([_cfg, "mags"] call ALife_fnc_shopRows);
         {
             _x params [["_class", ""], ["_name", ""], ["_price", 0], "", ["_licence", ""], ["_level", 0]];
             if (_name == "") then { _name = getText (configFile >> "CfgWeapons" >> _class >> "displayName"); };
@@ -181,7 +181,7 @@ switch (_mode) do {
                 default { "Other" };
             };
             _catalogue pushBack [2, _group, "accs", _class, _name, _price, [_licence, _level] call _fnc_missing];
-        } forEach getArray (_cfg >> "accs");
+        } forEach ([_cfg, "accs"] call ALife_fnc_shopRows);
         ALife_wsCatalogue = _catalogue;
         ALife_wsCart = [];
         ALife_wsSearch = "";

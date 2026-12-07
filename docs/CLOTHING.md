@@ -16,7 +16,7 @@ charge now; rows a shop already sells keep their current price (marked **now** i
 and `civ_goggles`, and the Clothing Store, Rebel Clothing and Cartel Clothing all sell them
 (`lists[] = { "civ_headgear", "civ_goggles" };`). Each shop's own `headgear[]` / `goggles[]` are its
 extras on top; a class in both uses the shop's own row. The Civilian group's headgear and facewear
-blocks below are those shared lists' `rows[]`.
+blocks below are those shared lists' `headgear[]` / `goggles[]`.
 
 Columns:
 
@@ -243,7 +243,7 @@ uniforms[] = {
     {"U_I_Wetsuit"                     , "", 2500, "dive", 0}  // Wetsuit [AAF] (licence dive)
 };
 // ClothingLists >> civ_headgear
-rows[] = {
+headgear[] = {
     {"H_Cap_red"                      , "", 100, "", 0},  // Cap (Red)
     {"H_Cap_blu"                      , "", 100, "", 0},  // Cap (Blue)
     {"H_Cap_grn"                      , "", 100, "", 0},  // Cap (Green)
@@ -290,7 +290,7 @@ rows[] = {
     {"H_Hat_Tinfoil_F"                , "", 50, "", 0}  // Tin Foil Hat -- DLC: Contact
 };
 // ClothingLists >> civ_goggles
-rows[] = {
+goggles[] = {
     {"G_Shades_Black"       , "", 50, "", 0},  // Shades (Black)
     {"G_Shades_Blue"        , "", 50, "", 0},  // Shades (Blue)
     {"G_Shades_Green"       , "", 50, "", 0},  // Shades (Green)

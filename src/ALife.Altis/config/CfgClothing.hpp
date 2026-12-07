@@ -15,18 +15,16 @@
 
 // Shared lists: rows several clothing shops sell, kept in one place. A shop
 // names the ones it wants in lists[] and sells them after its own rows; a
-// class in both keeps the shop's own row (ALife_fnc_clothingRows).
-//   list   -- which of the shop's lists it fills: "uniforms", "headgear",
-//             "goggles", "vests" or "backpacks"
-//   rows[] -- rows, the same as a shop's
+// class in both keeps the shop's own row (ALife_fnc_shopRows). A shared list
+// is laid out like a shop: uniforms[], headgear[], goggles[], vests[],
+// backpacks[] -- any of them, rows the same as a shop's.
 
 class ClothingLists
 {
     // Civilian headgear: the Clothing Store, Rebel Clothing and Cartel Clothing.
     class civ_headgear
     {
-        list = "headgear";
-        rows[] = {
+        headgear[] = {
             {"H_Cap_red"                      , "", 100, "", 0},  // Cap (Red)
             {"H_Cap_blu"                      , "", 100, "", 0},  // Cap (Blue)
             {"H_Cap_grn"                      , "", 100, "", 0},  // Cap (Green)
@@ -77,8 +75,7 @@ class ClothingLists
     // Civilian glasses and facewear: the same three shops.
     class civ_goggles
     {
-        list = "goggles";
-        rows[] = {
+        goggles[] = {
             {"G_Shades_Black"       , "", 50, "", 0},  // Shades (Black)
             {"G_Shades_Blue"        , "", 50, "", 0},  // Shades (Blue)
             {"G_Shades_Green"       , "", 50, "", 0},  // Shades (Green)

@@ -49,7 +49,7 @@ private _fnc_root = {
 private _fnc_row = {
     // The shop's row for [list, class], or [].
     params ["_list", "_class"];
-    private _rows = [_shop, _list] call ALife_fnc_clothingRows;
+    private _rows = [_shop, _list] call ALife_fnc_shopRows;
     private _i = _rows findIf { (_x select 0) == _class };
     if (_i < 0) exitWith { [] };
     _rows select _i
@@ -141,7 +141,7 @@ switch (_mode) do {
         lbClear _combo;
         {
             _x params ["_key", "_label"];
-            if (([_shop, _key] call ALife_fnc_clothingRows) isNotEqualTo []) then {
+            if (([_shop, _key] call ALife_fnc_shopRows) isNotEqualTo []) then {
                 private _i = _combo lbAdd _label;
                 _combo lbSetData [_i, _key];
             };
@@ -185,7 +185,7 @@ switch (_mode) do {
             _list lnbSetPicture [[_row, 0], getText (configFile >> (_key call _fnc_root) >> _class >> "picture")];
             if (([_licence, _level] call _fnc_missing) != "") then { _list lnbSetColor [[_row, 0], [1, 1, 1, 0.4]]; };
             if (_class == _picked) then { _list lnbSetColor [[_row, 0], [0.984, 0.749, 0.141, 1]]; }; // in the basket
-        } forEach ([_shop, _key] call ALife_fnc_clothingRows);
+        } forEach ([_shop, _key] call ALife_fnc_shopRows);
         call _fnc_camera;
     };
 

@@ -4,6 +4,7 @@
 //   licence  -- needed to use the shop at all (CfgLicences key, "" = none)
 //   level    -- minimum cop_level / medic_level to use it (0 = any)
 //   gang     -- optional: 1 = only for players in a gang
+//   lists[]  -- optional: shared lists it sells too (WeaponLists, below)
 //   items[]  -- weapons and kit (map, GPS, binoculars, NVGs, first aid...)
 //   mags[]   -- magazines
 //   accs[]   -- attachments
@@ -14,6 +15,53 @@
 // Where each shop is: CfgShops. Everything is vanilla Arma 3 or official
 // DLC (marked "DLC: <name>"); players without a DLC can still buy its gear.
 
+// Shared lists: rows several weapon shops sell, kept in one place. A shop
+// names the ones it wants in lists[] and sells them after its own rows; a
+// class in both keeps the shop's own row (ALife_fnc_shopRows). A shared list
+// is laid out like a shop: items[], mags[], accs[] -- rows the same as a shop's.
+
+class WeaponLists
+{
+    // Map, compass, watch, radio, GPS, binoculars: the General Store, the
+    // Police Armoury and EMS Equipment.
+    class kit
+    {
+        items[] = {
+            {"ItemMap"        , "", 50, 25, "", 0},  // Map
+            {"ItemCompass"    , "", 50, 25, "", 0},  // Compass
+            {"ItemWatch"      , "", 50, 25, "", 0},  // Watch
+            {"ItemRadio"      , "", 100, 50, "", 0},  // Radio
+            {"ItemGPS"        , "", 100, 50, "", 0},  // GPS
+            {"Binocular"      , "", 150, 75, "", 0}  // Binoculars
+        };
+    };
+
+    // Civilian pistols, their magazines and pistol / SMG attachments: the Gun
+    // Store and the Rebel Armoury (and so the Cartel and Gang Armouries).
+    class civ_pistols
+    {
+        items[] = {
+            {"hgun_Pistol_01_F"            , "", 1000, 500, "", 0},  // PM 9 mm
+            {"hgun_Rook40_F"               , "", 2000, 1000, "", 0},  // Rook-40 9 mm
+            {"hgun_ACPC2_F"                , "", 3500, 1750, "", 0},  // ACP-C2 .45 ACP
+            {"hgun_Pistol_heavy_02_F"      , "", 4500, 2250, "", 0},  // Zubr .45 ACP -- Zubr
+            {"hgun_PDW2000_F"              , "", 15000, 7500, "", 0}  // PDW2000 9 mm
+        };
+        mags[] = {
+            {"10Rnd_9x21_Mag"       , "", 15, 7, "", 0},  // 9 mm 10Rnd Mag
+            {"16Rnd_9x21_Mag"       , "", 25, 12, "", 0},  // 9 mm 16Rnd Mag
+            {"9Rnd_45ACP_Mag"       , "", 45, 22, "", 0}  // .45 ACP 9Rnd Mag
+        };
+        accs[] = {
+            {"acc_flashlight_pistol", "", 500, 250, "", 0},  // Pistol Flashlight
+            {"optic_MRD_black"      , "", 1000, 500, "", 0},  // MRD (Black)
+            {"optic_Yorris"         , "", 1000, 500, "", 0},  // Yorris J2
+            {"optic_Aco_smg"        , "", 1500, 750, "", 0},  // ACO SMG (Red)
+            {"acc_flashlight_smg_01", "", 1500, 750, "", 0}  // Flashlight
+        };
+    };
+};
+
 class WeaponShops
 {
     class genstore
@@ -22,13 +70,8 @@ class WeaponShops
         side = "civ";
         licence = "";
         level = 0;
+        lists[] = { "kit" };  // shared: WeaponLists
         items[] = {
-            {"ItemMap"        , "", 50, 25, "", 0},  // Map
-            {"ItemCompass"    , "", 50, 25, "", 0},  // Compass
-            {"ItemWatch"      , "", 50, 25, "", 0},  // Watch
-            {"ItemRadio"      , "", 100, 50, "", 0},  // Radio
-            {"ItemGPS"        , "", 100, 50, "", 0},  // GPS
-            {"Binocular"      , "", 150, 75, "", 0},  // Binoculars
             {"Chemlight_green", "", 30, 15, "", 0},  // Chemlight (Green)
             {"NVGoggles"      , "", 2000, 1000, "", 0}  // NV Goggles (Brown)
         };
@@ -40,15 +83,11 @@ class WeaponShops
         side = "civ";
         licence = "gun";
         level = 0;
+        lists[] = { "civ_pistols" };  // shared: WeaponLists
         items[] = {
             {"hgun_P07_F"                  , "", 1500, 750, "", 0},  // P07 9 mm
-            {"hgun_Rook40_F"               , "", 2000, 1000, "", 0},  // Rook-40 9 mm
-            {"hgun_ACPC2_F"                , "", 3500, 1750, "", 0},  // ACP-C2 .45 ACP
-            {"hgun_Pistol_heavy_02_F"      , "", 4500, 2250, "", 0},  // Zubr .45 ACP -- Zubr
             {"hgun_Pistol_heavy_01_F"      , "", 6000, 3000, "", 0},  // 4-five .45 ACP -- 4-five
-            {"hgun_PDW2000_F"              , "", 15000, 7500, "", 0},  // PDW2000 9 mm
             {"hgun_Pistol_Signal_F"        , "", 500, 250, "", 0},  // Starter Pistol -- DLC: Karts
-            {"hgun_Pistol_01_F"            , "", 1000, 500, "", 0},  // PM 9 mm
             {"hgun_P07_blk_F"              , "", 1500, 750, "", 0},  // P07 9 mm (Black)
             {"hgun_P07_khk_F"              , "", 1500, 750, "", 0},  // P07 9 mm (Khaki)
             {"hgun_Pistol_heavy_01_green_F", "", 6000, 3000, "", 0},  // 4-five .45 ACP (Green)
@@ -56,25 +95,17 @@ class WeaponShops
             {"srifle_DMR_06_hunter_F"      , "", 12000, 6000, "hunting", 0}  // Mk14 7.62 mm (Classic) -- DLC: Contact
         };
         mags[] = {
-            {"16Rnd_9x21_Mag"       , "", 25, 12, "", 0},  // 9 mm 16Rnd Mag
-            {"9Rnd_45ACP_Mag"       , "", 45, 22, "", 0},  // .45 ACP 9Rnd Mag
             {"6Rnd_45ACP_Cylinder"  , "", 50, 25, "", 0},  // .45 ACP 6Rnd Cylinder
             {"11Rnd_45ACP_Mag"      , "", 60, 30, "", 0},  // .45 ACP 11Rnd Mag
             {"30Rnd_9x21_Mag"       , "", 75, 37, "", 0},  // 9 mm 30Rnd Mag
             {"6Rnd_GreenSignal_F"   , "", 30, 15, "", 0},  // 6Rnd Signal Cylinder (Green)
-            {"10Rnd_9x21_Mag"       , "", 15, 7, "", 0},  // 9 mm 10Rnd Mag
             {"2Rnd_12Gauge_Pellets" , "", 50, 25, "", 0},  // 12 Gauge 2Rnd Pellets
             {"10Rnd_Mk14_762x51_Mag", "", 250, 125, "", 0}  // 7.62 mm 10rnd Mk14 Mag
         };
         accs[] = {
-            {"optic_Yorris"         , "", 1000, 500, "", 0},  // Yorris J2
             {"optic_MRD"            , "", 1000, 500, "", 0},  // MRD
             {"optic_ACO_grn_smg"    , "", 1500, 750, "", 0},  // ACO SMG (Green)
-            {"acc_flashlight_pistol", "", 500, 250, "", 0},  // Pistol Flashlight
-            {"optic_MRD_black"      , "", 1000, 500, "", 0},  // MRD (Black)
-            {"optic_Aco_smg"        , "", 1500, 750, "", 0},  // ACO SMG (Red)
-            {"optic_Holosight_smg"  , "", 1500, 750, "", 0},  // Mk17 Holosight SMG
-            {"acc_flashlight_smg_01", "", 1500, 750, "", 0}  // Flashlight
+            {"optic_Holosight_smg"  , "", 1500, 750, "", 0}  // Mk17 Holosight SMG
         };
     };
 
@@ -84,15 +115,11 @@ class WeaponShops
         side = "civ";
         licence = "rebel";
         level = 0;
+        lists[] = { "civ_pistols" };  // shared: WeaponLists
         items[] = {
-            {"hgun_Pistol_01_F"                , "", 1000, 500, "", 0},  // PM 9 mm
-            {"hgun_Rook40_F"                   , "", 2000, 1000, "", 0},  // Rook-40 9 mm
-            {"hgun_ACPC2_F"                    , "", 3500, 1750, "", 0},  // ACP-C2 .45 ACP
-            {"hgun_Pistol_heavy_02_F"          , "", 4500, 2250, "", 0},  // Zubr .45 ACP
             {"sgun_HunterShotgun_01_sawedoff_F", "", 6000, 3000, "", 0},  // Kozlice 12G (Sawed-Off) -- DLC: Contact
             {"SMG_05_F"                        , "", 12000, 6000, "", 0},  // Protector 9 mm
             {"SMG_02_F"                        , "", 15000, 7500, "", 0},  // Sting 9 mm
-            {"hgun_PDW2000_F"                  , "", 15000, 7500, "", 0},  // PDW2000 9 mm
             {"SMG_01_F"                        , "", 18000, 9000, "", 0},  // Vermin SMG .45 ACP
             {"arifle_SDAR_F"                   , "", 20000, 10000, "", 0},  // SDAR 5.56 mm
             {"SMG_03C_black"                   , "", 20000, 10000, "", 0},  // ADR-97C 5.7 mm (Black) -- DLC: ADR-97 pack (free)
@@ -134,10 +161,7 @@ class WeaponShops
             {"srifle_GM6_camo_F"               , "", 250000, 125000, "", 0}  // GM6 Lynx 12.7 mm (Camo)
         };
         mags[] = {
-            {"10Rnd_9x21_Mag"               , "", 15, 7, "", 0},  // 9 mm 10Rnd Mag
-            {"16Rnd_9x21_Mag"               , "", 25, 12, "", 0},  // 9 mm 16Rnd Mag
             {"6Rnd_45ACP_Cylinder"          , "", 30, 15, "", 0},  // .45 ACP 6Rnd Cylinder
-            {"9Rnd_45ACP_Mag"               , "", 45, 22, "", 0},  // .45 ACP 9Rnd Mag
             {"30Rnd_9x21_Mag_SMG_02"        , "", 45, 22, "", 0},  // 9 mm 30Rnd Mag
             {"30Rnd_9x21_Mag"               , "", 45, 22, "", 0},  // 9 mm 30Rnd Mag
             {"2Rnd_12Gauge_Pellets"         , "", 50, 25, "", 0},  // 12 Gauge 2Rnd Pellets
@@ -165,17 +189,12 @@ class WeaponShops
             {"150Rnd_93x64_Mag"             , "", 3600, 1800, "", 0}  // 9.3mm 150Rnd Belt
         };
         accs[] = {
-            {"acc_flashlight_pistol"    , "", 500, 250, "", 0},  // Pistol Flashlight
             {"acc_flashlight"           , "", 1000, 500, "", 0},  // Flashlight
-            {"optic_MRD_black"          , "", 1000, 500, "", 0},  // MRD (Black)
-            {"optic_Yorris"             , "", 1000, 500, "", 0},  // Yorris J2
             {"bipod_03_F_oli"           , "", 1500, 750, "", 0},  // Bipod (Olive) [AAF]
             {"bipod_02_F_lush"          , "", 1500, 750, "", 0},  // Bipod (Lush) [AAF]
             {"bipod_01_F_snd"           , "", 1500, 750, "", 0},  // Bipod (Sand) [AAF]
             {"bipod_02_F_hex"           , "", 1500, 750, "", 0},  // Bipod (Hex) [CSAT]
-            {"optic_Aco_smg"            , "", 1500, 750, "", 0},  // ACO SMG (Red)
             {"optic_Holosight_smg_blk_F", "", 1500, 750, "", 0},  // Mk17 Holosight SMG (Black)
-            {"acc_flashlight_smg_01"    , "", 1500, 750, "", 0},  // Flashlight
             {"acc_pointer_IR"           , "", 2000, 1000, "", 0},  // IR Laser Pointer
             {"optic_ACO_grn"            , "", 3500, 1750, "", 0},  // ACO (Green)
             {"optic_Aco"                , "", 3500, 1750, "", 0},  // ACO (Red)
@@ -229,6 +248,7 @@ class WeaponShops
         side = "cop";
         licence = "";
         level = 0;
+        lists[] = { "kit" };  // shared: WeaponLists
         items[] = {
             {"hgun_P07_snds_F", "Taser Pistol", 2000, 1000, "", 0},  // P07 9 mm, black suppressor (ALife_fnc_taser)
             {"arifle_Mk20_plain_F", "Taser Rifle", 6000, 3000, "", 0},  // Mk20 5.56 mm (ALife_fnc_taser)
@@ -249,12 +269,6 @@ class WeaponShops
             {"SmokeShellBlue", "", 50, 25, "", 2},  // Smoke Shell (Blue)
 
             // Kit
-            {"ItemMap"    , "", 50, 25, "", 0},  // Map
-            {"ItemCompass", "", 50, 25, "", 0},  // Compass
-            {"ItemWatch"  , "", 50, 25, "", 0},  // Watch
-            {"ItemRadio"  , "", 100, 50, "", 0},  // Radio
-            {"ItemGPS"    , "", 100, 50, "", 0},  // GPS
-            {"Binocular"  , "", 150, 75, "", 0},  // Binoculars
             {"Rangefinder", "", 500, 250, "", 2},  // Rangefinder
             {"NVGoggles_OPFOR"  , "", 1200, 600, "", 1}  // NV Goggles (Black)
         };
@@ -297,13 +311,8 @@ class WeaponShops
         side = "medic";
         licence = "";
         level = 0;
+        lists[] = { "kit" };  // shared: WeaponLists
         items[] = {
-            {"ItemMap"        , "", 50, 25, "", 0},  // Map
-            {"ItemCompass"    , "", 50, 25, "", 0},  // Compass
-            {"ItemWatch"      , "", 50, 25, "", 0},  // Watch
-            {"ItemRadio"      , "", 100, 50, "", 0},  // Radio
-            {"ItemGPS"        , "", 100, 50, "", 0},  // GPS
-            {"Binocular"      , "", 150, 75, "", 0},  // Binoculars
             {"Chemlight_green", "", 30, 15, "", 0},  // Chemlight (Green)
             {"NVGoggles"      , "", 1200, 600, "", 1}  // NV Goggles (Brown)
         };

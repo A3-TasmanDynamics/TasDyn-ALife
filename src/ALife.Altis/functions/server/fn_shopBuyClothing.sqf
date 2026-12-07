@@ -55,7 +55,7 @@ private _names = [];
 private _problem = "";
 {
     _x params ["_list", "_class"];
-    private _rows = [_shop, _list] call ALife_fnc_clothingRows;
+    private _rows = [_shop, _list] call ALife_fnc_shopRows;
     private _index = _rows findIf { (_x select 0) == _class };
     if (_index < 0) exitWith { _problem = "You can't buy that here."; };
     (_rows select _index) params ["", "_name", "_price", ["_licence", ""], ["_level", 0]];
