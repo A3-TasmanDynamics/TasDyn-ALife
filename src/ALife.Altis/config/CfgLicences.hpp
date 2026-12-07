@@ -23,6 +23,7 @@ class CfgLicences
     class hunting { displayName = "Hunting Licence";  price = 5000;  payment = "bank"; };
     class home    { displayName = "Home Owner";       price = 75000; payment = "bank"; };
     class rebel   { displayName = "Rebel Training"; };
+    class cartel  { displayName = "Cartel Connections"; };  // the Cartel Armoury and garage
     // Processing (CfgResources.hpp): free with the licence, a fee per batch without
     class oil     { displayName = "Oil Processing";     price = 10000; payment = "bank"; };
     class copper  { displayName = "Copper Processing";  price = 8000;  payment = "bank"; };

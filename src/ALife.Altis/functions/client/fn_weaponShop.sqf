@@ -78,7 +78,7 @@ private _fnc_safe = { (_this splitString "<>&") joinString "" };
 // What this player lacks for a shop config or a row's [licence, level] ("" = nothing).
 private _fnc_missing = {
     private _level = _data getOrDefault [(_data getOrDefault ["faction", "civ"]) + "Level", 0];
-    [_this, _data getOrDefault ["licences", []], _level] call ALife_fnc_shopAccess
+    [_this, _data getOrDefault ["licences", []], _level, player getVariable ["alife_gang", ""]] call ALife_fnc_shopAccess
 };
 // A row's class in Arma's config (magazines are CfgMagazines).
 private _fnc_root = { configFile >> (["CfgWeapons", "CfgMagazines"] select ((_this select 0) == "mags")) >> (_this select 1) };

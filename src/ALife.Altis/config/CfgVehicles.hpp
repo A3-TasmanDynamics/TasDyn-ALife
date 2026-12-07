@@ -264,6 +264,7 @@ class CfgGarage
         {
             name = "Cartel Garage";
             side = "civ";
+            licence = "cartel";
             kinds[] = { "land", "air", "ship" };
             npcs[] = { "cartel_garage_1", "cartel_garage_2", "cartel_garage_3", "cartel_garage_4", "cartel_garage_5", "cartel_garage_6" };
             markers[] = {};

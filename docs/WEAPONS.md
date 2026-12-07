@@ -39,13 +39,13 @@ Pistols and a PDW at the Gun Store (`WeaponShops >> gun`, `gun` licence). The hu
 | Zubr .45 ACP | `hgun_Pistol_heavy_02_F` | Pistol | `6Rnd_45ACP_Cylinder` | $4,500 **now** | $2,250 | base game |
 | 4-five .45 ACP | `hgun_Pistol_heavy_01_F` | Pistol | `11Rnd_45ACP_Mag` | $6,000 **now** | $3,000 | base game |
 | PDW2000 9 mm | `hgun_PDW2000_F` | SMG | `30Rnd_9x21_Mag` | $15,000 **now** | $7,500 | base game |
-| Starter Pistol | `hgun_Pistol_Signal_F` | Pistol | `6Rnd_GreenSignal_F` | $500 | $250 | Karts |
-| PM 9 mm | `hgun_Pistol_01_F` | Pistol | `10Rnd_9x21_Mag` | $1,000 | $500 | base game |
-| P07 9 mm (Black) | `hgun_P07_blk_F` | Pistol | `16Rnd_9x21_Mag` | $1,500 | $750 | base game |
-| P07 9 mm (Khaki) | `hgun_P07_khk_F` | Pistol | `16Rnd_9x21_Mag` | $1,500 | $750 | base game |
-| 4-five .45 ACP (Green) | `hgun_Pistol_heavy_01_green_F` | Pistol | `11Rnd_45ACP_Mag` | $6,000 | $3,000 | base game |
-| Kozlice 12G | `sgun_HunterShotgun_01_F` | Shotgun | `2Rnd_12Gauge_Pellets` | $8,000, hunting | $4,000 | Contact |
-| Mk14 7.62 mm (Classic) | `srifle_DMR_06_hunter_F` | Marksman / sniper | `10Rnd_Mk14_762x51_Mag` | $12,000, hunting | $6,000 | Contact |
+| Starter Pistol | `hgun_Pistol_Signal_F` | Pistol | `6Rnd_GreenSignal_F` | $500 **now** | $250 | Karts |
+| PM 9 mm | `hgun_Pistol_01_F` | Pistol | `10Rnd_9x21_Mag` | $1,000 **now** | $500 | base game |
+| P07 9 mm (Black) | `hgun_P07_blk_F` | Pistol | `16Rnd_9x21_Mag` | $1,500 **now** | $750 | base game |
+| P07 9 mm (Khaki) | `hgun_P07_khk_F` | Pistol | `16Rnd_9x21_Mag` | $1,500 **now** | $750 | base game |
+| 4-five .45 ACP (Green) | `hgun_Pistol_heavy_01_green_F` | Pistol | `11Rnd_45ACP_Mag` | $6,000 **now** | $3,000 | base game |
+| Kozlice 12G | `sgun_HunterShotgun_01_F` | Shotgun | `2Rnd_12Gauge_Pellets` | $8,000 **now**, hunting | $4,000 | Contact |
+| Mk14 7.62 mm (Classic) | `srifle_DMR_06_hunter_F` | Marksman / sniper | `10Rnd_Mk14_762x51_Mag` | $12,000 **now**, hunting | $6,000 | Contact |
 
 ### Magazines
 
@@ -56,10 +56,10 @@ Pistols and a PDW at the Gun Store (`WeaponShops >> gun`, `gun` licence). The hu
 | .45 ACP 6Rnd Cylinder | `6Rnd_45ACP_Cylinder` | 6 | $50 **now** | $25 |
 | .45 ACP 11Rnd Mag | `11Rnd_45ACP_Mag` | 11 | $60 **now** | $30 |
 | 9 mm 30Rnd Mag | `30Rnd_9x21_Mag` | 30 | $75 **now** | $37 |
-| 6Rnd Signal Cylinder (Green) | `6Rnd_GreenSignal_F` | 6 | $30 | $15 |
-| 9 mm 10Rnd Mag | `10Rnd_9x21_Mag` | 10 | $15 | $7 |
-| 12 Gauge 2Rnd Pellets | `2Rnd_12Gauge_Pellets` | 2 | $50 | $25 |
-| 7.62 mm 10rnd Mk14 Mag | `10Rnd_Mk14_762x51_Mag` | 10 | $250 | $125 |
+| 6Rnd Signal Cylinder (Green) | `6Rnd_GreenSignal_F` | 6 | $30 **now** | $15 |
+| 9 mm 10Rnd Mag | `10Rnd_9x21_Mag` | 10 | $15 **now** | $7 |
+| 12 Gauge 2Rnd Pellets | `2Rnd_12Gauge_Pellets` | 2 | $50 **now** | $25 |
+| 7.62 mm 10rnd Mk14 Mag | `10Rnd_Mk14_762x51_Mag` | 10 | $250 **now** | $125 |
 
 ### Attachments
 
@@ -69,10 +69,10 @@ Pistols and a PDW at the Gun Store (`WeaponShops >> gun`, `gun` licence). The hu
 | MRD | `optic_MRD` | optic | $1,000 **now** | $500 |
 | ACO SMG (Green) | `optic_ACO_grn_smg` | optic | $1,500 **now** | $750 |
 | Pistol Flashlight | `acc_flashlight_pistol` | rail | $500 **now** | $250 |
-| MRD (Black) | `optic_MRD_black` | optic | $1,000 | $500 |
-| ACO SMG (Red) | `optic_Aco_smg` | optic | $1,500 | $750 |
-| Mk17 Holosight SMG | `optic_Holosight_smg` | optic | $1,500 | $750 |
-| Flashlight | `acc_flashlight_smg_01` | rail | $1,500 | $750 |
+| MRD (Black) | `optic_MRD_black` | optic | $1,000 **now** | $500 |
+| ACO SMG (Red) | `optic_Aco_smg` | optic | $1,500 **now** | $750 |
+| Mk17 Holosight SMG | `optic_Holosight_smg` | optic | $1,500 **now** | $750 |
+| Flashlight | `acc_flashlight_smg_01` | rail | $1,500 **now** | $750 |
 
 Paste into `WeaponShops >> gun`:
 
@@ -115,345 +115,261 @@ accs[] = {
 };
 ```
 
-## Rebel
+## Rebel, Cartel and Gangs
 
-The guerilla arsenal: AKs, TRGs, Mk20s, Katibas, older marksman rifles and light machine guns. The Rebel Armoury (`WeaponShops >> rebel`, `rebel` licence).
+One list for all three: the Rebel Armoury (`WeaponShops >> rebel`, `rebel` licence), the Cartel Armoury (`WeaponShops >> cartel`, `cartel` licence) and the Gang Armoury at gang hideouts (`WeaponShops >> gang`, anyone in a gang). `cartel` and `gang` inherit their stock from `rebel`, so this one block stocks all three. Guerilla guns (AKs, TRGs, Mk20s, Katibas), modern hardware (AK-12s, Promets, CAR-95s, Type 115s), street guns (pistols, SMGs, the sawed-off), marksman rifles, machine guns and the two anti-materiel rifles.
 
 ### Weapons
 
 | Weapon | Class | Type | Magazine | Buy | Sell | DLC |
 |---|---|---|---|---|---|---|
+| PM 9 mm | `hgun_Pistol_01_F` | Pistol | `10Rnd_9x21_Mag` | $1,000 **now** | $500 | base game |
+| Rook-40 9 mm | `hgun_Rook40_F` | Pistol | `16Rnd_9x21_Mag` | $2,000 **now** | $1,000 | base game |
+| ACP-C2 .45 ACP | `hgun_ACPC2_F` | Pistol | `9Rnd_45ACP_Mag` | $3,500 **now** | $1,750 | base game |
+| Zubr .45 ACP | `hgun_Pistol_heavy_02_F` | Pistol | `6Rnd_45ACP_Cylinder` | $4,500 **now** | $2,250 | base game |
+| Kozlice 12G (Sawed-Off) | `sgun_HunterShotgun_01_sawedoff_F` | Shotgun | `2Rnd_12Gauge_Pellets` | $6,000 **now** | $3,000 | Contact |
+| Protector 9 mm | `SMG_05_F` | SMG | `30Rnd_9x21_Mag_SMG_02` | $12,000 **now** | $6,000 | base game |
+| Sting 9 mm | `SMG_02_F` | SMG | `30Rnd_9x21_Mag_SMG_02` | $15,000 **now** | $7,500 | base game |
+| PDW2000 9 mm | `hgun_PDW2000_F` | SMG | `30Rnd_9x21_Mag` | $15,000 **now** | $7,500 | base game |
+| Vermin SMG .45 ACP | `SMG_01_F` | SMG | `30Rnd_45ACP_Mag_SMG_01` | $18,000 **now** | $9,000 | base game |
+| SDAR 5.56 mm | `arifle_SDAR_F` | Rifle | `20Rnd_556x45_UW_mag` | $20,000 **now** | $10,000 | base game |
+| ADR-97C 5.7 mm (Black) | `SMG_03C_black` | SMG | `50Rnd_570x28_SMG_03` | $20,000 **now** | $10,000 | ADR-97 pack (free) |
+| ADR-97 5.7 mm (Black) | `SMG_03_black` | SMG | `50Rnd_570x28_SMG_03` | $20,000 **now** | $10,000 | ADR-97 pack (free) |
 | AKS-74U 5.45 mm | `arifle_AKS_F` | Rifle | `30Rnd_545x39_Mag_F` | $22,000 **now** | $11,000 | base game |
 | TRG-20 5.56 mm | `arifle_TRG20_F` | Rifle | `30Rnd_556x45_Stanag` | $25,000 **now** | $12,500 | base game |
+| Mk20C 5.56 mm (Camo) | `arifle_Mk20C_F` | Rifle | `30Rnd_556x45_Stanag` | $27,500 **now** | $13,750 | base game |
+| Mk20C 5.56 mm | `arifle_Mk20C_plain_F` | Rifle | `30Rnd_556x45_Stanag` | $27,500 **now** | $13,750 | base game |
 | TRG-21 5.56 mm | `arifle_TRG21_F` | Rifle | `30Rnd_556x45_Stanag` | $30,000 **now** | $15,000 | base game |
 | Mk20 5.56 mm (Camo) | `arifle_Mk20_F` | Rifle | `30Rnd_556x45_Stanag` | $30,000 **now** | $15,000 | base game |
+| Katiba Carbine 6.5 mm | `arifle_Katiba_C_F` | Rifle | `30Rnd_65x39_caseless_green` | $32,500 **now** | $16,250 | base game |
 | Katiba 6.5 mm | `arifle_Katiba_F` | Rifle | `30Rnd_65x39_caseless_green` | $35,000 **now** | $17,500 | base game |
 | AKM 7.62 mm | `arifle_AKM_F` | Rifle | `30Rnd_762x39_Mag_F` | $40,000 **now** | $20,000 | base game |
+| TRG-21 EGLM 5.56 mm | `arifle_TRG21_GL_F` | Rifle | `30Rnd_556x45_Stanag` | $40,000 **now** | $20,000 | base game |
+| Mk20 EGLM 5.56 mm (Camo) | `arifle_Mk20_GL_F` | Rifle | `30Rnd_556x45_Stanag` | $40,000 **now** | $20,000 | base game |
+| AKU-12 7.62 mm | `arifle_AK12U_F` | Rifle | `30Rnd_762x39_AK12_Mag_F` | $40,000 **now** | $20,000 | Contact |
+| CAR-95 5.8 mm (Hex) | `arifle_CTAR_hex_F` | Rifle | `30Rnd_580x42_Mag_F` | $40,000 **now** | $20,000 | base game |
+| Katiba GL 6.5 mm | `arifle_Katiba_GL_F` | Rifle | `30Rnd_65x39_caseless_green` | $45,000 **now** | $22,500 | base game |
+| AK-12 7.62 mm | `arifle_AK12_F` | Rifle | `30Rnd_762x39_AK12_Mag_F` | $45,000 **now** | $22,500 | base game |
+| Promet 6.5 mm (Black) | `arifle_MSBS65_black_F` | Rifle | `30Rnd_65x39_caseless_msbs_mag` | $45,000 **now** | $22,500 | Contact |
 | Rahim 7.62 mm | `srifle_DMR_01_F` | Marksman / sniper | `10Rnd_762x54_Mag` | $50,000 **now** | $25,000 | base game |
+| Promet MR 6.5 mm (Black) | `arifle_MSBS65_Mark_black_F` | Rifle | `30Rnd_65x39_caseless_msbs_mag` | $50,000 **now** | $25,000 | Contact |
+| CAR-95 GL 5.8 mm (Hex) | `arifle_CTAR_GL_hex_F` | Rifle | `30Rnd_580x42_Mag_F` | $50,000 **now** | $25,000 | base game |
+| AK-12 GL 7.62 mm | `arifle_AK12_GL_F` | Rifle | `30Rnd_762x39_AK12_Mag_F` | $55,000 **now** | $27,500 | base game |
+| Promet GL 6.5 mm (Black) | `arifle_MSBS65_GL_black_F` | Rifle | `30Rnd_65x39_caseless_msbs_mag` | $55,000 **now** | $27,500 | Contact |
+| CAR-95-1 5.8mm (Hex) | `arifle_CTARS_hex_F` | Machine gun | `100Rnd_580x42_hex_Mag_F` | $55,000 **now** | $27,500 | base game |
+| CMR-76 6.5 mm (Hex) | `srifle_DMR_07_hex_F` | Marksman / sniper | `20Rnd_650x39_Cased_Mag_F` | $55,000 **now** | $27,500 | Apex |
 | Mk18 ABR 7.62 mm | `srifle_EBR_F` | Marksman / sniper | `20Rnd_762x51_Mag` | $60,000 **now** | $30,000 | base game |
-| PM 9 mm | `hgun_Pistol_01_F` | Pistol | `10Rnd_9x21_Mag` | $1,000 | $500 | base game |
-| Rook-40 9 mm | `hgun_Rook40_F` | Pistol | `16Rnd_9x21_Mag` | $2,000 | $1,000 | base game |
-| Vermin SMG .45 ACP | `SMG_01_F` | SMG | `30Rnd_45ACP_Mag_SMG_01` | $18,000 | $9,000 | base game |
-| TRG-21 EGLM 5.56 mm | `arifle_TRG21_GL_F` | Rifle | `30Rnd_556x45_Stanag` | $40,000 | $20,000 | base game |
-| Mk20C 5.56 mm (Camo) | `arifle_Mk20C_F` | Rifle | `30Rnd_556x45_Stanag` | $27,500 | $13,750 | base game |
-| Mk20 EGLM 5.56 mm (Camo) | `arifle_Mk20_GL_F` | Rifle | `30Rnd_556x45_Stanag` | $40,000 | $20,000 | base game |
-| Katiba Carbine 6.5 mm | `arifle_Katiba_C_F` | Rifle | `30Rnd_65x39_caseless_green` | $32,500 | $16,250 | base game |
-| Katiba GL 6.5 mm | `arifle_Katiba_GL_F` | Rifle | `30Rnd_65x39_caseless_green` | $45,000 | $22,500 | base game |
-| SDAR 5.56 mm | `arifle_SDAR_F` | Rifle | `20Rnd_556x45_UW_mag` | $20,000 | $10,000 | base game |
-| Mk14 7.62 mm (Olive) | `srifle_DMR_06_olive_F` | Marksman / sniper | `20Rnd_762x51_Mag` | $65,000 | $32,500 | Marksmen |
-| Mk14 7.62 mm (Camo) | `srifle_DMR_06_camo_F` | Marksman / sniper | `20Rnd_762x51_Mag` | $65,000 | $32,500 | Marksmen |
-| LIM-85 5.56 mm | `LMG_03_F` | Machine gun | `200Rnd_556x45_Box_F` | $60,000 | $30,000 | base game |
-| Zafir 7.62 mm | `LMG_Zafir_F` | Machine gun | `150Rnd_762x54_Box` | $85,000 | $42,500 | base game |
+| LIM-85 5.56 mm | `LMG_03_F` | Machine gun | `200Rnd_556x45_Box_F` | $60,000 **now** | $30,000 | base game |
+| RPK-12 7.62 mm | `arifle_RPK12_F` | Machine gun | `75rnd_762x39_AK12_Mag_F` | $60,000 **now** | $30,000 | Contact |
+| Type 115 6.5 mm (Hex) | `arifle_ARX_hex_F` | Rifle | `30Rnd_65x39_caseless_green` | $60,000 **now** | $30,000 | base game |
+| Mk14 7.62 mm (Olive) | `srifle_DMR_06_olive_F` | Marksman / sniper | `20Rnd_762x51_Mag` | $65,000 **now** | $32,500 | Marksmen |
+| Mk14 7.62 mm (Camo) | `srifle_DMR_06_camo_F` | Marksman / sniper | `20Rnd_762x51_Mag` | $65,000 **now** | $32,500 | Marksmen |
+| Zafir 7.62 mm | `LMG_Zafir_F` | Machine gun | `150Rnd_762x54_Box` | $85,000 **now** | $42,500 | base game |
+| ASP-1 Kir 12.7 mm (Tan) | `srifle_DMR_04_Tan_F` | Marksman / sniper | `10Rnd_127x54_Mag` | $85,000 **now** | $42,500 | Marksmen |
+| Cyrus 9.3 mm (Hex) | `srifle_DMR_05_hex_F` | Marksman / sniper | `10Rnd_93x64_DMR_05_Mag` | $100,000 **now** | $50,000 | Marksmen |
+| Navid 9.3 mm (Hex) | `MMG_01_hex_F` | Machine gun | `150Rnd_93x64_Mag` | $120,000 **now** | $60,000 | Marksmen |
+| M320 LRR .408 (Camo) | `srifle_LRR_camo_F` | Marksman / sniper | `7Rnd_408_Mag` | $200,000 **now** | $100,000 | base game |
+| GM6 Lynx 12.7 mm (Camo) | `srifle_GM6_camo_F` | Marksman / sniper | `5Rnd_127x108_Mag` | $250,000 **now** | $125,000 | base game |
 
 ### Magazines
 
 | Magazine | Class | Rounds | Buy | Sell |
 |---|---|---|---|---|
-| 5.45 mm 30Rnd Reload Tracer (Yellow) Mag | `30Rnd_545x39_Mag_F` | 30 | $150 **now** | $75 |
+| 9 mm 10Rnd Mag | `10Rnd_9x21_Mag` | 10 | $15 **now** | $7 |
+| 9 mm 16Rnd Mag | `16Rnd_9x21_Mag` | 16 | $25 **now** | $12 |
+| .45 ACP 6Rnd Cylinder | `6Rnd_45ACP_Cylinder` | 6 | $30 **now** | $15 |
+| .45 ACP 9Rnd Mag | `9Rnd_45ACP_Mag` | 9 | $45 **now** | $22 |
+| 9 mm 30Rnd Mag | `30Rnd_9x21_Mag_SMG_02` | 30 | $45 **now** | $22 |
+| 9 mm 30Rnd Mag | `30Rnd_9x21_Mag` | 30 | $45 **now** | $22 |
+| 12 Gauge 2Rnd Pellets | `2Rnd_12Gauge_Pellets` | 2 | $50 **now** | $25 |
+| 5.56 mm 20Rnd Dual Purpose Mag | `20Rnd_556x45_UW_mag` | 20 | $100 **now** | $50 |
+| 5.7 mm 50Rnd ADR-97 Mag | `50Rnd_570x28_SMG_03` | 50 | $100 **now** | $50 |
 | 5.56 mm 30rnd Reload Tracer (Yellow) Mag | `30Rnd_556x45_Stanag` | 30 | $125 **now** | $62 |
+| 5.45 mm 30Rnd Reload Tracer (Yellow) Mag | `30Rnd_545x39_Mag_F` | 30 | $150 **now** | $75 |
+| .45 ACP 30Rnd Vermin Mag | `30Rnd_45ACP_Mag_SMG_01` | 30 | $150 **now** | $75 |
+| 5.8 mm 30Rnd Mag | `30Rnd_580x42_Mag_F` | 30 | $150 **now** | $75 |
+| 5.8 mm 100Rnd Hex Mag | `100Rnd_580x42_hex_Mag_F` | 100 | $200 **now** | $100 |
+| 6.5 mm 20Rnd Mag | `20Rnd_650x39_Cased_Mag_F` | 20 | $200 **now** | $100 |
+| 6.5 mm 30Rnd Promet Mag | `30Rnd_65x39_caseless_msbs_mag` | 30 | $250 **now** | $125 |
 | 6.5 mm 30Rnd Caseless Mag | `30Rnd_65x39_caseless_green` | 30 | $275 **now** | $137 |
 | 7.62 mm 30Rnd AKM Reload Tracer (Yellow) Mag | `30Rnd_762x39_Mag_F` | 30 | $300 **now** | $150 |
+| 5.56 mm 200Rnd Reload Tracer (Yellow) Box | `200Rnd_556x45_Box_F` | 200 | $300 **now** | $150 |
+| 7.62 mm 30rnd AK12 Mag | `30Rnd_762x39_AK12_Mag_F` | 30 | $300 **now** | $150 |
+| 7.62 mm 75rnd AK12 Mag | `75rnd_762x39_AK12_Mag_F` | 75 | $300 **now** | $150 |
 | 7.62 mm 10Rnd Mag | `10Rnd_762x54_Mag` | 10 | $500 **now** | $250 |
 | 7.62 mm 20Rnd Mag | `20Rnd_762x51_Mag` | 20 | $500 **now** | $250 |
-| 9 mm 10Rnd Mag | `10Rnd_9x21_Mag` | 10 | $15 | $7 |
-| 9 mm 16Rnd Mag | `16Rnd_9x21_Mag` | 16 | $25 | $12 |
-| .45 ACP 30Rnd Vermin Mag | `30Rnd_45ACP_Mag_SMG_01` | 30 | $150 | $75 |
-| 5.56 mm 20Rnd Dual Purpose Mag | `20Rnd_556x45_UW_mag` | 20 | $100 | $50 |
-| 5.56 mm 200Rnd Reload Tracer (Yellow) Box | `200Rnd_556x45_Box_F` | 200 | $300 | $150 |
-| 7.62 mm 150Rnd Box | `150Rnd_762x54_Box` | 150 | $3,000 | $1,500 |
+| 9.3 mm 10Rnd Mag | `10Rnd_93x64_DMR_05_Mag` | 10 | $600 **now** | $300 |
+| 12.7 mm 10Rnd Mag | `10Rnd_127x54_Mag` | 10 | $700 **now** | $350 |
+| .408 7Rnd LRR Mag | `7Rnd_408_Mag` | 7 | $1,450 **now** | $725 |
+| 12.7 mm 5Rnd Mag | `5Rnd_127x108_Mag` | 5 | $1,500 **now** | $750 |
+| 7.62 mm 150Rnd Box | `150Rnd_762x54_Box` | 150 | $3,000 **now** | $1,500 |
+| 9.3mm 150Rnd Belt | `150Rnd_93x64_Mag` | 150 | $3,600 **now** | $1,800 |
 
 ### Attachments
 
 | Attachment | Class | Kind | Buy | Sell |
 |---|---|---|---|---|
-| ACO (Green) | `optic_ACO_grn` | optic | $3,500 **now** | $1,750 |
-| Mk17 Holosight | `optic_Holosight` | optic | $3,600 **now** | $1,800 |
-| MRCO | `optic_MRCO` | optic | $7,500 **now** | $3,750 |
-| ARCO | `optic_Arco` | optic | $8,000 **now** | $4,000 |
-| RCO | `optic_Hamr` | optic | $8,500 **now** | $4,250 |
+| Pistol Flashlight | `acc_flashlight_pistol` | rail | $500 **now** | $250 |
 | Flashlight | `acc_flashlight` | rail | $1,000 **now** | $500 |
-| ACO (Red) | `optic_Aco` | optic | $3,500 | $1,750 |
-| ERCO (Khaki) | `optic_ERCO_khk_F` | optic | $8,000 | $4,000 |
-| DMS | `optic_DMS` | optic | $12,000 | $6,000 |
-| MOS | `optic_SOS` | optic | $12,000 | $6,000 |
-| Kahlia (Old) | `optic_KHS_old` | optic | $15,000 | $7,500 |
-| IR Laser Pointer | `acc_pointer_IR` | rail | $2,000 | $1,000 |
-| Bipod (Olive) [AAF] | `bipod_03_F_oli` | bipod | $1,500 | $750 |
-| Sound Suppressor (5.56 mm) | `muzzle_snds_M` | muzzle | $15,000 | $7,500 |
-| Sound Suppressor (6.5 mm) | `muzzle_snds_H` | muzzle | $15,000 | $7,500 |
-| Sound Suppressor (7.62 mm) | `muzzle_snds_B` | muzzle | $15,000 | $7,500 |
+| MRD (Black) | `optic_MRD_black` | optic | $1,000 **now** | $500 |
+| Yorris J2 | `optic_Yorris` | optic | $1,000 **now** | $500 |
+| Bipod (Olive) [AAF] | `bipod_03_F_oli` | bipod | $1,500 **now** | $750 |
+| Bipod (Lush) [Spetsnaz] | `bipod_02_F_lush` | bipod | $1,500 **now** | $750 |
+| Bipod (Sand) [NATO] | `bipod_01_F_snd` | bipod | $1,500 **now** | $750 |
+| Bipod (Hex) [CSAT] | `bipod_02_F_hex` | bipod | $1,500 **now** | $750 |
+| ACO SMG (Red) | `optic_Aco_smg` | optic | $1,500 **now** | $750 |
+| Mk17 Holosight SMG (Black) | `optic_Holosight_smg_blk_F` | optic | $1,500 **now** | $750 |
+| Flashlight | `acc_flashlight_smg_01` | rail | $1,500 **now** | $750 |
+| IR Laser Pointer | `acc_pointer_IR` | rail | $2,000 **now** | $1,000 |
+| ACO (Green) | `optic_ACO_grn` | optic | $3,500 **now** | $1,750 |
+| ACO (Red) | `optic_Aco` | optic | $3,500 **now** | $1,750 |
+| Mk17 Holosight | `optic_Holosight` | optic | $3,600 **now** | $1,800 |
+| Sound Suppressor (9 mm) | `muzzle_snds_L` | muzzle | $5,000 **now** | $2,500 |
+| Sound Suppressor (.45 ACP) | `muzzle_snds_acp` | muzzle | $5,000 **now** | $2,500 |
+| MRCO | `optic_MRCO` | optic | $7,500 **now** | $3,750 |
+| Sound Suppressor (5.7 mm) | `muzzle_snds_570` | muzzle | $7,500 **now** | $3,750 |
+| ARCO | `optic_Arco` | optic | $8,000 **now** | $4,000 |
+| ERCO (Khaki) | `optic_ERCO_khk_F` | optic | $8,000 **now** | $4,000 |
+| ARCO AK (Black) | `optic_Arco_AK_blk_F` | optic | $8,000 **now** | $4,000 |
+| ARCO (Green Hex) | `optic_Arco_ghex_F` | optic | $8,000 **now** | $4,000 |
+| Promet Modular Sight (Black) | `optic_ico_01_black_f` | optic | $8,000 **now** | $4,000 |
+| RCO | `optic_Hamr` | optic | $8,500 **now** | $4,250 |
+| DMS | `optic_DMS` | optic | $12,000 **now** | $6,000 |
+| MOS | `optic_SOS` | optic | $12,000 **now** | $6,000 |
+| DMS (Green Hex) | `optic_DMS_ghex_F` | optic | $12,000 **now** | $6,000 |
+| Kahlia (Old) | `optic_KHS_old` | optic | $15,000 **now** | $7,500 |
+| Kahlia (Hex) | `optic_KHS_hex` | optic | $15,000 **now** | $7,500 |
+| Stealth Sound Suppressor (5.8 mm, Hex) | `muzzle_snds_58_hex_F` | muzzle | $15,000 **now** | $7,500 |
+| Stealth Sound Suppressor (6.5 mm, Hex) | `muzzle_snds_65_TI_hex_F` | muzzle | $15,000 **now** | $7,500 |
+| Sound Suppressor (7.62 mm) | `muzzle_snds_B` | muzzle | $15,000 **now** | $7,500 |
+| Sound Suppressor (9.3mm, Tan) | `muzzle_snds_93mmg_tan` | muzzle | $15,000 **now** | $7,500 |
+| Sound Suppressor (.338, Sand) | `muzzle_snds_338_sand` | muzzle | $15,000 **now** | $7,500 |
+| LRPS (Green Hex) | `optic_LRPS_ghex_F` | optic | $20,000 **now** | $10,000 |
+| NVS | `optic_NVS` | optic | $30,000 **now** | $15,000 |
+| Nightstalker | `optic_Nightstalker` | optic | $40,000 **now** | $20,000 |
 
 Paste into `WeaponShops >> rebel`:
 
 ```cpp
 items[] = {
-    {"arifle_AKS_F"         , "", 22000, 11000, "", 0},  // AKS-74U 5.45 mm -- DLC: Apex
-    {"arifle_TRG20_F"       , "", 25000, 12500, "", 0},  // TRG-20 5.56 mm
-    {"arifle_TRG21_F"       , "", 30000, 15000, "", 0},  // TRG-21 5.56 mm
-    {"arifle_Mk20_F"        , "", 30000, 15000, "", 0},  // Mk20 5.56 mm (Camo)
-    {"arifle_Katiba_F"      , "", 35000, 17500, "", 0},  // Katiba 6.5 mm
-    {"arifle_AKM_F"         , "", 40000, 20000, "", 0},  // AKM 7.62 mm -- DLC: Apex
-    {"srifle_DMR_01_F"      , "", 50000, 25000, "", 0},  // Rahim 7.62 mm -- Rahim
-    {"srifle_EBR_F"         , "", 60000, 30000, "", 0},  // Mk18 ABR 7.62 mm -- Mk18 ABR
-    {"hgun_Pistol_01_F"     , "", 1000, 500, "", 0},  // PM 9 mm
-    {"hgun_Rook40_F"        , "", 2000, 1000, "", 0},  // Rook-40 9 mm
-    {"SMG_01_F"             , "", 18000, 9000, "", 0},  // Vermin SMG .45 ACP
-    {"arifle_TRG21_GL_F"    , "", 40000, 20000, "", 0},  // TRG-21 EGLM 5.56 mm
-    {"arifle_Mk20C_F"       , "", 27500, 13750, "", 0},  // Mk20C 5.56 mm (Camo)
-    {"arifle_Mk20_GL_F"     , "", 40000, 20000, "", 0},  // Mk20 EGLM 5.56 mm (Camo)
-    {"arifle_Katiba_C_F"    , "", 32500, 16250, "", 0},  // Katiba Carbine 6.5 mm
-    {"arifle_Katiba_GL_F"   , "", 45000, 22500, "", 0},  // Katiba GL 6.5 mm
-    {"arifle_SDAR_F"        , "", 20000, 10000, "", 0},  // SDAR 5.56 mm
-    {"srifle_DMR_06_olive_F", "", 65000, 32500, "", 0},  // Mk14 7.62 mm (Olive) -- DLC: Marksmen
-    {"srifle_DMR_06_camo_F" , "", 65000, 32500, "", 0},  // Mk14 7.62 mm (Camo) -- DLC: Marksmen
-    {"LMG_03_F"             , "", 60000, 30000, "", 0},  // LIM-85 5.56 mm
-    {"LMG_Zafir_F"          , "", 85000, 42500, "", 0}  // Zafir 7.62 mm
-};
-mags[] = {
-    {"30Rnd_545x39_Mag_F"        , "", 150, 75, "", 0},  // 5.45 mm 30Rnd Reload Tracer (Yellow) Mag
-    {"30Rnd_556x45_Stanag"       , "", 125, 62, "", 0},  // 5.56 mm 30rnd Reload Tracer (Yellow) Mag
-    {"30Rnd_65x39_caseless_green", "", 275, 137, "", 0},  // 6.5 mm 30Rnd Caseless Mag
-    {"30Rnd_762x39_Mag_F"        , "", 300, 150, "", 0},  // 7.62 mm 30Rnd AKM Reload Tracer (Yellow) Mag
-    {"10Rnd_762x54_Mag"          , "", 500, 250, "", 0},  // 7.62 mm 10Rnd Mag
-    {"20Rnd_762x51_Mag"          , "", 500, 250, "", 0},  // 7.62 mm 20Rnd Mag
-    {"10Rnd_9x21_Mag"            , "", 15, 7, "", 0},  // 9 mm 10Rnd Mag
-    {"16Rnd_9x21_Mag"            , "", 25, 12, "", 0},  // 9 mm 16Rnd Mag
-    {"30Rnd_45ACP_Mag_SMG_01"    , "", 150, 75, "", 0},  // .45 ACP 30Rnd Vermin Mag
-    {"20Rnd_556x45_UW_mag"       , "", 100, 50, "", 0},  // 5.56 mm 20Rnd Dual Purpose Mag
-    {"200Rnd_556x45_Box_F"       , "", 300, 150, "", 0},  // 5.56 mm 200Rnd Reload Tracer (Yellow) Box
-    {"150Rnd_762x54_Box"         , "", 3000, 1500, "", 0}  // 7.62 mm 150Rnd Box
-};
-accs[] = {
-    {"optic_ACO_grn"   , "", 3500, 1750, "", 0},  // ACO (Green)
-    {"optic_Holosight" , "", 3600, 1800, "", 0},  // Mk17 Holosight
-    {"optic_MRCO"      , "", 7500, 3750, "", 0},  // MRCO
-    {"optic_Arco"      , "", 8000, 4000, "", 0},  // ARCO
-    {"optic_Hamr"      , "", 8500, 4250, "", 0},  // RCO
-    {"acc_flashlight"  , "", 1000, 500, "", 0},  // Flashlight
-    {"optic_Aco"       , "", 3500, 1750, "", 0},  // ACO (Red)
-    {"optic_ERCO_khk_F", "", 8000, 4000, "", 0},  // ERCO (Khaki)
-    {"optic_DMS"       , "", 12000, 6000, "", 0},  // DMS
-    {"optic_SOS"       , "", 12000, 6000, "", 0},  // MOS
-    {"optic_KHS_old"   , "", 15000, 7500, "", 0},  // Kahlia (Old)
-    {"acc_pointer_IR"  , "", 2000, 1000, "", 0},  // IR Laser Pointer
-    {"bipod_03_F_oli"  , "", 1500, 750, "", 0},  // Bipod (Olive) [AAF]
-    {"muzzle_snds_M"   , "", 15000, 7500, "", 0},  // Sound Suppressor (5.56 mm)
-    {"muzzle_snds_H"   , "", 15000, 7500, "", 0},  // Sound Suppressor (6.5 mm)
-    {"muzzle_snds_B"   , "", 15000, 7500, "", 0}  // Sound Suppressor (7.62 mm)
-};
-```
-
-## Cartel
-
-Modern hardware: AK-12s, Promets, CAR-95s, Type 115s, the heavy marksman rifles, the Navid and the two anti-materiel rifles. Priced 1.25x. No cartel armoury yet: add `WeaponShops >> cartel` and a CfgShops entry.
-
-### Weapons
-
-| Weapon | Class | Type | Magazine | Buy | Sell | DLC |
-|---|---|---|---|---|---|---|
-| AKU-12 7.62 mm | `arifle_AK12U_F` | Rifle | `30Rnd_762x39_AK12_Mag_F` | $50,000 | $25,000 | Contact |
-| AK-12 7.62 mm | `arifle_AK12_F` | Rifle | `30Rnd_762x39_AK12_Mag_F` | $56,000 | $28,000 | base game |
-| AK-12 GL 7.62 mm | `arifle_AK12_GL_F` | Rifle | `30Rnd_762x39_AK12_Mag_F` | $69,000 | $34,500 | base game |
-| RPK-12 7.62 mm | `arifle_RPK12_F` | Machine gun | `75rnd_762x39_AK12_Mag_F` | $75,000 | $37,500 | Contact |
-| Promet 6.5 mm (Black) | `arifle_MSBS65_black_F` | Rifle | `30Rnd_65x39_caseless_msbs_mag` | $56,000 | $28,000 | Contact |
-| Promet MR 6.5 mm (Black) | `arifle_MSBS65_Mark_black_F` | Rifle | `30Rnd_65x39_caseless_msbs_mag` | $62,500 | $31,250 | Contact |
-| Promet GL 6.5 mm (Black) | `arifle_MSBS65_GL_black_F` | Rifle | `30Rnd_65x39_caseless_msbs_mag` | $69,000 | $34,500 | Contact |
-| CAR-95 5.8 mm (Hex) | `arifle_CTAR_hex_F` | Rifle | `30Rnd_580x42_Mag_F` | $50,000 | $25,000 | base game |
-| CAR-95 GL 5.8 mm (Hex) | `arifle_CTAR_GL_hex_F` | Rifle | `30Rnd_580x42_Mag_F` | $62,500 | $31,250 | base game |
-| CAR-95-1 5.8mm (Hex) | `arifle_CTARS_hex_F` | Machine gun | `100Rnd_580x42_hex_Mag_F` | $69,000 | $34,500 | base game |
-| Type 115 6.5 mm (Hex) | `arifle_ARX_hex_F` | Rifle | `30Rnd_65x39_caseless_green` | $75,000 | $37,500 | base game |
-| CMR-76 6.5 mm (Hex) | `srifle_DMR_07_hex_F` | Marksman / sniper | `20Rnd_650x39_Cased_Mag_F` | $69,000 | $34,500 | Apex |
-| Cyrus 9.3 mm (Hex) | `srifle_DMR_05_hex_F` | Marksman / sniper | `10Rnd_93x64_DMR_05_Mag` | $125,000 | $62,500 | Marksmen |
-| ASP-1 Kir 12.7 mm (Tan) | `srifle_DMR_04_Tan_F` | Marksman / sniper | `10Rnd_127x54_Mag` | $106,000 | $53,000 | Marksmen |
-| Navid 9.3 mm (Hex) | `MMG_01_hex_F` | Machine gun | `150Rnd_93x64_Mag` | $150,000 | $75,000 | Marksmen |
-| M320 LRR .408 (Camo) | `srifle_LRR_camo_F` | Marksman / sniper | `7Rnd_408_Mag` | $250,000 | $125,000 | base game |
-| GM6 Lynx 12.7 mm (Camo) | `srifle_GM6_camo_F` | Marksman / sniper | `5Rnd_127x108_Mag` | $312,500 | $156,250 | base game |
-
-### Magazines
-
-| Magazine | Class | Rounds | Buy | Sell |
-|---|---|---|---|---|
-| 7.62 mm 30rnd AK12 Mag | `30Rnd_762x39_AK12_Mag_F` | 30 | $400 | $200 |
-| 7.62 mm 75rnd AK12 Mag | `75rnd_762x39_AK12_Mag_F` | 75 | $400 | $200 |
-| 6.5 mm 30Rnd Promet Mag | `30Rnd_65x39_caseless_msbs_mag` | 30 | $350 | $175 |
-| 5.8 mm 30Rnd Mag | `30Rnd_580x42_Mag_F` | 30 | $200 | $100 |
-| 5.8 mm 100Rnd Hex Mag | `100Rnd_580x42_hex_Mag_F` | 100 | $250 | $125 |
-| 6.5 mm 30Rnd Caseless Mag | `30Rnd_65x39_caseless_green` | 30 | $350 | $175 |
-| 6.5 mm 20Rnd Mag | `20Rnd_650x39_Cased_Mag_F` | 20 | $250 | $125 |
-| 9.3 mm 10Rnd Mag | `10Rnd_93x64_DMR_05_Mag` | 10 | $750 | $375 |
-| 12.7 mm 10Rnd Mag | `10Rnd_127x54_Mag` | 10 | $900 | $450 |
-| 9.3mm 150Rnd Belt | `150Rnd_93x64_Mag` | 150 | $4,500 | $2,250 |
-| .408 7Rnd LRR Mag | `7Rnd_408_Mag` | 7 | $1,850 | $925 |
-| 12.7 mm 5Rnd Mag | `5Rnd_127x108_Mag` | 5 | $1,900 | $950 |
-
-### Attachments
-
-| Attachment | Class | Kind | Buy | Sell |
-|---|---|---|---|---|
-| ARCO AK (Black) | `optic_Arco_AK_blk_F` | optic | $10,000 | $5,000 |
-| ARCO (Green Hex) | `optic_Arco_ghex_F` | optic | $10,000 | $5,000 |
-| Promet Modular Sight (Black) | `optic_ico_01_black_f` | optic | $10,000 | $5,000 |
-| DMS (Green Hex) | `optic_DMS_ghex_F` | optic | $15,000 | $7,500 |
-| Kahlia (Hex) | `optic_KHS_hex` | optic | $19,000 | $9,500 |
-| LRPS (Green Hex) | `optic_LRPS_ghex_F` | optic | $25,000 | $12,500 |
-| NVS | `optic_NVS` | optic | $37,500 | $18,750 |
-| Nightstalker | `optic_Nightstalker` | optic | $50,000 | $25,000 |
-| IR Laser Pointer | `acc_pointer_IR` | rail | $2,500 | $1,250 |
-| Bipod (Hex) [CSAT] | `bipod_02_F_hex` | bipod | $1,900 | $950 |
-| Stealth Sound Suppressor (5.8 mm, Hex) | `muzzle_snds_58_hex_F` | muzzle | $19,000 | $9,500 |
-| Stealth Sound Suppressor (6.5 mm, Hex) | `muzzle_snds_65_TI_hex_F` | muzzle | $19,000 | $9,500 |
-| Sound Suppressor (7.62 mm) | `muzzle_snds_B` | muzzle | $19,000 | $9,500 |
-| Sound Suppressor (9.3mm, Tan) | `muzzle_snds_93mmg_tan` | muzzle | $19,000 | $9,500 |
-| Sound Suppressor (.338, Sand) | `muzzle_snds_338_sand` | muzzle | $19,000 | $9,500 |
-
-Paste into `WeaponShops >> cartel`:
-
-```cpp
-items[] = {
-    {"arifle_AK12U_F"            , "", 50000, 25000, "", 0},  // AKU-12 7.62 mm -- DLC: Contact
-    {"arifle_AK12_F"             , "", 56000, 28000, "", 0},  // AK-12 7.62 mm
-    {"arifle_AK12_GL_F"          , "", 69000, 34500, "", 0},  // AK-12 GL 7.62 mm
-    {"arifle_RPK12_F"            , "", 75000, 37500, "", 0},  // RPK-12 7.62 mm -- DLC: Contact
-    {"arifle_MSBS65_black_F"     , "", 56000, 28000, "", 0},  // Promet 6.5 mm (Black) -- DLC: Contact
-    {"arifle_MSBS65_Mark_black_F", "", 62500, 31250, "", 0},  // Promet MR 6.5 mm (Black) -- DLC: Contact
-    {"arifle_MSBS65_GL_black_F"  , "", 69000, 34500, "", 0},  // Promet GL 6.5 mm (Black) -- DLC: Contact
-    {"arifle_CTAR_hex_F"         , "", 50000, 25000, "", 0},  // CAR-95 5.8 mm (Hex)
-    {"arifle_CTAR_GL_hex_F"      , "", 62500, 31250, "", 0},  // CAR-95 GL 5.8 mm (Hex)
-    {"arifle_CTARS_hex_F"        , "", 69000, 34500, "", 0},  // CAR-95-1 5.8mm (Hex)
-    {"arifle_ARX_hex_F"          , "", 75000, 37500, "", 0},  // Type 115 6.5 mm (Hex)
-    {"srifle_DMR_07_hex_F"       , "", 69000, 34500, "", 0},  // CMR-76 6.5 mm (Hex) -- DLC: Apex
-    {"srifle_DMR_05_hex_F"       , "", 125000, 62500, "", 0},  // Cyrus 9.3 mm (Hex) -- DLC: Marksmen
-    {"srifle_DMR_04_Tan_F"       , "", 106000, 53000, "", 0},  // ASP-1 Kir 12.7 mm (Tan) -- DLC: Marksmen
-    {"MMG_01_hex_F"              , "", 150000, 75000, "", 0},  // Navid 9.3 mm (Hex) -- DLC: Marksmen
-    {"srifle_LRR_camo_F"         , "", 250000, 125000, "", 0},  // M320 LRR .408 (Camo)
-    {"srifle_GM6_camo_F"         , "", 312500, 156250, "", 0}  // GM6 Lynx 12.7 mm (Camo)
-};
-mags[] = {
-    {"30Rnd_762x39_AK12_Mag_F"      , "", 400, 200, "", 0},  // 7.62 mm 30rnd AK12 Mag
-    {"75rnd_762x39_AK12_Mag_F"      , "", 400, 200, "", 0},  // 7.62 mm 75rnd AK12 Mag
-    {"30Rnd_65x39_caseless_msbs_mag", "", 350, 175, "", 0},  // 6.5 mm 30Rnd Promet Mag
-    {"30Rnd_580x42_Mag_F"           , "", 200, 100, "", 0},  // 5.8 mm 30Rnd Mag
-    {"100Rnd_580x42_hex_Mag_F"      , "", 250, 125, "", 0},  // 5.8 mm 100Rnd Hex Mag
-    {"30Rnd_65x39_caseless_green"   , "", 350, 175, "", 0},  // 6.5 mm 30Rnd Caseless Mag
-    {"20Rnd_650x39_Cased_Mag_F"     , "", 250, 125, "", 0},  // 6.5 mm 20Rnd Mag
-    {"10Rnd_93x64_DMR_05_Mag"       , "", 750, 375, "", 0},  // 9.3 mm 10Rnd Mag
-    {"10Rnd_127x54_Mag"             , "", 900, 450, "", 0},  // 12.7 mm 10Rnd Mag
-    {"150Rnd_93x64_Mag"             , "", 4500, 2250, "", 0},  // 9.3mm 150Rnd Belt
-    {"7Rnd_408_Mag"                 , "", 1850, 925, "", 0},  // .408 7Rnd LRR Mag
-    {"5Rnd_127x108_Mag"             , "", 1900, 950, "", 0}  // 12.7 mm 5Rnd Mag
-};
-accs[] = {
-    {"optic_Arco_AK_blk_F"    , "", 10000, 5000, "", 0},  // ARCO AK (Black)
-    {"optic_Arco_ghex_F"      , "", 10000, 5000, "", 0},  // ARCO (Green Hex)
-    {"optic_ico_01_black_f"   , "", 10000, 5000, "", 0},  // Promet Modular Sight (Black)
-    {"optic_DMS_ghex_F"       , "", 15000, 7500, "", 0},  // DMS (Green Hex)
-    {"optic_KHS_hex"          , "", 19000, 9500, "", 0},  // Kahlia (Hex)
-    {"optic_LRPS_ghex_F"      , "", 25000, 12500, "", 0},  // LRPS (Green Hex)
-    {"optic_NVS"              , "", 37500, 18750, "", 0},  // NVS
-    {"optic_Nightstalker"     , "", 50000, 25000, "", 0},  // Nightstalker
-    {"acc_pointer_IR"         , "", 2500, 1250, "", 0},  // IR Laser Pointer
-    {"bipod_02_F_hex"         , "", 1900, 950, "", 0},  // Bipod (Hex) [CSAT]
-    {"muzzle_snds_58_hex_F"   , "", 19000, 9500, "", 0},  // Stealth Sound Suppressor (5.8 mm, Hex)
-    {"muzzle_snds_65_TI_hex_F", "", 19000, 9500, "", 0},  // Stealth Sound Suppressor (6.5 mm, Hex)
-    {"muzzle_snds_B"          , "", 19000, 9500, "", 0},  // Sound Suppressor (7.62 mm)
-    {"muzzle_snds_93mmg_tan"  , "", 19000, 9500, "", 0},  // Sound Suppressor (9.3mm, Tan)
-    {"muzzle_snds_338_sand"   , "", 19000, 9500, "", 0}  // Sound Suppressor (.338, Sand)
-};
-```
-
-## Gangs
-
-Street guns: pistols, SMGs, the sawed-off shotgun and a couple of compact rifles. No gang armoury yet (a hideout or black-market shop).
-
-### Weapons
-
-| Weapon | Class | Type | Magazine | Buy | Sell | DLC |
-|---|---|---|---|---|---|---|
-| Rook-40 9 mm | `hgun_Rook40_F` | Pistol | `16Rnd_9x21_Mag` | $2,000 | $1,000 | base game |
-| ACP-C2 .45 ACP | `hgun_ACPC2_F` | Pistol | `9Rnd_45ACP_Mag` | $3,500 | $1,750 | base game |
-| Zubr .45 ACP | `hgun_Pistol_heavy_02_F` | Pistol | `6Rnd_45ACP_Cylinder` | $4,500 | $2,250 | base game |
-| PM 9 mm | `hgun_Pistol_01_F` | Pistol | `10Rnd_9x21_Mag` | $1,000 | $500 | base game |
-| Kozlice 12G (Sawed-Off) | `sgun_HunterShotgun_01_sawedoff_F` | Shotgun | `2Rnd_12Gauge_Pellets` | $6,000 | $3,000 | Contact |
-| Protector 9 mm | `SMG_05_F` | SMG | `30Rnd_9x21_Mag_SMG_02` | $12,000 | $6,000 | base game |
-| Sting 9 mm | `SMG_02_F` | SMG | `30Rnd_9x21_Mag_SMG_02` | $15,000 | $7,500 | base game |
-| Vermin SMG .45 ACP | `SMG_01_F` | SMG | `30Rnd_45ACP_Mag_SMG_01` | $18,000 | $9,000 | base game |
-| ADR-97C 5.7 mm (Black) | `SMG_03C_black` | SMG | `50Rnd_570x28_SMG_03` | $20,000 | $10,000 | ADR-97 pack (free) |
-| ADR-97 5.7 mm (Black) | `SMG_03_black` | SMG | `50Rnd_570x28_SMG_03` | $20,000 | $10,000 | ADR-97 pack (free) |
-| PDW2000 9 mm | `hgun_PDW2000_F` | SMG | `30Rnd_9x21_Mag` | $15,000 | $7,500 | base game |
-| AKS-74U 5.45 mm | `arifle_AKS_F` | Rifle | `30Rnd_545x39_Mag_F` | $22,000 | $11,000 | base game |
-| Mk20C 5.56 mm | `arifle_Mk20C_plain_F` | Rifle | `30Rnd_556x45_Stanag` | $27,500 | $13,750 | base game |
-
-### Magazines
-
-| Magazine | Class | Rounds | Buy | Sell |
-|---|---|---|---|---|
-| 9 mm 16Rnd Mag | `16Rnd_9x21_Mag` | 16 | $25 | $12 |
-| .45 ACP 9Rnd Mag | `9Rnd_45ACP_Mag` | 9 | $45 | $22 |
-| .45 ACP 6Rnd Cylinder | `6Rnd_45ACP_Cylinder` | 6 | $30 | $15 |
-| 9 mm 10Rnd Mag | `10Rnd_9x21_Mag` | 10 | $15 | $7 |
-| 12 Gauge 2Rnd Pellets | `2Rnd_12Gauge_Pellets` | 2 | $50 | $25 |
-| 9 mm 30Rnd Mag | `30Rnd_9x21_Mag_SMG_02` | 30 | $45 | $22 |
-| .45 ACP 30Rnd Vermin Mag | `30Rnd_45ACP_Mag_SMG_01` | 30 | $150 | $75 |
-| 5.7 mm 50Rnd ADR-97 Mag | `50Rnd_570x28_SMG_03` | 50 | $100 | $50 |
-| 9 mm 30Rnd Mag | `30Rnd_9x21_Mag` | 30 | $45 | $22 |
-| 5.45 mm 30Rnd Reload Tracer (Yellow) Mag | `30Rnd_545x39_Mag_F` | 30 | $150 | $75 |
-| 5.56 mm 30rnd Reload Tracer (Yellow) Mag | `30Rnd_556x45_Stanag` | 30 | $100 | $50 |
-
-### Attachments
-
-| Attachment | Class | Kind | Buy | Sell |
-|---|---|---|---|---|
-| ACO SMG (Red) | `optic_Aco_smg` | optic | $1,500 | $750 |
-| Mk17 Holosight SMG (Black) | `optic_Holosight_smg_blk_F` | optic | $1,500 | $750 |
-| MRD (Black) | `optic_MRD_black` | optic | $1,000 | $500 |
-| Yorris J2 | `optic_Yorris` | optic | $1,000 | $500 |
-| Pistol Flashlight | `acc_flashlight_pistol` | rail | $500 | $250 |
-| Flashlight | `acc_flashlight_smg_01` | rail | $1,500 | $750 |
-| Sound Suppressor (9 mm) | `muzzle_snds_L` | muzzle | $5,000 | $2,500 |
-| Sound Suppressor (.45 ACP) | `muzzle_snds_acp` | muzzle | $5,000 | $2,500 |
-| Sound Suppressor (5.7 mm) | `muzzle_snds_570` | muzzle | $7,500 | $3,750 |
-
-Paste into `WeaponShops >> gang`:
-
-```cpp
-items[] = {
+    {"hgun_Pistol_01_F"                , "", 1000, 500, "", 0},  // PM 9 mm
     {"hgun_Rook40_F"                   , "", 2000, 1000, "", 0},  // Rook-40 9 mm
     {"hgun_ACPC2_F"                    , "", 3500, 1750, "", 0},  // ACP-C2 .45 ACP
     {"hgun_Pistol_heavy_02_F"          , "", 4500, 2250, "", 0},  // Zubr .45 ACP
-    {"hgun_Pistol_01_F"                , "", 1000, 500, "", 0},  // PM 9 mm
     {"sgun_HunterShotgun_01_sawedoff_F", "", 6000, 3000, "", 0},  // Kozlice 12G (Sawed-Off) -- DLC: Contact
     {"SMG_05_F"                        , "", 12000, 6000, "", 0},  // Protector 9 mm
     {"SMG_02_F"                        , "", 15000, 7500, "", 0},  // Sting 9 mm
+    {"hgun_PDW2000_F"                  , "", 15000, 7500, "", 0},  // PDW2000 9 mm
     {"SMG_01_F"                        , "", 18000, 9000, "", 0},  // Vermin SMG .45 ACP
+    {"arifle_SDAR_F"                   , "", 20000, 10000, "", 0},  // SDAR 5.56 mm
     {"SMG_03C_black"                   , "", 20000, 10000, "", 0},  // ADR-97C 5.7 mm (Black) -- DLC: ADR-97 pack (free)
     {"SMG_03_black"                    , "", 20000, 10000, "", 0},  // ADR-97 5.7 mm (Black) -- DLC: ADR-97 pack (free)
-    {"hgun_PDW2000_F"                  , "", 15000, 7500, "", 0},  // PDW2000 9 mm
-    {"arifle_AKS_F"                    , "", 22000, 11000, "", 0},  // AKS-74U 5.45 mm
-    {"arifle_Mk20C_plain_F"            , "", 27500, 13750, "", 0}  // Mk20C 5.56 mm
+    {"arifle_AKS_F"                    , "", 22000, 11000, "", 0},  // AKS-74U 5.45 mm -- DLC: Apex
+    {"arifle_TRG20_F"                  , "", 25000, 12500, "", 0},  // TRG-20 5.56 mm
+    {"arifle_Mk20C_F"                  , "", 27500, 13750, "", 0},  // Mk20C 5.56 mm (Camo)
+    {"arifle_Mk20C_plain_F"            , "", 27500, 13750, "", 0},  // Mk20C 5.56 mm
+    {"arifle_TRG21_F"                  , "", 30000, 15000, "", 0},  // TRG-21 5.56 mm
+    {"arifle_Mk20_F"                   , "", 30000, 15000, "", 0},  // Mk20 5.56 mm (Camo)
+    {"arifle_Katiba_C_F"               , "", 32500, 16250, "", 0},  // Katiba Carbine 6.5 mm
+    {"arifle_Katiba_F"                 , "", 35000, 17500, "", 0},  // Katiba 6.5 mm
+    {"arifle_AKM_F"                    , "", 40000, 20000, "", 0},  // AKM 7.62 mm -- DLC: Apex
+    {"arifle_TRG21_GL_F"               , "", 40000, 20000, "", 0},  // TRG-21 EGLM 5.56 mm
+    {"arifle_Mk20_GL_F"                , "", 40000, 20000, "", 0},  // Mk20 EGLM 5.56 mm (Camo)
+    {"arifle_AK12U_F"                  , "", 40000, 20000, "", 0},  // AKU-12 7.62 mm -- DLC: Contact
+    {"arifle_CTAR_hex_F"               , "", 40000, 20000, "", 0},  // CAR-95 5.8 mm (Hex)
+    {"arifle_Katiba_GL_F"              , "", 45000, 22500, "", 0},  // Katiba GL 6.5 mm
+    {"arifle_AK12_F"                   , "", 45000, 22500, "", 0},  // AK-12 7.62 mm
+    {"arifle_MSBS65_black_F"           , "", 45000, 22500, "", 0},  // Promet 6.5 mm (Black) -- DLC: Contact
+    {"srifle_DMR_01_F"                 , "", 50000, 25000, "", 0},  // Rahim 7.62 mm -- Rahim
+    {"arifle_MSBS65_Mark_black_F"      , "", 50000, 25000, "", 0},  // Promet MR 6.5 mm (Black) -- DLC: Contact
+    {"arifle_CTAR_GL_hex_F"            , "", 50000, 25000, "", 0},  // CAR-95 GL 5.8 mm (Hex)
+    {"arifle_AK12_GL_F"                , "", 55000, 27500, "", 0},  // AK-12 GL 7.62 mm
+    {"arifle_MSBS65_GL_black_F"        , "", 55000, 27500, "", 0},  // Promet GL 6.5 mm (Black) -- DLC: Contact
+    {"arifle_CTARS_hex_F"              , "", 55000, 27500, "", 0},  // CAR-95-1 5.8mm (Hex)
+    {"srifle_DMR_07_hex_F"             , "", 55000, 27500, "", 0},  // CMR-76 6.5 mm (Hex) -- DLC: Apex
+    {"srifle_EBR_F"                    , "", 60000, 30000, "", 0},  // Mk18 ABR 7.62 mm -- Mk18 ABR
+    {"LMG_03_F"                        , "", 60000, 30000, "", 0},  // LIM-85 5.56 mm
+    {"arifle_RPK12_F"                  , "", 60000, 30000, "", 0},  // RPK-12 7.62 mm -- DLC: Contact
+    {"arifle_ARX_hex_F"                , "", 60000, 30000, "", 0},  // Type 115 6.5 mm (Hex)
+    {"srifle_DMR_06_olive_F"           , "", 65000, 32500, "", 0},  // Mk14 7.62 mm (Olive) -- DLC: Marksmen
+    {"srifle_DMR_06_camo_F"            , "", 65000, 32500, "", 0},  // Mk14 7.62 mm (Camo) -- DLC: Marksmen
+    {"LMG_Zafir_F"                     , "", 85000, 42500, "", 0},  // Zafir 7.62 mm
+    {"srifle_DMR_04_Tan_F"             , "", 85000, 42500, "", 0},  // ASP-1 Kir 12.7 mm (Tan) -- DLC: Marksmen
+    {"srifle_DMR_05_hex_F"             , "", 100000, 50000, "", 0},  // Cyrus 9.3 mm (Hex) -- DLC: Marksmen
+    {"MMG_01_hex_F"                    , "", 120000, 60000, "", 0},  // Navid 9.3 mm (Hex) -- DLC: Marksmen
+    {"srifle_LRR_camo_F"               , "", 200000, 100000, "", 0},  // M320 LRR .408 (Camo)
+    {"srifle_GM6_camo_F"               , "", 250000, 125000, "", 0}  // GM6 Lynx 12.7 mm (Camo)
 };
 mags[] = {
-    {"16Rnd_9x21_Mag"        , "", 25, 12, "", 0},  // 9 mm 16Rnd Mag
-    {"9Rnd_45ACP_Mag"        , "", 45, 22, "", 0},  // .45 ACP 9Rnd Mag
-    {"6Rnd_45ACP_Cylinder"   , "", 30, 15, "", 0},  // .45 ACP 6Rnd Cylinder
-    {"10Rnd_9x21_Mag"        , "", 15, 7, "", 0},  // 9 mm 10Rnd Mag
-    {"2Rnd_12Gauge_Pellets"  , "", 50, 25, "", 0},  // 12 Gauge 2Rnd Pellets
-    {"30Rnd_9x21_Mag_SMG_02" , "", 45, 22, "", 0},  // 9 mm 30Rnd Mag
-    {"30Rnd_45ACP_Mag_SMG_01", "", 150, 75, "", 0},  // .45 ACP 30Rnd Vermin Mag
-    {"50Rnd_570x28_SMG_03"   , "", 100, 50, "", 0},  // 5.7 mm 50Rnd ADR-97 Mag
-    {"30Rnd_9x21_Mag"        , "", 45, 22, "", 0},  // 9 mm 30Rnd Mag
-    {"30Rnd_545x39_Mag_F"    , "", 150, 75, "", 0},  // 5.45 mm 30Rnd Reload Tracer (Yellow) Mag
-    {"30Rnd_556x45_Stanag"   , "", 100, 50, "", 0}  // 5.56 mm 30rnd Reload Tracer (Yellow) Mag
+    {"10Rnd_9x21_Mag"               , "", 15, 7, "", 0},  // 9 mm 10Rnd Mag
+    {"16Rnd_9x21_Mag"               , "", 25, 12, "", 0},  // 9 mm 16Rnd Mag
+    {"6Rnd_45ACP_Cylinder"          , "", 30, 15, "", 0},  // .45 ACP 6Rnd Cylinder
+    {"9Rnd_45ACP_Mag"               , "", 45, 22, "", 0},  // .45 ACP 9Rnd Mag
+    {"30Rnd_9x21_Mag_SMG_02"        , "", 45, 22, "", 0},  // 9 mm 30Rnd Mag
+    {"30Rnd_9x21_Mag"               , "", 45, 22, "", 0},  // 9 mm 30Rnd Mag
+    {"2Rnd_12Gauge_Pellets"         , "", 50, 25, "", 0},  // 12 Gauge 2Rnd Pellets
+    {"20Rnd_556x45_UW_mag"          , "", 100, 50, "", 0},  // 5.56 mm 20Rnd Dual Purpose Mag
+    {"50Rnd_570x28_SMG_03"          , "", 100, 50, "", 0},  // 5.7 mm 50Rnd ADR-97 Mag
+    {"30Rnd_556x45_Stanag"          , "", 125, 62, "", 0},  // 5.56 mm 30rnd Reload Tracer (Yellow) Mag
+    {"30Rnd_545x39_Mag_F"           , "", 150, 75, "", 0},  // 5.45 mm 30Rnd Reload Tracer (Yellow) Mag
+    {"30Rnd_45ACP_Mag_SMG_01"       , "", 150, 75, "", 0},  // .45 ACP 30Rnd Vermin Mag
+    {"30Rnd_580x42_Mag_F"           , "", 150, 75, "", 0},  // 5.8 mm 30Rnd Mag
+    {"100Rnd_580x42_hex_Mag_F"      , "", 200, 100, "", 0},  // 5.8 mm 100Rnd Hex Mag
+    {"20Rnd_650x39_Cased_Mag_F"     , "", 200, 100, "", 0},  // 6.5 mm 20Rnd Mag
+    {"30Rnd_65x39_caseless_msbs_mag", "", 250, 125, "", 0},  // 6.5 mm 30Rnd Promet Mag
+    {"30Rnd_65x39_caseless_green"   , "", 275, 137, "", 0},  // 6.5 mm 30Rnd Caseless Mag
+    {"30Rnd_762x39_Mag_F"           , "", 300, 150, "", 0},  // 7.62 mm 30Rnd AKM Reload Tracer (Yellow) Mag
+    {"200Rnd_556x45_Box_F"          , "", 300, 150, "", 0},  // 5.56 mm 200Rnd Reload Tracer (Yellow) Box
+    {"30Rnd_762x39_AK12_Mag_F"      , "", 300, 150, "", 0},  // 7.62 mm 30rnd AK12 Mag
+    {"75rnd_762x39_AK12_Mag_F"      , "", 300, 150, "", 0},  // 7.62 mm 75rnd AK12 Mag
+    {"10Rnd_762x54_Mag"             , "", 500, 250, "", 0},  // 7.62 mm 10Rnd Mag
+    {"20Rnd_762x51_Mag"             , "", 500, 250, "", 0},  // 7.62 mm 20Rnd Mag
+    {"10Rnd_93x64_DMR_05_Mag"       , "", 600, 300, "", 0},  // 9.3 mm 10Rnd Mag
+    {"10Rnd_127x54_Mag"             , "", 700, 350, "", 0},  // 12.7 mm 10Rnd Mag
+    {"7Rnd_408_Mag"                 , "", 1450, 725, "", 0},  // .408 7Rnd LRR Mag
+    {"5Rnd_127x108_Mag"             , "", 1500, 750, "", 0},  // 12.7 mm 5Rnd Mag
+    {"150Rnd_762x54_Box"            , "", 3000, 1500, "", 0},  // 7.62 mm 150Rnd Box
+    {"150Rnd_93x64_Mag"             , "", 3600, 1800, "", 0}  // 9.3mm 150Rnd Belt
 };
 accs[] = {
-    {"optic_Aco_smg"            , "", 1500, 750, "", 0},  // ACO SMG (Red)
-    {"optic_Holosight_smg_blk_F", "", 1500, 750, "", 0},  // Mk17 Holosight SMG (Black)
+    {"acc_flashlight_pistol"    , "", 500, 250, "", 0},  // Pistol Flashlight
+    {"acc_flashlight"           , "", 1000, 500, "", 0},  // Flashlight
     {"optic_MRD_black"          , "", 1000, 500, "", 0},  // MRD (Black)
     {"optic_Yorris"             , "", 1000, 500, "", 0},  // Yorris J2
-    {"acc_flashlight_pistol"    , "", 500, 250, "", 0},  // Pistol Flashlight
+    {"bipod_03_F_oli"           , "", 1500, 750, "", 0},  // Bipod (Olive) [AAF]
+    {"bipod_02_F_lush"          , "", 1500, 750, "", 0},  // Bipod (Lush) [AAF]
+    {"bipod_01_F_snd"           , "", 1500, 750, "", 0},  // Bipod (Sand) [AAF]
+    {"bipod_02_F_hex"           , "", 1500, 750, "", 0},  // Bipod (Hex) [CSAT]
+    {"optic_Aco_smg"            , "", 1500, 750, "", 0},  // ACO SMG (Red)
+    {"optic_Holosight_smg_blk_F", "", 1500, 750, "", 0},  // Mk17 Holosight SMG (Black)
     {"acc_flashlight_smg_01"    , "", 1500, 750, "", 0},  // Flashlight
+    {"acc_pointer_IR"           , "", 2000, 1000, "", 0},  // IR Laser Pointer
+    {"optic_ACO_grn"            , "", 3500, 1750, "", 0},  // ACO (Green)
+    {"optic_Aco"                , "", 3500, 1750, "", 0},  // ACO (Red)
+    {"optic_Holosight"          , "", 3600, 1800, "", 0},  // Mk17 Holosight
     {"muzzle_snds_L"            , "", 5000, 2500, "", 0},  // Sound Suppressor (9 mm)
     {"muzzle_snds_acp"          , "", 5000, 2500, "", 0},  // Sound Suppressor (.45 ACP)
-    {"muzzle_snds_570"          , "", 7500, 3750, "", 0}  // Sound Suppressor (5.7 mm)
+    {"optic_MRCO"               , "", 7500, 3750, "", 0},  // MRCO
+    {"muzzle_snds_570"          , "", 7500, 3750, "", 0},  // Sound Suppressor (5.7 mm)
+    {"optic_Arco"               , "", 8000, 4000, "", 0},  // ARCO
+    {"optic_ERCO_khk_F"         , "", 8000, 4000, "", 0},  // ERCO (Khaki)
+    {"optic_Arco_AK_blk_F"      , "", 8000, 4000, "", 0},  // ARCO AK (Black)
+    {"optic_Arco_ghex_F"        , "", 8000, 4000, "", 0},  // ARCO (Green Hex)
+    {"optic_ico_01_black_f"     , "", 8000, 4000, "", 0},  // Promet Modular Sight (Black)
+    {"optic_Hamr"               , "", 8500, 4250, "", 0},  // RCO
+    {"optic_DMS"                , "", 12000, 6000, "", 0},  // DMS
+    {"optic_SOS"                , "", 12000, 6000, "", 0},  // MOS
+    {"optic_DMS_ghex_F"         , "", 12000, 6000, "", 0},  // DMS (Green Hex)
+    {"optic_KHS_old"            , "", 15000, 7500, "", 0},  // Kahlia (Old)
+    {"optic_KHS_hex"            , "", 15000, 7500, "", 0},  // Kahlia (Hex)
+    {"muzzle_snds_58_hex_F"     , "", 15000, 7500, "", 0},  // Stealth Sound Suppressor (5.8 mm, Hex)
+    {"muzzle_snds_65_TI_hex_F"  , "", 15000, 7500, "", 0},  // Stealth Sound Suppressor (6.5 mm, Hex)
+    {"muzzle_snds_B"            , "", 15000, 7500, "", 0},  // Sound Suppressor (7.62 mm)
+    {"muzzle_snds_93mmg_tan"    , "", 15000, 7500, "", 0},  // Sound Suppressor (9.3mm, Tan)
+    {"muzzle_snds_338_sand"     , "", 15000, 7500, "", 0},  // Sound Suppressor (.338, Sand)
+    {"optic_LRPS_ghex_F"        , "", 20000, 10000, "", 0},  // LRPS (Green Hex)
+    {"optic_NVS"                , "", 30000, 15000, "", 0},  // NVS
+    {"optic_Nightstalker"       , "", 40000, 20000, "", 0}  // Nightstalker
 };
 ```
 

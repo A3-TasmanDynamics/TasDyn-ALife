@@ -16,6 +16,8 @@
 //                  civ_generalstore (market + general store), civ_clothing,
 //                  civ_gunstore, civ_vehicleshop (cars), civ_truckshop,
 //                  civ_airshop, civ_boatshop, rebel_trader (all rebel shops),
+//                  cartel_trader (Cartel Armoury), gang_trader (Gang Armoury,
+//                  at gang hideouts: anyone in a gang),
 //                  police_receptionist / medic_receptionist (every police /
 //                  EMS shop, and their lockers).
 //                Vehicles appear at the nearest vehicleSpawns marker within
@@ -135,6 +137,28 @@ class CfgShops
         markers[] = {};
         npcs[] = { "rebel_trader_1", "rebel_trader_2", "rebel_trader_3", "rebel_trader_4", "rebel_trader_5", "rebel_trader_6" };
         radius = 8;
+    };
+
+    // The Cartel Armoury: the rebel stock, for the cartel licence.
+    class cartel_armoury
+    {
+        type = "weapons";
+        shop = "cartel";
+        markers[] = {};
+        npcs[] = { "cartel_trader_1", "cartel_trader_2", "cartel_trader_3", "cartel_trader_4", "cartel_trader_5", "cartel_trader_6" };
+        radius = 8;
+    };
+
+    // Gang hideouts: a gang_trader at each (more names can be added). Anyone
+    // in a gang can buy here; claiming hideouts comes later.
+    class gang_armoury
+    {
+        type = "weapons";
+        shop = "gang";
+        markers[] = {};
+        npcs[] = { "gang_trader_1", "gang_trader_2", "gang_trader_3", "gang_trader_4", "gang_trader_5", "gang_trader_6" };
+        radius = 8;
+        mapMarker = "Gang Hideout";
     };
 
     class rebel_vehicles
