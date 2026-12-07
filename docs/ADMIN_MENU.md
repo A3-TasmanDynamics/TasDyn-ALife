@@ -78,11 +78,66 @@ ADMIN · Owner                     42 online · up 3h 12m                       
 - **Logs tab:** the recent staff log (who did what to whom), kills and deaths, and anticheat
   flags, newest first, filtered to the selected player with one click.
 
+## The admin panel (Left Shift + F1)
+
+From the owner's Photoshop design: a navy panel on the right of the screen with a white rounded
+border, and every tool as an outlined row (`ui/adminPanel.hpp`, `ALife_fnc_adminPanel`). The
+player window above is now its **Players** row.
+
+```
++------------------------------+
+|  Admin Menu              [x] |
+|  [ Search...             Q ] |
+|  FAVOURITES                  |
+|  ( * God Mode           ON ) |
+|  SELF                        |
+|  ( * Map Teleport          ) |
+|  PLAYERS                     |
+|  ( * Ban                  ^ ) |
+|  |  Target (Required)      | |
+|  |  [ Select Target    v ] | |
+|  |  Reason (Required)      | |
+|  |  [                    ] | |
+|  |  Length  [ 1 day    v ] | |
+|  (               [ Ban ]  ) |
++------------------------------+
+```
+
+- **Rows:** click one with nothing to fill in and it runs; toggles show ON. A row with a
+  chevron opens in place to show its inputs and Confirm (one open at a time).
+- **Star:** favourites go to the top, saved in the Arma profile.
+- **Search** filters the rows; **headings:** Self, Players, Vehicles, Server.
+- **Rows:**
+  - Self: God Mode, Invisible, Map Teleport, Self Revive, Free Cam, Virtual Arsenal,
+    Player Markers, Stop Spectating, Self Disconnect.
+  - Players: Players (the player window), Revive Near Players, Message, Warn, Teleport To,
+    Bring, Spectate, Heal / Revive, Freeze, Give Virtual Arsenal, Kick, Ban, Ban ID (Steam64,
+    online or not), Give Car (into their garage), Give License, Give Whitelist (police / EMS
+    level), Give Cash, Compensate, Give Item, Their Vehicles.
+  - Vehicles: Vehicle Spawn (picked from the shops' list), Repair, Refuel, Delete.
+  - Server: Mass Message, Change Time (global), Admin Console.
+- **New permissions used:**
+
+  | Row | Permission |
+  |---|---|
+  | Revive Near Players | `game.heal` (everyone within 50 m) |
+  | Ban ID | `bans.issue` (Permanent needs `bans.permanent`) |
+  | Give Car, Give Virtual Arsenal | `game.spawn` |
+  | Give Whitelist | `players.edit_police` / `players.edit_medic` |
+  | Change Time | `server.control` |
+  | Admin Console | `dev.tools`; every run is logged in full to the staff log first |
+  | Free Cam | `game.spectate` (logged) |
+
+  Gear from a staff-given arsenal isn't flagged by the anticheat for that life.
+- **Look:** no custom fonts are possible in a mission, so it uses PuristaLight / PuristaMedium.
+  Rounded corners are images (`tools/phone_icons/make_admin.py` → `ui/admin/*.paa`). Like any
+  Arma dialog, it has the mouse, so you can't walk while it's open.
+
 ## Left out on purpose
 
-- **Executor / Zeus code execution:** any code on any machine is the biggest risk a menu can
-  carry, and it bypasses the server checks and the log. If it's wanted, owners only, every
-  run logged in full.
+- **Executor on other players' machines / Zeus:** any code on any machine is the biggest risk
+  a menu can carry. The panel's Admin Console runs only on your own game or the server, needs
+  `dev.tools`, and every run is logged in full before it runs.
 - **Cheat toggles** (rapid fire, no recoil, non-finite ammo, vehicle boost): they're for testing,
   not running a server; god mode and the arsenal cover testing.
 

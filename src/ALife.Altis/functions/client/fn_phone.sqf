@@ -862,7 +862,7 @@ switch (_mode) do {
             };
 
             case "admin": {
-                if (_n == 0) then { ["open"] call ALife_fnc_admin; };
+                if (_n == 0) then { ["open"] call ALife_fnc_adminPanel; };
                 if (_n == 1) then {
                     player switchCamera "INTERNAL";
                     ALife_adminSpectating = false;

@@ -710,4 +710,50 @@ class ALife_RscCombo
     x = 0; y = 0; w = 0.12; h = 0.035;
 };
 
+// Scrolling area: child controls are placed relative to it (ctrlCreate
+// with the group as parent). Property set matches the engine's
+// RscControlsGroup. Vertical scrollbar only.
+class ALife_RscControlsGroup
+{
+    type = 15; // CT_CONTROLS_GROUP
+    idc = -1;
+    style = 16;
+    shadow = 0;
+    x = 0; y = 0; w = 1; h = 1;
+    class VScrollbar: ALife_RscScrollBar
+    {
+        width = 0.012;
+        autoScrollEnabled = 0;
+    };
+    class HScrollbar: ALife_RscScrollBar
+    {
+        height = 0;
+    };
+    class Controls {};
+};
+
+// A clickable picture (CT_ACTIVETEXT drawn as a picture): color is the
+// tint, colorActive the tint under the mouse. ButtonClick fires on it.
+class ALife_RscActivePicture
+{
+    type = 11; // CT_ACTIVETEXT
+    style = 48; // ST_PICTURE
+    idc = -1;
+    font = "RobotoCondensed";
+    sizeEx = 0;
+    shadow = 0;
+    text = "";
+    action = "";
+    color[] = { 1, 1, 1, 0.7 };
+    colorActive[] = { 1, 1, 1, 1 };
+    colorDisabled[] = { 1, 1, 1, 0.25 };
+    colorText[] = { 1, 1, 1, 1 };
+    colorBackground[] = { 0, 0, 0, 0 };
+    soundEnter[] = { "", 0.1, 1 };
+    soundPush[] = { "", 0.1, 1 };
+    soundClick[] = { "\A3\ui_f\data\sound\RscButton\soundClick", 0.09, 1 };
+    soundEscape[] = { "", 0.1, 1 };
+    x = 0; y = 0; w = 0.03; h = 0.03;
+};
+
 #endif // __ALIFE_COMMON_UI_HPP

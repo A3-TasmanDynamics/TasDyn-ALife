@@ -120,7 +120,8 @@ class CfgFunctions
             class emergencySiren {};  // one vehicle's siren, here
             class fine {};            // server -> client: a fine to pay or refuse
             class personApply {};     // server -> client: police strip you
-            class admin {};           // the admin menu (phone -> Admin)
+            class admin {};           // the admin player window (admin panel -> Players)
+            class adminPanel {};      // the admin panel (Left Shift + F1, phone -> Admin)
             class adminApply {};      // server -> client: staff actions on you (bring, freeze, kick, ...)
             class resourceProgress {}; // server -> client: progress bar while gathering / processing
             class garageMenu {};      // the garage window
