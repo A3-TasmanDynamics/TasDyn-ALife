@@ -10,8 +10,10 @@
     Anything without the permission is refused and logged.
 
     Logged to the staff log (source 'game', posted to #staff-log): bring,
-    heal, freeze / unfreeze, warn, kick, ban, compensate, give item, give
-    cash, give / take licence, arsenal, god mode, invisibility, announce, spawn vehicle, delete
+    heal, freeze / unfreeze, warn, kick, ban, ban by ID, compensate, give
+    item, give cash, give car, give / take licence, whitelist, give arsenal,
+    arsenal, god mode, invisibility, free camera, revive near, announce,
+    time of day, admin console (the code in full), spawn vehicle, delete
     vehicle.
 
     Arguments:
@@ -37,23 +39,32 @@ private _isOwner = _uid in getArray (missionConfigFile >> "CfgALife" >> "owners"
 
 private _needs = switch (_action) do {
     case "bring": { "game.teleport" };
-    case "heal": { "game.heal" };
+    case "heal";
+    case "reviveNear": { "game.heal" };
     case "freeze": { "game.freeze" };
     case "message";
     case "licences";
     case "staff": { "game.admin" };
     case "warn": { "game.warn" };
     case "kick": { "game.kick" };
-    case "ban": { "bans.issue" };
+    case "ban";
+    case "banId": { "bans.issue" };
     case "compensate": { "players.compensate" };
     case "give";
     case "giveLicence";
     case "giveCash";
+    case "giveCar";
+    case "giveArsenal";
     case "arsenal";
     case "spawnVehicle": { "game.spawn" };
     case "god";
     case "invisible": { "game.self" };
     case "announce": { "announce.post" };
+    case "freecam": { "game.spectate" };
+    case "time": { "server.control" };
+    case "console": { "dev.tools" };
+    // Police or EMS whitelisting: that department's permission.
+    case "whitelist": { ["players.edit_medic", "players.edit_police"] select ((_args param [0, ""]) isEqualTo "cop") };
     case "repair";
     case "refuel";
     case "deleteVeh": { "game.vehicles" };
@@ -87,7 +98,8 @@ private _fnc_info = {
 // The player it's done to.
 private _theirUid = if (isNull _target) then { "" } else { getPlayerUID _target };
 private _them = if (isNull _target) then { "" } else { _target getVariable ["alife_name", name _target] };
-private _targeted = _action in ["bring", "heal", "freeze", "message", "warn", "kick", "ban", "compensate", "give", "giveCash", "giveLicence", "licences"];
+private _targeted = _action in ["bring", "heal", "freeze", "message", "warn", "kick", "ban", "compensate", "give", "giveCash", "giveCar", "giveLicence",
+    "giveArsenal", "whitelist", "licences"];
 if (_targeted && { _theirUid == "" }) exitWith { "That player has left." call _fnc_reply; };
 // Staff moving people around (bring, teleports): not cheats.
 ["grace", _unit, 30] call ALife_fnc_anticheat;
@@ -114,6 +126,21 @@ private _fnc_kick = {
         if !(_pw serverCommand format ["#kick %1", getPlayerID _who]) then { diag_log "[ALife] kick: serverCommand #kick was refused"; };
     };
 };
+// Revive a downed player where they fell, like a medic would (no medkit).
+private _fnc_revive = {
+    params ["_who"];
+    private _patient = owner _who;
+    if (_patient <= 2) exitWith { false };
+    _who setVariable ["alife_downed", false, true];
+    if (isNil "ALife_revives") then { ALife_revives = createHashMap; };
+    ALife_revives set [getPlayerUID _who, [getPosATL _who, getUnitLoadout _who, _who, "Staff"]];
+    ["Staff"] remoteExecCall ["ALife_fnc_revived", _patient];
+    true
+};
+// The ban lengths the menu offers (minutes; 0 = permanent).
+private _fnc_banLength = {
+    switch (_this) do { case 0: { "permanently" }; case 60: { "for 1 hour" }; case 1440: { "for 1 day" }; default { format ["for %1 days", _this / 1440] }; }
+};
 // The staff log (and #staff-log).
 private _fnc_log = {
     params ["_logAction", ["_logReason", ""], ["_after", ""]];
@@ -134,14 +161,9 @@ switch (_action) do {
             ["game.heal"] call _fnc_log;
             [format ["Healed %1.", _them], "success"] call _fnc_reply;
         };
-        // Downed: revive them where they fell, like a medic would (no medkit).
+        // Downed: revive them where they fell.
         if !(_target getVariable ["alife_downed", false]) exitWith { "They can't be revived." call _fnc_reply; };
-        private _patient = owner _target;
-        if (_patient <= 2) exitWith { "They've left the server." call _fnc_reply; };
-        _target setVariable ["alife_downed", false, true];
-        if (isNil "ALife_revives") then { ALife_revives = createHashMap; };
-        ALife_revives set [_theirUid, [getPosATL _target, getUnitLoadout _target, _target, "Staff"]];
-        ["Staff"] remoteExecCall ["ALife_fnc_revived", _patient];
+        if !([_target] call _fnc_revive) exitWith { "They've left the server." call _fnc_reply; };
         ["game.heal", "revived"] call _fnc_log;
         [format ["Revived %1.", _them], "success"] call _fnc_reply;
     };
@@ -179,9 +201,31 @@ switch (_action) do {
         private _r = ["admin", ["ban", _uid, _theirUid, str _minutes, _reason]] call ALife_fnc_extension;
         if (_r == "ALREADY") exitWith { format ["%1 is already banned.", _them] call _fnc_reply; };
         if (_r != "OK") exitWith { diag_log format ["[ALife] admin ban failed: %1", _r]; "The ban didn't save. Try again." call _fnc_reply; };
-        private _length = switch (_minutes) do { case 0: { "permanently" }; case 60: { "for 1 hour" }; case 1440: { "for 1 day" }; default { format ["for %1 days", _minutes / 1440] }; };
+        private _length = _minutes call _fnc_banLength;
         [_target, format ["Banned %1: %2", _length, _reason]] call _fnc_kick;
         [format ["Banned %1 %2.", _them, _length], "success"] call _fnc_reply;
+    };
+
+    case "banId": {
+        // By Steam64 ID: whether or not they're online (kicked if they are).
+        private _minutes = _args param [1, 1440, [0]];
+        private _banUid = _args param [2, "", [""]];
+        if (count _banUid != 17 || { (_banUid splitString "0123456789") isNotEqualTo [] }) exitWith { "That isn't a Steam64 ID (17 digits)." call _fnc_reply; };
+        if (_reason == "") exitWith { "Type a reason first." call _fnc_reply; };
+        if (!(_minutes in [0, 60, 1440, 4320, 10080, 43200])) exitWith {};
+        if (_minutes == 0 && { !_isOwner } && { !("bans.permanent" in _perms) }) exitWith { "Permanent bans need bans.permanent." call _fnc_reply; };
+        if (_banUid == _uid) exitWith { "You can't ban yourself." call _fnc_reply; };
+        private _r = ["admin", ["ban", _uid, _banUid, str _minutes, _reason]] call ALife_fnc_extension;
+        if (_r == "ALREADY") exitWith { format ["%1 is already banned.", _banUid] call _fnc_reply; };
+        if (_r != "OK") exitWith { diag_log format ["[ALife] admin ban by ID failed: %1", _r]; "The ban didn't save. Try again." call _fnc_reply; };
+        private _length = _minutes call _fnc_banLength;
+        private _i = allPlayers findIf { getPlayerUID _x == _banUid };
+        private _who = _banUid;
+        if (_i >= 0) then {
+            _who = (allPlayers select _i) getVariable ["alife_name", name (allPlayers select _i)];
+            [allPlayers select _i, format ["Banned %1: %2", _length, _reason]] call _fnc_kick;
+        };
+        [format ["Banned %1 %2.", _who, _length], "success"] call _fnc_reply;
     };
 
     case "compensate": {
@@ -271,6 +315,103 @@ switch (_action) do {
         if (_target != _unit) then { [format [["Staff gave you the %1.", "Staff took away your %1."] select _take, _name], ["success", "warning"] select _take] remoteExecCall ["ALife_fnc_notify", owner _target]; };
         [format [["Gave %1 the %2.", "Took the %2 off %1."] select _take, _them, _name], "success"] call _fnc_reply;
     };
+
+    case "giveCar": {
+        // A vehicle their side's shops sell, put straight in their garage
+        // (for the faction they're playing), free.
+        private _class = _args param [0, "", [""]];
+        private _faction = _target getVariable ["alife_faction", ""];
+        if (_faction == "") exitWith { "They need to be spawned in." call _fnc_reply; };
+        private _sold = ("true" configClasses (missionConfigFile >> "CarShops")) findIf {
+            getText (_x >> "side") == _faction && { (([_x, "vehicles"] call ALife_fnc_shopRows) findIf { (_x param [0, ""]) == _class }) >= 0 }
+        };
+        private _name = getText (configFile >> "CfgVehicles" >> _class >> "displayName");
+        if (_sold < 0) exitWith { format ["No %1 shop sells the %2.", _faction, [_name, _class] select (_name == "")] call _fnc_reply; };
+        private _added = ["vehicle", ["add", _theirUid, _faction, _class, "0", ""]] call ALife_fnc_extension;
+        if (_added select [0, 3] != "OK:") exitWith { diag_log format ["[ALife] admin give car failed: %1", _added]; "That didn't save. Try again." call _fnc_reply; };
+        private _parts = _added splitString ":";
+        private _r = ["vehicle", ["status", _parts select 1, "garaged"]] call ALife_fnc_extension;
+        if (_r != "OK") then { diag_log format ["[ALife] admin give car: status garaged failed: %1", _r]; };
+        ["game.give_vehicle", format ["%1 (%2, plate %3)", _name, _faction, _parts param [2, ""]], format ['{"class": "%1", "faction": "%2"}', _class, _faction]] call _fnc_log;
+        if (_target != _unit) then { [format ["Staff gave you a %1. It's in your garage.", _name], "success"] remoteExecCall ["ALife_fnc_notify", owner _target]; };
+        [format ["Gave %1 a %2 (in their garage).", _them, _name], "success"] call _fnc_reply;
+    };
+
+    case "whitelist": {
+        // Police / EMS level (0 takes it away). Used from their next spawn.
+        private _dept = _args param [0, "", [""]];
+        private _level = round (_args param [1, -1, [0]]);
+        if (!(_dept in ["cop", "medic"]) || { _level < 0 } || { _level > 20 }) exitWith { "Pick a department and a level." call _fnc_reply; };
+        private _key = _dept + "_level";
+        private _r = ["save", [_theirUid, _key, str _level, "-"]] call ALife_fnc_extension;
+        if (_r != "OK") exitWith { diag_log format ["[ALife] admin whitelist failed: %1", _r]; "That didn't save. Try again." call _fnc_reply; };
+        (ALife_sessions getOrDefault [_theirUid, createHashMap]) set [_key, _level];
+        private _deptName = ["EMS", "Police"] select (_dept == "cop");
+        ["game.whitelist", format ["%1 level %2", _deptName, _level], format ['{"faction": "%1", "level": %2}', _dept, _level]] call _fnc_log;
+        [_target] call ALife_fnc_requestPhoneData;
+        if (_target != _unit) then {
+            [[format ["Staff set your %1 level to %2.", _deptName, _level], format ["Staff removed your %1 whitelisting.", _deptName]] select (_level == 0), "info"] remoteExecCall ["ALife_fnc_notify", owner _target];
+        };
+        [format ["%1: %2 level %3.", _them, _deptName, _level], "success"] call _fnc_reply;
+    };
+
+    case "giveArsenal": {
+        // The full arsenal, once. What they take isn't flagged as gear no
+        // shop sells (for this life).
+        _target setVariable ["alife_acArsenal", true];
+        ["arsenal", _me, true] remoteExecCall ["ALife_fnc_adminApply", owner _target];
+        ["game.give_arsenal"] call _fnc_log;
+        [format ["Opened the arsenal for %1.", _them], "success"] call _fnc_reply;
+    };
+
+    case "reviveNear": {
+        // Everyone within 50 m: the downed revived, the hurt healed.
+        private _n = 0;
+        {
+            if (_x getVariable ["alife_downed", false]) then {
+                if ([_x] call _fnc_revive) then { _n = _n + 1; };
+            } else {
+                if (alive _x && { damage _x > 0 }) then {
+                    ["heal", _x, 1, true] remoteExecCall ["ALife_fnc_itemUsed", owner _x];
+                    _n = _n + 1;
+                };
+            };
+        } forEach (allPlayers select { _x != _unit && { _x distance _unit < 50 } });
+        ["game.revive_near", format ["%1 player(s) within 50 m", _n]] call _fnc_log;
+        [format ["Revived / healed %1 player(s) near you.", _n], ["info", "success"] select (_n > 0)] call _fnc_reply;
+    };
+
+    case "time": {
+        // Time of day, for everyone (on the hour).
+        private _hour = round (_args param [0, -1, [0]]);
+        if (_hour < 0 || { _hour > 23 }) exitWith {};
+        private _date = date;
+        _date set [3, _hour];
+        _date set [4, 0];
+        setDate _date;
+        ["time", _me, _date] remoteExecCall ["ALife_fnc_adminApply", 0];
+        private _at = format ["%1%2:00", ["", "0"] select (_hour < 10), _hour];
+        ["game.time", _at] call _fnc_log;
+        [format ["Time set to %1.", _at], "success"] call _fnc_reply;
+    };
+
+    case "console": {
+        // Code typed in the admin console: logged in full, then run here
+        // ("server") or on the staff member's own machine ("local", where
+        // the menu runs it after this).
+        private _code = _args param [0, "", [""]];
+        private _where = _args param [1, "", [""]];
+        if (_code == "" || { count _code > 4000 } || { !(_where in ["local", "server"]) }) exitWith {};
+        ["game.console", format ["%1: %2", _where, _code]] call _fnc_log;
+        diag_log format ["[ALife] admin console (%1) by %2 (%3): %4", _where, _uid, _me, _code];
+        if (_where == "server") then {
+            private _result = call compile _code;
+            private _text = if (isNil "_result") then { "nothing" } else { str _result };
+            [format ["Server: %1", (_text select [0, 300]) call { (_this splitString "<>&") joinString "" }], "info"] call _fnc_reply;
+        };
+    };
+
+    case "freecam": { ["game.freecam"] call _fnc_log; };
 
     case "arsenal": { ["game.arsenal"] call _fnc_log; };
 

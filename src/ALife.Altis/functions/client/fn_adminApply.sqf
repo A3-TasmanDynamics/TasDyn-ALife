@@ -11,6 +11,8 @@
         ["kick", staff, reason]          - shown the reason; the server then kicks them
                                            (or, without its password, this ends the mission)
         ["announce", staff, text]        - to everyone
+        ["arsenal", staff, true]         - the full arsenal opens for them, once
+        ["time", staff, date]            - the time of day (the server's set it too)
 */
 
 params [["_mode", "", [""]], ["_by", "", [""]], ["_value", ""]];
@@ -46,5 +48,13 @@ switch (_mode) do {
     };
     case "announce": {
         [_value call _safe, "info", format ["Announcement - %1", _by call _safe], 20] call ALife_fnc_toast;
+    };
+    case "arsenal": {
+        if (dialog) then { closeDialog 0; };
+        ["Open", true] spawn BIS_fnc_arsenal;
+        [format ["%1 (staff) opened the arsenal for you. What you leave with is saved with your gear.", _by call _safe], "info", "Staff"] call ALife_fnc_toast;
+    };
+    case "time": {
+        if (_value isEqualType [] && { count _value == 5 }) then { setDate _value; };
     };
 };

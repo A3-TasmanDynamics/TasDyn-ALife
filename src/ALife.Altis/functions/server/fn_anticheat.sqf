@@ -25,7 +25,8 @@
 
     Staff exemptions (the website's permissions, or CfgALife >> owners[]):
     game.teleport -- movement; game.self -- god mode / invisible;
-    game.spawn -- gear (they have the arsenal).
+    game.spawn -- gear (they have the arsenal). Anyone staff opened the
+    arsenal for (alife_acArsenal): gear, for that life.
 
     Modes:
         ["start"]                                   - (serverInit) the checks loop
@@ -201,7 +202,7 @@ switch (_mode) do {
                             };
                         };
                         // ---- Gear: where it could have come from, and piles ----------
-                        if (_gearTurn && { !([_unit, "game.spawn"] call _staff) }) then {
+                        if (_gearTurn && { !(_unit getVariable ["alife_acArsenal", false]) } && { !([_unit, "game.spawn"] call _staff) }) then {
                             // Their unit class's starting kit is legitimate too.
                             if !((typeOf _unit) in ALife_acTypes) then {
                                 ALife_acTypes pushBack typeOf _unit;

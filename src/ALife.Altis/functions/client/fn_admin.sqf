@@ -1,8 +1,9 @@
 /*
     ALife_fnc_admin (client)
 
-    The admin menu (ui\admin.hpp), opened from the phone's Admin app or
-    Left Shift + F1 (CfgALife >> adminKey; also on the death and spawn
+    The admin player window (ui\admin.hpp), opened from the admin panel's
+    Players row (ALife_fnc_adminPanel: Left Shift + F1 -- CfgALife >>
+    adminKey -- or the phone's Admin app; also on the death and spawn
     screens, where it opens on top of them). What a staff member can do
     comes from their website permissions (loaded with their character:
     ALife_phone "perms") -- server owners (CfgALife >> owners[]) get
@@ -39,13 +40,17 @@
 
     Modes:
         ["open"] / ["onLoad", display] / ["refresh"] / ["select"]
-        ["hotkey"]       - Left Shift + F1: open it, or close it if it's open
+        ["hotkey"]       - Left Shift + F1: close this window if it's open,
+                           otherwise open / close the admin panel
         ["tab", name]    - "player" / "self" / "world"
         ["action", index] - a button (index in _buttons)
         ["confirm"] / ["cancel"] - the inputs row
         ["dblclick"]     - the player list: spectate
         ["licences", [uid, faction, licences, info]] - from the server
         ["staff", [uids]] - from the server: the staff online
+        ["exec", [id, target, args]] - do an action whose inputs are checked
+                           (this window and the admin panel); the server
+                           checks the permission again
 */
 
 #define IDD 5800
@@ -152,8 +157,7 @@ switch (_mode) do {
     case "hotkey": {
         if !("game.admin" call _can) exitWith { false }; // not staff: the key does nothing
         if (!isNull _display) exitWith { _display closeDisplay 2; true };
-        ["open"] call ALife_fnc_admin;
-        true
+        ["hotkey"] call ALife_fnc_adminPanel
     };
 
     case "onLoad": {
@@ -489,15 +493,35 @@ switch (_mode) do {
             };
         };
         if (_id == "") exitWith {};
-        private _vehicle = if (vehicle player != player) then { vehicle player } else { cursorObject };
-        if (_id in ["repair", "refuel", "deleteVeh"] && { isNull _vehicle || { !(_vehicle isKindOf "LandVehicle" || { _vehicle isKindOf "Air" } || { _vehicle isKindOf "Ship" }) } }) exitWith {
-            ["Look at a vehicle (or sit in one) first.", "warning"] call ALife_fnc_toast;
-        };
         if (_inputs isNotEqualTo []) then {
             call _fnc_closeForm;
             (_display displayCtrl IDC_REASON) ctrlSetText "";
         };
+        private _args = switch (_id) do {
+            case "ban": { [_reason, (_display displayCtrl IDC_BAN) lbValue lbCurSel (_display displayCtrl IDC_BAN)] };
+            case "compensate": { [_reason, _amount, (_display displayCtrl IDC_ACCOUNT) lbData lbCurSel (_display displayCtrl IDC_ACCOUNT)] };
+            case "give": { [(_display displayCtrl IDC_ITEM) lbData lbCurSel (_display displayCtrl IDC_ITEM), _amount] };
+            case "giveLicence": { [(_display displayCtrl IDC_LICENCE) lbData lbCurSel (_display displayCtrl IDC_LICENCE)] };
+            case "giveCash": { [_reason, _amount] };
+            case "spawnVehicle": { [ctrlText (_display displayCtrl IDC_VEHCLASS)] };
+            default { [_reason] };
+        };
+        ["exec", [_id, [objNull, _t] select _needsTarget, _args]] call ALife_fnc_admin;
+        // Toggle labels.
+        if (!isNull _display) then {
+            {
+                private _btn = _display displayCtrl (IDC_BUTTON + _forEachIndex);
+                if (!isNull _btn) then { _btn ctrlSetText ([_x select 0, _x select 1] call _fnc_toggleText); };
+            } forEach _buttons;
+        };
+    };
 
+    case "exec": {
+        _arg params [["_id", "", [""]], ["_t", objNull, [objNull]], ["_args", [], [[]]]];
+        private _vehicle = if (vehicle player != player) then { vehicle player } else { cursorObject };
+        if (_id in ["repair", "refuel", "deleteVeh"] && { isNull _vehicle || { !(_vehicle isKindOf "LandVehicle" || { _vehicle isKindOf "Air" } || { _vehicle isKindOf "Ship" }) } }) exitWith {
+            ["Look at a vehicle (or sit in one) first.", "warning"] call ALife_fnc_toast;
+        };
         switch (_id) do {
             // Things only this machine needs to do.
             case "goto": {
@@ -567,29 +591,21 @@ switch (_mode) do {
                     openMap false;
                 }];
             };
+            case "freecam": {
+                closeDialog 0;
+                [player, "freecam", objNull, []] remoteExecCall ["ALife_fnc_adminAction", 2]; // logged
+                [] spawn BIS_fnc_camera;
+            };
+            case "disconnect": {
+                closeDialog 0;
+                (findDisplay 46) closeDisplay 0;
+            };
+            case "players": { ["open"] call ALife_fnc_admin; };
             // Everything else: the server checks and does it.
             default {
-                private _args = switch (_id) do {
-                    case "ban": { [_reason, (_display displayCtrl IDC_BAN) lbValue lbCurSel (_display displayCtrl IDC_BAN)] };
-                    case "compensate": { [_reason, _amount, (_display displayCtrl IDC_ACCOUNT) lbData lbCurSel (_display displayCtrl IDC_ACCOUNT)] };
-                    case "give": { [(_display displayCtrl IDC_ITEM) lbData lbCurSel (_display displayCtrl IDC_ITEM), _amount] };
-                    case "giveLicence": { [(_display displayCtrl IDC_LICENCE) lbData lbCurSel (_display displayCtrl IDC_LICENCE)] };
-                    case "giveCash": { [_reason, _amount] };
-                    case "spawnVehicle": { [ctrlText (_display displayCtrl IDC_VEHCLASS)] };
-                    case "repair";
-                    case "refuel";
-                    case "deleteVeh": { [_vehicle] };
-                    default { [_reason] };
-                };
-                [player, _id, [objNull, _t] select _needsTarget, _args] remoteExecCall ["ALife_fnc_adminAction", 2];
+                if (_id in ["repair", "refuel", "deleteVeh"]) then { _args = [_vehicle]; };
+                [player, _id, _t, _args] remoteExecCall ["ALife_fnc_adminAction", 2];
             };
-        };
-        // Toggle labels.
-        if (!isNull _display) then {
-            {
-                private _btn = _display displayCtrl (IDC_BUTTON + _forEachIndex);
-                if (!isNull _btn) then { _btn ctrlSetText ([_x select 0, _x select 1] call _fnc_toggleText); };
-            } forEach _buttons;
         };
     };
 };
