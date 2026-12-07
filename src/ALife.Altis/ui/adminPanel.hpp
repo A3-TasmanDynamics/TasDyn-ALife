@@ -46,6 +46,11 @@ class ALife_AP_RowButton: ALife_RscButton
     colorBorder[] = { 0, 0, 0, 0 };
     offsetPressedX = 0; offsetPressedY = 0;
 };
+// An action button in the player window (text centred, on a chip image).
+class ALife_AP_Chip: ALife_AP_RowButton
+{
+    style = 2; // ST_CENTER
+};
 // The action button at the bottom of an open row.
 class ALife_AP_Button: ALife_AP_RowButton
 {

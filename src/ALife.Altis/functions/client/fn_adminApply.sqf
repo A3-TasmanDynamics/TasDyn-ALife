@@ -13,11 +13,13 @@
         ["announce", staff, text]        - to everyone
         ["arsenal", staff, true]         - the full arsenal opens for them, once
         ["time", staff, date]            - the time of day (the server's set it too)
+        ["eject", staff, true]           - out of the vehicle they're in
+        ["weather", staff, [overcast, rain, fog, lightning]] - now (also run on the server)
 */
 
 params [["_mode", "", [""]], ["_by", "", [""]], ["_value", ""]];
 
-if (!hasInterface) exitWith {};
+if (!hasInterface && { _mode != "weather" }) exitWith {}; // weather: the server too
 private _safe = { (_this splitString "<>&") joinString "" };
 
 switch (_mode) do {
@@ -53,6 +55,20 @@ switch (_mode) do {
         if (dialog) then { closeDialog 0; };
         ["Open", true] spawn BIS_fnc_arsenal;
         [format ["%1 (staff) opened the arsenal for you. What you leave with is saved with your gear.", _by call _safe], "info", "Staff"] call ALife_fnc_toast;
+    };
+    case "eject": {
+        if (vehicle player == player) exitWith {};
+        moveOut player;
+        [format ["%1 (staff) took you out of the vehicle.", _by call _safe], "info", "Staff"] call ALife_fnc_toast;
+    };
+    case "weather": {
+        if !(_value isEqualType [] && { count _value == 4 }) exitWith {};
+        _value params ["_overcast", "_rain", "_fog", "_lightning"];
+        0 setOvercast _overcast;
+        0 setRain _rain;
+        0 setFog _fog;
+        0 setLightnings _lightning;
+        forceWeatherChange;
     };
     case "time": {
         if (_value isEqualType [] && { count _value == 5 }) then { setDate _value; };

@@ -1,56 +1,52 @@
 /*
     ALife_fnc_admin (client)
 
-    The admin player window (ui\admin.hpp), opened from the admin panel's
-    Players row (ALife_fnc_adminPanel: Left Shift + F1 -- CfgALife >>
-    adminKey -- or the phone's Admin app; also on the death and spawn
-    screens, where it opens on top of them). What a staff member can do
-    comes from their website permissions (loaded with their character:
-    ALife_phone "perms") -- server owners (CfgALife >> owners[]) get
-    everything: only those buttons are shown, and the server checks every
-    action again (ALife_fnc_adminAction), which also logs the important ones
-    to the staff log / #staff-log. The plan: docs/ADMIN_MENU.md.
+    The player window (ui\admin.hpp), opened from the admin panel's Players
+    row (ALife_fnc_adminPanel: Left Shift + F1 -- CfgALife >> adminKey --
+    or the phone's Admin app; also on the death and spawn screens, where it
+    opens on top of them). It looks like the panel and is laid out in 1080p
+    pixels the same way. What a staff member can do comes from their
+    website permissions (loaded with their character: ALife_phone "perms")
+    -- server owners (CfgALife >> owners[]) get everything: only those
+    buttons are shown, and the server checks every action again
+    (ALife_fnc_adminAction), which also logs the important ones to the
+    staff log / #staff-log. The plan: docs/ADMIN_MENU.md.
 
     Left: every player, searchable by name or Steam UID and filtered by
     faction or staff; staff first; flags for downed / restrained / frozen /
     in the spawn menu. Double-click one to spectate them.
 
-    Tabs:
-      Player - who they are (live: health, grid, distance, state; from the
-               server: cash, bank, bounty, jail, gang, rank, licences) and:
-          Moderate: Message (game.admin), Warn (game.warn), Freeze /
-              unfreeze (game.freeze), Kick (game.kick), Ban (bans.issue;
-              Permanent needs bans.permanent)
-          Move: Go to, Bring here (game.teleport), Spectate (game.spectate)
-          Care & economy: Heal / revive (game.heal), Give cash, Give item,
-              Give / take licence (game.spawn), Compensate
-              (players.compensate; over $10,000 needs
-              players.compensate_large), Their vehicles (game.vehicles)
-      Self   - God mode, Invisible (game.self), Player markers
-               (game.markers), Map teleport (game.teleport), Heal me
-               (game.heal), Stop spectating (game.spectate), Arsenal
-               (game.spawn)
-      World  - Announce (announce.post); Spawn vehicle (game.spawn);
-               Repair / Refuel / Delete the vehicle you're looking at
-               (game.vehicles)
-
+    Right: who the selected player is (live: health, grid, distance, state;
+    from the server: cash, bank, bounty, jail, gang, rank, licences), then
+    the actions in groups:
+        Moderate: Message (game.admin), Warn (game.warn), Freeze / unfreeze
+            (game.freeze), Kick (game.kick), Ban (bans.issue; Permanent
+            needs bans.permanent)
+        Move: Go to, Bring here (game.teleport), Spectate (game.spectate),
+            Eject from vehicle (game.teleport)
+        Care & economy: Heal / revive (game.heal), Give cash, Give item,
+            Give / take licence (game.spawn), Compensate (players.compensate;
+            over $10,000 needs players.compensate_large)
+        More: Give arsenal (game.spawn), Their vehicles (game.vehicles)
     An action that needs something (a reason, an amount, a ban length...)
-    opens a row under the page with only those inputs and a confirm button;
-    the rest run straight away. Delete vehicle needs a second click.
+    opens a box at the bottom with only those inputs and a confirm button;
+    the rest run straight away. Self / world tools are in the admin panel.
 
     Modes:
         ["open"] / ["onLoad", display] / ["refresh"] / ["select"]
         ["hotkey"]       - Left Shift + F1: close this window if it's open,
                            otherwise open / close the admin panel
-        ["tab", name]    - "player" / "self" / "world"
         ["action", index] - a button (index in _buttons)
-        ["confirm"] / ["cancel"] - the inputs row
+        ["confirm"] / ["cancel"] - the inputs box
         ["dblclick"]     - the player list: spectate
         ["licences", [uid, faction, licences, info]] - from the server
         ["staff", [uids]] - from the server: the staff online
         ["exec", [id, target, args]] - do an action whose inputs are checked
                            (this window and the admin panel); the server
                            checks the permission again
+
+    The display is kept in uiNamespace: findDisplay doesn't find a dialog
+    until its onLoad has finished.
 */
 
 #define IDD 5800
@@ -58,68 +54,94 @@
 #define IDC_COUNT 5802
 #define IDC_DETAILS 5803
 #define IDC_STATS 5804
+#define IDC_CLOSE 5805
+#define IDC_FILL 5806
+#define IDC_LINE 5807
 #define IDC_LIST 5810
 #define IDC_SEARCH 5811
 #define IDC_FILTER 5812
+#define IDC_SEARCHFIELD 5813
+#define IDC_SEARCHICON 5814
+#define IDC_SEARCHHINT 5815
+#define IDC_FILTERFIELD 5816
+#define IDC_LISTLINE 5817
+#define IDC_CARD 5818
 #define IDC_REASON 5820
 #define IDC_AMOUNT 5821
 #define IDC_ACCOUNT 5822
 #define IDC_BAN 5823
 #define IDC_ITEM 5824
-#define IDC_VEHCLASS 5825
 #define IDC_LICENCE 5826
 #define IDC_FORMLABEL 5827
 #define IDC_CONFIRM 5828
 #define IDC_CANCEL 5829
 #define IDC_FORMBACK 5830
+#define IDC_CONFIRMFILL 5831
+#define IDC_CANCELLINE 5832
+#define IDC_FIELD 5840
 #define IDC_BUTTON 5850
-#define IDC_TAB 5880
-#define IDC_HEADING 5890
+
+// Sizes, in 1080p pixels (tools/phone_icons/make_admin.py draws for these).
+#define WIN_W 1240
+#define WIN_H 760
+#define LEFT_W 340
+#define RIGHT_X 388
+#define RIGHT_W 828
+#define CARD_H 200
+#define CHIP_W 158
+#define CHIP_H 32
+#define CHIP_GAP 9.5
+#define FORM_H 96
+#define FIELD_H 28
+#define PX(n) ((n) * _k * pixelW)
+#define PY(n) ((n) * _k * pixelH)
 
 params ["_mode", ["_arg", ""]];
 
-private _display = findDisplay IDD;
+private _display = uiNamespace getVariable ["ALife_adminDisplay", displayNull];
 private _data = missionNamespace getVariable ["ALife_phone", createHashMap];
 private _perms = _data getOrDefault ["perms", []];
 private _owner = (getPlayerUID player) in getArray (missionConfigFile >> "CfgALife" >> "owners");
 private _can = { _owner || { _this in _perms } };
 private _safe = { (_this splitString "<>&") joinString "" };
 private _fnc_money = { "$" + ([_this] call BIS_fnc_numberText) };
+private _k = safezoneH / pixelH / 1080;
+// Structured text: a <t size> for a height in pixels (the controls' size is 0.025).
+private _sz = { str (PY(_this) / 0.025) };
+// The window's top left, centred on the screen.
+private _x0 = safezoneX + (safezoneW - PX(WIN_W)) / 2;
+private _y0 = safezoneY + (safezoneH - PY(WIN_H)) / 2;
+private _fnc_place = {
+    params ["_c", "_cx", "_cy", "_cw", "_ch"];
+    _c ctrlSetPosition [_x0 + PX(_cx), _y0 + PY(_cy), PX(_cw), PY(_ch)];
+    _c ctrlCommit 0;
+};
 
-// [id, label, permission, tab, group, inputs]. Inputs, in the row under
-// the page: "message" / "reason" (text, needed), "note" (text, optional),
-// "amount", "account", "ban", "item", "licence", "vehclass".
+// [id, label, permission, group, inputs]. Inputs, in the box at the bottom:
+// "message" / "reason" (text, needed), "note" (text, optional), "amount",
+// "account", "ban", "item", "licence".
 private _buttons = [
-    ["message", "Message", "game.admin", "player", "Moderate", ["message"]],
-    ["warn", "Warn", "game.warn", "player", "Moderate", ["reason"]],
-    ["freeze", "Freeze / unfreeze", "game.freeze", "player", "Moderate", []],
-    ["kick", "Kick", "game.kick", "player", "Moderate", ["reason"]],
-    ["ban", "Ban", "bans.issue", "player", "Moderate", ["reason", "ban"]],
-    ["goto", "Go to", "game.teleport", "player", "Move", []],
-    ["bring", "Bring here", "game.teleport", "player", "Move", []],
-    ["spectate", "Spectate", "game.spectate", "player", "Move", []],
-    ["heal", "Heal / revive", "game.heal", "player", "Care & economy", []],
-    ["giveCash", "Give cash", "game.spawn", "player", "Care & economy", ["amount", "note"]],
-    ["compensate", "Compensate", "players.compensate", "player", "Care & economy", ["reason", "amount", "account"]],
-    ["give", "Give item", "game.spawn", "player", "Care & economy", ["item", "amount"]],
-    ["giveLicence", "Give / take licence", "game.spawn", "player", "Care & economy", ["licence"]],
-    ["vehicles", "Their vehicles", "game.vehicles", "player", "Care & economy", []],
-    ["god", "God mode", "game.self", "self", "You", []],
-    ["invisible", "Invisible", "game.self", "self", "You", []],
-    ["healSelf", "Heal me", "game.heal", "self", "You", []],
-    ["arsenal", "Arsenal", "game.spawn", "self", "You", []],
-    ["markers", "Player markers", "game.markers", "self", "See and move", []],
-    ["mapTeleport", "Map teleport", "game.teleport", "self", "See and move", []],
-    ["stopSpectate", "Stop spectating", "game.spectate", "self", "See and move", []],
-    ["announce", "Announce", "announce.post", "world", "Server", ["message"]],
-    ["spawnVehicle", "Spawn vehicle", "game.spawn", "world", "Vehicles", ["vehclass"]],
-    ["repair", "Repair vehicle", "game.vehicles", "world", "Vehicles", []],
-    ["refuel", "Refuel vehicle", "game.vehicles", "world", "Vehicles", []],
-    ["deleteVeh", "Delete vehicle", "game.vehicles", "world", "Vehicles", []]
+    ["message", "Message", "game.admin", "Moderate", ["message"]],
+    ["warn", "Warn", "game.warn", "Moderate", ["reason"]],
+    ["freeze", "Freeze / unfreeze", "game.freeze", "Moderate", []],
+    ["kick", "Kick", "game.kick", "Moderate", ["reason"]],
+    ["ban", "Ban", "bans.issue", "Moderate", ["reason", "ban"]],
+    ["goto", "Go to", "game.teleport", "Move", []],
+    ["bring", "Bring here", "game.teleport", "Move", []],
+    ["spectate", "Spectate", "game.spectate", "Move", []],
+    ["eject", "Eject from vehicle", "game.teleport", "Move", []],
+    ["heal", "Heal / revive", "game.heal", "Care & economy", []],
+    ["giveCash", "Give cash", "game.spawn", "Care & economy", ["amount", "note"]],
+    ["compensate", "Compensate", "players.compensate", "Care & economy", ["reason", "amount", "account"]],
+    ["give", "Give item", "game.spawn", "Care & economy", ["item", "amount"]],
+    ["giveLicence", "Give / take licence", "game.spawn", "Care & economy", ["licence"]],
+    ["giveArsenal", "Give arsenal", "game.spawn", "More", []],
+    ["vehicles", "Their vehicles", "game.vehicles", "More", []]
 ];
-private _tabs = [["player", "Player"], ["self", "Self"], ["world", "World"]];
 private _inputIdc = createHashMapFromArray [["message", IDC_REASON], ["reason", IDC_REASON], ["note", IDC_REASON], ["amount", IDC_AMOUNT],
-    ["account", IDC_ACCOUNT], ["ban", IDC_BAN], ["item", IDC_ITEM], ["licence", IDC_LICENCE], ["vehclass", IDC_VEHCLASS]];
+    ["account", IDC_ACCOUNT], ["ban", IDC_BAN], ["item", IDC_ITEM], ["licence", IDC_LICENCE]];
+private _formIdcs = [IDC_FORMBACK, IDC_FORMLABEL, IDC_REASON, IDC_AMOUNT, IDC_ACCOUNT, IDC_BAN, IDC_ITEM, IDC_LICENCE,
+    IDC_CONFIRM, IDC_CANCEL, IDC_CONFIRMFILL, IDC_CANCELLINE, IDC_FIELD, IDC_FIELD + 1, IDC_FIELD + 2, IDC_FIELD + 3];
 
 // The selected player (by UID, so the list can refresh underneath).
 private _fnc_target = {
@@ -131,19 +153,10 @@ private _fnc_faction = {
     if (isObjectHidden _this && { _this != player }) exitWith { "" };
     [side group _this] call ALife_fnc_sideToFaction
 };
-private _fnc_toggleText = {
-    params ["_id", "_label"];
-    switch (_id) do {
-        case "god": { format ["%1: %2", _label, ["Off", "On"] select (missionNamespace getVariable ["ALife_adminGod", false])] };
-        case "invisible": { format ["%1: %2", _label, ["Off", "On"] select isObjectHidden player] };
-        case "markers": { format ["%1: %2", _label, ["Off", "On"] select (missionNamespace getVariable ["ALife_adminMarkers", false])] };
-        default { _label };
-    };
-};
-// Hide the inputs row (and forget the pending action).
+// Hide the inputs box (and forget the pending action).
 private _fnc_closeForm = {
     ALife_adminPending = -1;
-    { (_display displayCtrl _x) ctrlShow false; } forEach [IDC_FORMBACK, IDC_FORMLABEL, IDC_REASON, IDC_AMOUNT, IDC_ACCOUNT, IDC_BAN, IDC_ITEM, IDC_VEHCLASS, IDC_LICENCE, IDC_CONFIRM, IDC_CANCEL];
+    { (_display displayCtrl _x) ctrlShow false; } forEach _formIdcs;
 };
 
 switch (_mode) do {
@@ -162,6 +175,7 @@ switch (_mode) do {
 
     case "onLoad": {
         _display = _arg;
+        uiNamespace setVariable ["ALife_adminDisplay", _display];
         ALife_adminOpen = true;
         ALife_adminPending = -1;
         // Shift + F1 again closes it (this screen takes the keyboard).
@@ -172,13 +186,46 @@ switch (_mode) do {
         }];
         ALife_adminInfo = [];
         ALife_adminInfoAsked = [[], 0];
+
+        // Lay it out.
+        {
+            _x params ["_idc", "_cx", "_cy", "_cw", "_ch"];
+            [_display displayCtrl _idc, _cx, _cy, _cw, _ch] call _fnc_place;
+        } forEach [
+            [IDC_FILL, 0, 0, WIN_W, WIN_H],
+            [IDC_LINE, 0, 0, WIN_W, WIN_H],
+            [IDC_TITLE, 24, 14, 500, 36],
+            [IDC_STATS, 620, 21, WIN_W - 24 - 34 - 620, 28],
+            [IDC_CLOSE, WIN_W - 24 - 18, 24, 18, 18],
+            [IDC_SEARCHFIELD, 24, 64, LEFT_W, 32],
+            [IDC_SEARCH, 32, 66, LEFT_W - 44, 28],
+            [IDC_SEARCHHINT, 36, 66, LEFT_W - 48, 28],
+            [IDC_SEARCHICON, 24 + LEFT_W - 28, 72, 16, 16],
+            [IDC_FILTERFIELD, 24, 104, LEFT_W, FIELD_H],
+            [IDC_FILTER, 30, 104, LEFT_W - 12, FIELD_H],
+            [IDC_COUNT, 26, 138, LEFT_W, 24],
+            [IDC_LISTLINE, 24, 164, LEFT_W, WIN_H - 164 - 24],
+            [IDC_LIST, 30, 170, LEFT_W - 12, WIN_H - 164 - 36],
+            [IDC_CARD, RIGHT_X, 64, RIGHT_W, CARD_H],
+            [IDC_DETAILS, RIGHT_X + 16, 76, RIGHT_W - 32, CARD_H - 24],
+            [IDC_FORMBACK, RIGHT_X, WIN_H - 24 - FORM_H, RIGHT_W, FORM_H],
+            [IDC_FORMLABEL, RIGHT_X + 14, WIN_H - 24 - FORM_H + 10, RIGHT_W - 28, 26]
+        ];
+        (_display displayCtrl IDC_TITLE) ctrlSetFontHeight PY(26);
+        { (_display displayCtrl _x) ctrlSetFontHeight PY(17); } forEach [IDC_SEARCH, IDC_SEARCHHINT];
+        (_display displayCtrl IDC_COUNT) ctrlSetFontHeight PY(14);
+        { (_display displayCtrl _x) ctrlSetFontHeight PY(15); } forEach [IDC_FILTER, IDC_REASON, IDC_AMOUNT, IDC_ACCOUNT, IDC_BAN, IDC_ITEM, IDC_LICENCE, IDC_CONFIRM, IDC_CANCEL];
         private _rank = _data getOrDefault ["staffRank", ""];
-        (_display displayCtrl IDC_TITLE) ctrlSetStructuredText parseText format [
-            "<t font='RobotoCondensedBold' size='1.25'>ADMIN</t><t color='#8b98b3' size='1.05'>   %1</t>",
-            ((_rank splitString "_") apply { (toUpper (_x select [0, 1])) + (_x select [1]) }) joinString " "];
+        if (_rank != "") then {
+            (_display displayCtrl IDC_TITLE) ctrlSetText format ["Players  ·  %1", ((_rank splitString "_") apply { (toUpper (_x select [0, 1])) + (_x select [1]) }) joinString " "];
+        };
 
         // The player list's search and filter.
-        (_display displayCtrl IDC_SEARCH) ctrlAddEventHandler ["KeyUp", { ["refresh"] call ALife_fnc_admin; }];
+        (_display displayCtrl IDC_SEARCH) ctrlAddEventHandler ["KeyUp", {
+            params ["_edit"];
+            ((ctrlParent _edit) displayCtrl 5815) ctrlShow (ctrlText _edit == ""); // the hint
+            ["refresh"] call ALife_fnc_admin;
+        }];
         private _combo = _display displayCtrl IDC_FILTER;
         { _combo lbSetData [_combo lbAdd (_x select 1), _x select 0]; } forEach [["", "Everyone"], ["civ", "Civilians"], ["cop", "Police"], ["medic", "EMS"], ["staff", "Staff"]];
         _combo lbSetCurSel 0;
@@ -196,66 +243,52 @@ switch (_mode) do {
         { _combo lbSetData [_combo lbAdd getText (_x >> "displayName"), configName _x]; } forEach ("true" configClasses (missionConfigFile >> "CfgLicences"));
         _combo lbSetCurSel 0;
         _combo = _display displayCtrl IDC_ITEM;
-        { _combo lbSetData [_combo lbAdd getText (_x >> "displayName"), configName _x]; } forEach ("true" configClasses (missionConfigFile >> "CfgItems"));
+        private _items = ("true" configClasses (missionConfigFile >> "CfgItems")) apply { [getText (_x >> "displayName"), configName _x] };
+        _items sort true;
+        { _combo lbSetData [_combo lbAdd (_x select 0), _x select 1]; } forEach _items;
         _combo lbSetCurSel 0;
         call _fnc_closeForm;
 
-        // The tabs this staff member has anything on.
-        private _x0 = 0.345;
+        // The action buttons this staff member can use, in groups (a
+        // heading, then five to a row), under the player's details.
+        private _y = 64 + CARD_H + 18;
+        private _group = "";
+        private _n = 0;
         {
-            _x params ["_tab", "_label"];
-            if ((_buttons findIf { (_x select 3) == _tab && { (_x select 2) call _can } }) >= 0) then {
-                private _btn = _display ctrlCreate ["ALife_RscButton", IDC_TAB + _forEachIndex];
-                _btn ctrlSetPosition [safezoneX + safezoneW * _x0, safezoneY + safezoneH * 0.16, safezoneW * 0.08, safezoneH * 0.034];
-                _btn ctrlCommit 0;
-                _btn ctrlSetText _label;
-                _btn ctrlAddEventHandler ["ButtonClick", { ["tab", ctrlIDC (_this select 0) - IDC_TAB] call ALife_fnc_admin; }];
-                _x0 = _x0 + 0.084;
-            };
-        } forEach _tabs;
-
-        // The action buttons this staff member can use: per tab, in groups
-        // (a heading, then four to a row). The Player tab starts under the
-        // player's details.
-        private _w = (0.52 - 3 * 0.006) / 4;
-        // Per tab: [next y, current group, buttons in its current row].
-        private _at = createHashMapFromArray [["player", [0.415, "", 0]], ["self", [0.205, "", 0]], ["world", [0.205, "", 0]]];
-        private _heading = 0;
-        {
-            _x params ["_id", "_label", "_perm", "_tab", "_group"];
+            _x params ["_id", "_label", "_perm", "_grp"];
             if (_perm call _can) then {
-                (_at get _tab) params ["_y0", "_lastGroup", "_n"];
-                if (_group != _lastGroup) then {
-                    if (_n > 0) then { _y0 = _y0 + 0.042; };     // finish the last row
-                    if (_lastGroup != "") then { _y0 = _y0 + 0.012; };
-                    private _h = _display ctrlCreate ["ALife_RscText", IDC_HEADING + _heading];
-                    _heading = _heading + 1;
-                    _h ctrlSetPosition [safezoneX + safezoneW * 0.345, safezoneY + safezoneH * _y0, safezoneW * 0.3, safezoneH * 0.026];
-                    _h ctrlSetFontHeight 0.026;
-                    _h ctrlSetTextColor [0.984, 0.749, 0.141, 1];
-                    _h ctrlSetText toUpper _group;
-                    _h ctrlCommit 0;
-                    _h setVariable ["alife_tab", _tab];
-                    _y0 = _y0 + 0.03;
+                if (_grp != _group) then {
+                    if (_n > 0) then { _y = _y + CHIP_H + 14; };
+                    private _h = _display ctrlCreate ["ALife_AP_Text", -1];
+                    [_h, RIGHT_X + 2, _y, RIGHT_W, 22] call _fnc_place;
+                    _h ctrlSetFont "PuristaMedium";
+                    _h ctrlSetFontHeight PY(14);
+                    _h ctrlSetTextColor [0.6, 0.66, 0.78, 1];
+                    _h ctrlSetText toUpper _grp;
+                    _y = _y + 24;
+                    _group = _grp;
                     _n = 0;
                 };
-                private _btn = _display ctrlCreate ["ALife_RscButton", IDC_BUTTON + _forEachIndex];
-                _btn ctrlSetPosition [safezoneX + safezoneW * (0.345 + _n * (_w + 0.006)), safezoneY + safezoneH * _y0, safezoneW * _w, safezoneH * 0.036];
-                _btn ctrlCommit 0;
-                _btn ctrlSetText ([_id, _label] call _fnc_toggleText);
-                _btn setVariable ["alife_tab", _tab];
-                _btn ctrlSetBackgroundColor ([[1, 1, 1, 0.08], [0.6, 0.15, 0.15, 0.6]] select (_id in ["kick", "ban", "deleteVeh"]));
+                if (_n == 5) then { _n = 0; _y = _y + CHIP_H + 8; };
+                private _cx = RIGHT_X + _n * (CHIP_W + CHIP_GAP);
+                private _danger = _id in ["kick", "ban"];
+                private _pic = _display ctrlCreate ["ALife_AP_Picture", -1];
+                [_pic, _cx, _y, CHIP_W, CHIP_H] call _fnc_place;
+                _pic ctrlSetText (["ui\admin\chip_line_ca.paa", "ui\admin\chip_fill_ca.paa"] select _danger);
+                _pic ctrlSetTextColor ([[1, 1, 1, 0.55], [0.86, 0.26, 0.26, 0.85]] select _danger);
+                private _btn = _display ctrlCreate ["ALife_AP_Chip", IDC_BUTTON + _forEachIndex];
+                [_btn, _cx + 3, _y + 2, CHIP_W - 6, CHIP_H - 4] call _fnc_place;
+                _btn ctrlSetFontHeight PY(16);
+                _btn ctrlSetText _label;
                 _btn ctrlAddEventHandler ["ButtonClick", { ["action", ctrlIDC (_this select 0) - IDC_BUTTON] call ALife_fnc_admin; }];
                 _n = _n + 1;
-                if (_n == 4) then { _n = 0; _y0 = _y0 + 0.042; };
-                _at set [_tab, [_y0, _group, _n]];
             };
         } forEach _buttons;
 
         // Who's staff: asked from the server (it isn't public).
         [player, "staff", objNull, []] remoteExecCall ["ALife_fnc_adminAction", 2];
-        ["tab", (_tabs findIf { (_x select 0) == (missionNamespace getVariable ["ALife_adminTab", "player"]) }) max 0] call ALife_fnc_admin;
         ["refresh"] call ALife_fnc_admin;
+        ctrlSetFocus (_display displayCtrl IDC_SEARCH);
         // Keep the list and the selected player's details fresh while open.
         [] spawn {
             private _n = 0;
@@ -269,27 +302,6 @@ switch (_mode) do {
         };
     };
 
-    case "tab": {
-        if (isNull _display) exitWith {};
-        private _tab = (_tabs param [_arg, ["player"]]) select 0;
-        ALife_adminTab = _tab;
-        {
-            private _c = _x;
-            private _t = _c getVariable ["alife_tab", ""];
-            if (_t != "") then { _c ctrlShow (_t == _tab); };
-        } forEach (allControls _display);
-        (_display displayCtrl IDC_DETAILS) ctrlShow (_tab == "player");
-        {
-            private _btn = _display displayCtrl (IDC_TAB + _forEachIndex);
-            if (!isNull _btn) then {
-                private _on = (_x select 0) == _tab;
-                _btn ctrlSetBackgroundColor ([[1, 1, 1, 0.08], [0.984, 0.749, 0.141, 0.85]] select _on);
-                _btn ctrlSetTextColor ([[1, 1, 1, 1], [0.06, 0.09, 0.165, 1]] select _on);
-            };
-        } forEach _tabs;
-        call _fnc_closeForm;
-    };
-
     case "staff": {
         ALife_adminStaff = _arg;
         ["refresh"] call ALife_fnc_admin;
@@ -298,16 +310,15 @@ switch (_mode) do {
     case "refresh": {
         if (isNull _display) exitWith {};
         (_display displayCtrl IDC_STATS) ctrlSetStructuredText parseText format [
-            "<t align='right' color='#8b98b3'><t color='#ffffff' font='RobotoCondensedBold'>%1</t> online   ·   server up <t color='#ffffff'>%2h %3m</t></t>",
-            count allPlayers, floor (serverTime / 3600), floor ((serverTime mod 3600) / 60)];
+            "<t align='right' size='%4' color='#8b98b3'><t color='#ffffff' font='PuristaMedium'>%1</t> online   ·   server up <t color='#ffffff'>%2h %3m</t></t>",
+            count allPlayers, floor (serverTime / 3600), floor ((serverTime mod 3600) / 60), 16 call _sz];
         private _list = _display displayCtrl IDC_LIST;
         private _search = toLower ctrlText (_display displayCtrl IDC_SEARCH);
         private _filter = (_display displayCtrl IDC_FILTER) lbData lbCurSel (_display displayCtrl IDC_FILTER);
         private _staff = missionNamespace getVariable ["ALife_adminStaff", []];
         private _players = allPlayers select {
             private _p = _x;
-            (!isObjectHidden _p || { _p == player } || { "game.admin" call _can })
-            && { _search == "" || { (toLower (_p getVariable ["alife_name", name _p])) find _search >= 0 } || { (getPlayerUID _p) find _search >= 0 } }
+            (_search == "" || { (toLower (_p getVariable ["alife_name", name _p])) find _search >= 0 } || { (getPlayerUID _p) find _search >= 0 })
             && { switch (_filter) do {
                 case "": { true };
                 case "staff": { getPlayerUID _p in _staff };
@@ -337,7 +348,7 @@ switch (_mode) do {
             if ("staff" in _flags) then { _list lnbSetColor [[_row, 0], [0.984, 0.749, 0.141, 1]]; };
             if (getPlayerUID _p == _selected) then { _list lnbSetCurSelRow _row; };
         } forEach _players;
-        (_display displayCtrl IDC_COUNT) ctrlSetText format ["PLAYERS (%1%2)", count _players, ["", format [" of %1", count allPlayers]] select (count _players != count allPlayers)];
+        (_display displayCtrl IDC_COUNT) ctrlSetText format ["PLAYERS (%1%2)", count _players, ["", format [" OF %1", count allPlayers]] select (count _players != count allPlayers)];
         ["select", true] call ALife_fnc_admin;
     };
 
@@ -372,8 +383,9 @@ switch (_mode) do {
                 [player, "licences", _t, []] remoteExecCall ["ALife_fnc_adminAction", 2];
             };
         };
+        private _s16 = 16 call _sz;
         (_display displayCtrl IDC_DETAILS) ctrlSetStructuredText parseText (if (isNull _t) then {
-            "<t color='#8b98b3' size='1.1'>Pick a player on the left (search by name or Steam UID). Double-click one to spectate.</t>"
+            format ["<t size='%1' color='#8b98b3'>Pick a player on the left (search by name or Steam UID).<br/>Double-click one to spectate.</t>", 17 call _sz]
         } else {
             private _faction = _t call _fnc_faction;
             private _state = [];
@@ -384,7 +396,7 @@ switch (_mode) do {
             if (isObjectHidden _t) then { _state pushBack "in the spawn menu"; };
             if (vehicle _t != _t) then { _state pushBack format ["in a %1", getText (configFile >> "CfgVehicles" >> typeOf vehicle _t >> "displayName")]; };
             private _get = { ((_info param [3, []]) select { (_x select 0) == _this }) param [0, ["", ""]] select 1 };
-            private _line2 = if (_info isEqualTo []) then { "<t color='#8b98b3'>Loading...</t>" } else {
+            private _money = if (_info isEqualTo []) then { "<t color='#8b98b3'>Loading...</t>" } else {
                 private _bits = [
                     format ["<t color='#8b98b3'>Cash </t>%1", ("cash" call _get) call _fnc_money],
                     format ["<t color='#8b98b3'>Bank </t>%1", ("bank" call _get) call _fnc_money]
@@ -392,7 +404,7 @@ switch (_mode) do {
                 if (("bounty" call _get) isEqualType 0 && { ("bounty" call _get) > 0 }) then { _bits pushBack format ["<t color='#fca5a5'>Bounty %1</t>", ("bounty" call _get) call _fnc_money]; };
                 if (("jail" call _get) isEqualType 0 && { ("jail" call _get) > 0 }) then { _bits pushBack format ["<t color='#fbbf24'>In jail %1 min</t>", ceil (("jail" call _get) / 60)]; };
                 private _names = (_info param [2, []]) apply { getText (missionConfigFile >> "CfgLicences" >> _x >> "displayName") };
-                (_bits joinString "     ") + format ["<br/><t color='#8b98b3'>Licences </t>%1", if (_names isEqualTo []) then { "none" } else { _names joinString ", " }]
+                (_bits joinString "      ") + format ["<br/><t color='#8b98b3'>Licences </t>%1", if (_names isEqualTo []) then { "none" } else { _names joinString ", " }]
             };
             private _tags = [];
             switch (_faction) do { case "cop": { _tags pushBack "<t color='#57a0ff'>Police</t>"; }; case "medic": { _tags pushBack "<t color='#4acf97'>EMS</t>"; }; case "civ": { _tags pushBack "<t color='#b38ce6'>Civilian</t>"; }; };
@@ -401,63 +413,75 @@ switch (_mode) do {
                 if (("gang" call _get) isEqualType "" && { ("gang" call _get) != "" }) then { _tags pushBack format ["[%1] %2", ("gang" call _get) call _safe, ("gangName" call _get) call _safe]; };
             };
             if (getPlayerUID _t in (missionNamespace getVariable ["ALife_adminStaff", []])) then { _tags pushBack "<t color='#fbbf24'>Staff</t>"; };
-            format ["<t font='RobotoCondensedBold' size='1.35'>%1</t>   <t size='1.05'>%2</t><br/><t color='#8b98b3'>UID </t>%3   <t color='#8b98b3'>Health </t>%4%%   <t color='#8b98b3'>Grid </t>%5   <t color='#8b98b3'>Distance </t>%6 m%7<br/>%8",
+            format ["<t size='%9' font='PuristaMedium'>%1</t><t size='%10'>     %2</t><br/><t size='%10'><t color='#8b98b3'>UID </t>%3     <t color='#8b98b3'>Health </t>%4%%     <t color='#8b98b3'>Grid </t>%5     <t color='#8b98b3'>Distance </t>%6 m%7<br/>%8</t>",
                 (_t getVariable ["alife_name", name _t]) call _safe, _tags joinString "  ·  ", getPlayerUID _t, round ((1 - damage _t) * 100),
                 mapGridPosition _t, round (player distance _t),
-                if (_state isEqualTo []) then { "" } else { "<br/>" + (_state joinString ", ") }, _line2]
+                if (_state isEqualTo []) then { "" } else { "<br/>" + (_state joinString ", ") }, _money, 26 call _sz, _s16]
         });
-        // The inputs row names who it's for.
+        // The inputs box names who it's for.
         private _pending = missionNamespace getVariable ["ALife_adminPending", -1];
         if (_pending >= 0) then {
-            (_buttons select _pending) params ["", "_label", "", "_tab"];
-            (_display displayCtrl IDC_FORMLABEL) ctrlSetStructuredText parseText format ["<t font='RobotoCondensedBold'>%1</t>%2",
-                _label, if (_tab == "player") then { if (isNull _t) then { "<t color='#fca5a5'>  - pick a player</t>" } else { "<t color='#8b98b3'>  ·  </t>" + ((_t getVariable ["alife_name", name _t]) call _safe) } } else { "" }];
+            (_buttons select _pending) params ["", "_label"];
+            (_display displayCtrl IDC_FORMLABEL) ctrlSetStructuredText parseText format ["<t size='%3'><t font='PuristaMedium'>%1</t>%2</t>",
+                _label, if (isNull _t) then { "<t color='#fca5a5'>  - pick a player</t>" } else { "<t color='#8b98b3'>  ·  </t>" + ((_t getVariable ["alife_name", name _t]) call _safe) }, _s16];
         };
     };
 
     case "cancel": { if (!isNull _display) then { call _fnc_closeForm; }; };
 
-    // A button: run it, or open the inputs row for what it needs.
+    // A button: run it, or open the inputs box for what it needs.
     case "action": {
         if (isNull _display) exitWith {};
-        (_buttons param [_arg, []]) params [["_id", ""], ["_label", ""], ["_perm", ""], ["_tab", ""], "", ["_inputs", []]];
+        (_buttons param [_arg, []]) params [["_id", ""], ["_label", ""], ["_perm", ""], "", ["_inputs", []]];
         if (_id == "" || { !(_perm call _can) }) exitWith {};
-        if (_tab == "player" && { isNull call _fnc_target }) exitWith { ["Pick a player first.", "warning"] call ALife_fnc_toast; };
+        if (isNull call _fnc_target) exitWith { ["Pick a player first.", "warning"] call ALife_fnc_toast; };
         if (_inputs isEqualTo []) exitWith {
             call _fnc_closeForm;
             ["run", _arg] call ALife_fnc_admin;
         };
-        // Lay the inputs out left to right: text fills what's left.
+        // Lay the inputs out left to right on white fields (the dialog's
+        // own FieldBack pictures, behind them): text fills what's left;
+        // Confirm and Cancel on the right.
         call _fnc_closeForm;
         ALife_adminPending = _arg;
-        private _widths = createHashMapFromArray [["amount", 0.07], ["account", 0.09], ["ban", 0.09], ["item", 0.15], ["licence", 0.15]];
+        private _fy = WIN_H - 24 - FORM_H + 52;
+        private _cancelX = RIGHT_X + RIGHT_W - 14 - 100;
+        private _confirmX = _cancelX - 8 - 150;
+        private _widths = createHashMapFromArray [["amount", 110], ["account", 150], ["ban", 130], ["item", 220], ["licence", 220]];
         private _fixed = 0;
-        { _fixed = _fixed + (_widths getOrDefault [_x, 0]) + 0.006; } forEach _inputs;
-        private _textW = (0.52 - 0.156 - _fixed) max 0.12;
-        private _x0 = 0.345;
+        { _fixed = _fixed + (_widths getOrDefault [_x, 0]) + 8; } forEach _inputs;
+        private _textW = (_confirmX - 12 - (RIGHT_X + 14) - _fixed) max 160;
+        private _fx = RIGHT_X + 14;
         {
             private _c = _display displayCtrl (_inputIdc get _x);
             private _w = _widths getOrDefault [_x, _textW];
-            _c ctrlSetPosition [safezoneX + safezoneW * _x0, safezoneY + safezoneH * 0.835, safezoneW * _w, safezoneH * 0.036];
-            _c ctrlCommit 0;
+            private _field = _display displayCtrl (IDC_FIELD + _forEachIndex);
+            [_field, _fx, _fy, _w, FIELD_H] call _fnc_place;
+            _field ctrlShow true;
+            private _combo = ctrlType _c == 4;
+            [_c, _fx + ([4, 6] select _combo), _fy, _w - ([8, 12] select _combo), FIELD_H] call _fnc_place;
             _c ctrlShow true;
             _c ctrlSetTooltip (switch (_x) do {
                 case "message": { "The message" };
                 case "reason": { "The reason (they see it, and it's logged)" };
                 case "note": { "A note for the log (optional)" };
                 case "amount": { "Amount" };
-                case "vehclass": { "Vehicle class, e.g. C_Offroad_01_F" };
                 default { "" };
             });
-            _x0 = _x0 + _w + 0.006;
+            _fx = _fx + _w + 8;
         } forEach _inputs;
         if (("amount" in _inputs) && { ctrlText (_display displayCtrl IDC_AMOUNT) == "" }) then { (_display displayCtrl IDC_AMOUNT) ctrlSetText "1"; };
-        { (_display displayCtrl _x) ctrlShow true; } forEach [IDC_FORMBACK, IDC_FORMLABEL, IDC_CONFIRM, IDC_CANCEL];
+        private _danger = _id in ["kick", "ban"];
+        [_display displayCtrl IDC_CONFIRMFILL, _confirmX, _fy, 150, FIELD_H] call _fnc_place;
+        [_display displayCtrl IDC_CONFIRM, _confirmX, _fy, 150, FIELD_H] call _fnc_place;
+        [_display displayCtrl IDC_CANCELLINE, _cancelX, _fy, 100, FIELD_H] call _fnc_place;
+        [_display displayCtrl IDC_CANCEL, _cancelX, _fy, 100, FIELD_H] call _fnc_place;
+        (_display displayCtrl IDC_CONFIRMFILL) ctrlSetTextColor ([[1, 1, 1, 1], [0.86, 0.26, 0.26, 1]] select _danger);
         (_display displayCtrl IDC_CONFIRM) ctrlSetText _label;
-        (_display displayCtrl IDC_CONFIRM) ctrlSetBackgroundColor ([[0.984, 0.749, 0.141, 0.85], [0.75, 0.2, 0.2, 0.9]] select (_id in ["kick", "ban"]));
-        (_display displayCtrl IDC_CONFIRM) ctrlSetTextColor ([[0.06, 0.09, 0.165, 1], [1, 1, 1, 1]] select (_id in ["kick", "ban"]));
+        (_display displayCtrl IDC_CONFIRM) ctrlSetTextColor ([[0.051, 0.082, 0.157, 1], [1, 1, 1, 1]] select _danger);
+        { (_display displayCtrl _x) ctrlShow true; } forEach [IDC_FORMBACK, IDC_FORMLABEL, IDC_CONFIRM, IDC_CANCEL, IDC_CONFIRMFILL, IDC_CANCELLINE];
         ["select", true] call ALife_fnc_admin;
-        if ((_inputs select 0) in ["message", "reason", "note", "amount", "vehclass"]) then { ctrlSetFocus (_display displayCtrl (_inputIdc get (_inputs select 0))); };
+        if ((_inputs select 0) in ["message", "reason", "note", "amount"]) then { ctrlSetFocus (_display displayCtrl (_inputIdc get (_inputs select 0))); };
     };
 
     case "confirm": {
@@ -467,59 +491,38 @@ switch (_mode) do {
         ["run", _i] call ALife_fnc_admin;
     };
 
-    // Do it (the server checks it again).
+    // Check the inputs, then do it (the server checks it again).
     case "run": {
         if (isNull _display) exitWith {};
-        (_buttons param [_arg, []]) params [["_id", ""], ["_label", ""], ["_perm", ""], ["_tab", ""], "", ["_inputs", []]];
+        (_buttons param [_arg, []]) params [["_id", ""], ["_label", ""], ["_perm", ""], "", ["_inputs", []]];
         if (_id == "" || { !(_perm call _can) }) exitWith {};
         private _t = call _fnc_target;
         private _reason = ctrlText (_display displayCtrl IDC_REASON);
         private _amount = floor parseNumber ctrlText (_display displayCtrl IDC_AMOUNT);
-        private _needsTarget = _tab == "player";
-        if (_needsTarget && { isNull _t }) exitWith { ["Pick a player first.", "warning"] call ALife_fnc_toast; };
-        if (("reason" in _inputs || { "message" in _inputs }) && { _reason == "" }) exitWith {
+        if (isNull _t) exitWith { ["Pick a player first.", "warning"] call ALife_fnc_toast; };
+        if (("reason" in _inputs || { "message" in _inputs }) && { (_reason splitString " ") isEqualTo [] }) exitWith {
             [["Type a reason first.", "Type the message first."] select ("message" in _inputs), "warning"] call ALife_fnc_toast;
         };
         if ("amount" in _inputs && { _amount < 1 }) exitWith { ["Enter an amount (1 or more).", "warning"] call ALife_fnc_toast; };
-        // Delete vehicle: a second click within 4 s confirms.
-        if (_id == "deleteVeh") then {
-            private _pending = missionNamespace getVariable ["ALife_adminConfirm", []];
-            if ((_pending param [0, ""]) == _id && { diag_tickTime - (_pending param [1, 0]) < 4 }) then {
-                ALife_adminConfirm = [];
-            } else {
-                ALife_adminConfirm = [_id, diag_tickTime];
-                _id = "";
-                [format ["Press %1 again to confirm.", _label], "warning"] call ALife_fnc_toast;
-            };
-        };
-        if (_id == "") exitWith {};
-        if (_inputs isNotEqualTo []) then {
-            call _fnc_closeForm;
-            (_display displayCtrl IDC_REASON) ctrlSetText "";
-        };
         private _args = switch (_id) do {
             case "ban": { [_reason, (_display displayCtrl IDC_BAN) lbValue lbCurSel (_display displayCtrl IDC_BAN)] };
             case "compensate": { [_reason, _amount, (_display displayCtrl IDC_ACCOUNT) lbData lbCurSel (_display displayCtrl IDC_ACCOUNT)] };
             case "give": { [(_display displayCtrl IDC_ITEM) lbData lbCurSel (_display displayCtrl IDC_ITEM), _amount] };
             case "giveLicence": { [(_display displayCtrl IDC_LICENCE) lbData lbCurSel (_display displayCtrl IDC_LICENCE)] };
             case "giveCash": { [_reason, _amount] };
-            case "spawnVehicle": { [ctrlText (_display displayCtrl IDC_VEHCLASS)] };
             default { [_reason] };
         };
-        ["exec", [_id, [objNull, _t] select _needsTarget, _args]] call ALife_fnc_admin;
-        // Toggle labels.
-        if (!isNull _display) then {
-            {
-                private _btn = _display displayCtrl (IDC_BUTTON + _forEachIndex);
-                if (!isNull _btn) then { _btn ctrlSetText ([_x select 0, _x select 1] call _fnc_toggleText); };
-            } forEach _buttons;
+        if (_inputs isNotEqualTo []) then {
+            call _fnc_closeForm;
+            (_display displayCtrl IDC_REASON) ctrlSetText "";
         };
+        ["exec", [_id, _t, _args]] call ALife_fnc_admin;
     };
 
     case "exec": {
         _arg params [["_id", "", [""]], ["_t", objNull, [objNull]], ["_args", [], [[]]]];
         private _vehicle = if (vehicle player != player) then { vehicle player } else { cursorObject };
-        if (_id in ["repair", "refuel", "deleteVeh"] && { isNull _vehicle || { !(_vehicle isKindOf "LandVehicle" || { _vehicle isKindOf "Air" } || { _vehicle isKindOf "Ship" }) } }) exitWith {
+        if (_id in ["repair", "refuel", "deleteVeh", "unflip"] && { isNull _vehicle || { !(_vehicle isKindOf "LandVehicle" || { _vehicle isKindOf "Air" } || { _vehicle isKindOf "Ship" }) } }) exitWith {
             ["Look at a vehicle (or sit in one) first.", "warning"] call ALife_fnc_toast;
         };
         switch (_id) do {
@@ -532,13 +535,14 @@ switch (_mode) do {
                 closeDialog 0;
                 _t switchCamera "EXTERNAL";
                 ALife_adminSpectating = true;
-                [format ["Spectating %1. Phone -> Admin -> Stop spectating to come back.", name _t], "info"] call ALife_fnc_toast;
+                [format ["Spectating %1. Admin panel -> Stop Spectating to come back.", name _t], "info"] call ALife_fnc_toast;
             };
             case "stopSpectate": {
                 player switchCamera "INTERNAL";
                 ALife_adminSpectating = false;
             };
             case "vehicles": {
+                closeDialog 0;
                 ["openAdmin", [getPlayerUID _t, _t getVariable ["alife_name", name _t]]] call ALife_fnc_garageMenu;
             };
             case "healSelf": { player setDamage 0; ["Healed.", "success"] call ALife_fnc_toast; };
@@ -603,7 +607,7 @@ switch (_mode) do {
             case "players": { ["open"] call ALife_fnc_admin; };
             // Everything else: the server checks and does it.
             default {
-                if (_id in ["repair", "refuel", "deleteVeh"]) then { _args = [_vehicle]; };
+                if (_id in ["repair", "refuel", "deleteVeh", "unflip"]) then { _args = [_vehicle]; };
                 [player, _id, _t, _args] remoteExecCall ["ALife_fnc_adminAction", 2];
             };
         };

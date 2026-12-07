@@ -39,7 +39,8 @@ Both run the admin's actions on the admin's own machine, with fixed admin levels
 
 ## The new menu
 
-One window, the player list always on the left, tabs on the right.
+One window, the player list always on the left, tabs on the right. (Built as phase 1; the
+admin panel below replaced the tabs: Self / World are panel rows now.)
 
 ```
 ADMIN · Owner                     42 online · up 3h 12m                          [x]
@@ -110,28 +111,39 @@ player window above is now its **Players** row.
 - **Rows:**
   - Self: God Mode, Invisible, Map Teleport, Self Revive, Free Cam, Virtual Arsenal,
     Player Markers, Stop Spectating, Self Disconnect.
-  - Players: Players (the player window), Revive Near Players, Message, Warn, Teleport To,
-    Bring, Spectate, Heal / Revive, Freeze, Give Virtual Arsenal, Kick, Ban, Ban ID (Steam64,
-    online or not), Give Car (into their garage), Give License, Give Whitelist (police / EMS
-    level), Give Cash, Compensate, Give Item, Their Vehicles.
-  - Vehicles: Vehicle Spawn (picked from the shops' list), Repair, Refuel, Delete.
-  - Server: Mass Message, Change Time (global), Admin Console.
+  - Players: Players (the player window), Revive Near Players, Revive All Players, Message,
+    Warn, Teleport To, Bring, Spectate, Eject From Vehicle, Heal / Revive, Freeze, Give Virtual
+    Arsenal, Kick, Ban, Ban ID (Steam64, online or not), Give Vehicle (theirs, recorded: next to
+    them, locked, or into their garage), Give License, Give Whitelist (police / EMS level),
+    Give Cash, Compensate, Give Item, Their Vehicles.
+  - Vehicles: Vehicle Spawn (picked from the shops' list), Repair, Refuel, Unflip, Delete.
+  - Server: Mass Message, Change Time (global), Change Weather (global), Admin Console.
 - **New permissions used:**
 
   | Row | Permission |
   |---|---|
-  | Revive Near Players | `game.heal` (everyone within 50 m) |
+  | Revive Near Players / All Players | `game.heal` (near: everyone within 50 m) |
+  | Eject From Vehicle | `game.teleport` |
+  | Unflip Vehicle | `game.vehicles` |
   | Ban ID | `bans.issue` (Permanent needs `bans.permanent`) |
-  | Give Car, Give Virtual Arsenal | `game.spawn` |
+  | Give Vehicle, Give Virtual Arsenal | `game.spawn` |
   | Give Whitelist | `players.edit_police` / `players.edit_medic` |
-  | Change Time | `server.control` |
+  | Change Time, Change Weather | `server.control` |
   | Admin Console | `dev.tools`; every run is logged in full to the staff log first |
   | Free Cam | `game.spectate` (logged) |
 
   Gear from a staff-given arsenal isn't flagged by the anticheat for that life.
 - **Look:** no custom fonts are possible in a mission, so it uses PuristaLight / PuristaMedium.
   Rounded corners are images (`tools/phone_icons/make_admin.py` → `ui/admin/*.paa`). Like any
-  Arma dialog, it has the mouse, so you can't walk while it's open.
+  Arma dialog, it has the mouse, so you can't walk while it's open. The search box has the
+  keyboard as soon as it opens.
+- **The player window** (Players) has the same look, laid out in 1080p pixels: the player list
+  on the left, the selected player's details, the player actions as buttons in groups
+  (Moderate, Move, Care & economy, More) and the inputs box at the bottom. The Self / World
+  tabs are gone: those tools are the panel's rows.
+- Both windows keep their display in `uiNamespace`: `findDisplay` doesn't find a dialog during
+  its own onLoad, which is why the first version drew the panel's rows only after a search and
+  stacked the player window's tabs on top of each other.
 
 ## Left out on purpose
 
