@@ -4,7 +4,10 @@
 //                (WeaponShops, CfgWeapons.hpp), "clothing" (ClothingShops,
 //                CfgClothing.hpp), "vehicles" (CarShops, CfgVehicles.hpp)
 //                or "licences" (a licence office: no shop class; its own
-//                name, side and licences[] -- CfgLicences keys with a price)
+//                name, side and licences[] -- CfgLicences keys with a price;
+//                gate = 1: the NPC's other shops need it -- without it the
+//                NPC only offers a yes / no to buy it, and once it's owned
+//                the entry is gone from the NPC's wheel)
 //   shop      -- the shop's class there (its name, side, licence and stock)
 //   markers[] -- mission.sqm markers it's at
 //   npcs[]    -- and / or units placed in Eden (their variable names): look at
@@ -140,13 +143,15 @@ class CfgShops
     };
 
     // Rebel Training (CfgLicences >> rebel), which every rebel shop and the
-    // rebel garage need: bought at the rebel trader itself.
+    // rebel garage need: without it the rebel trader only offers it (yes /
+    // no); with it, its shops.
     class rebel_training
     {
         type = "licences";
         name = "Rebel Training";
         side = "civ";
         licences[] = { "rebel" };
+        gate = 1;
         markers[] = {};
         npcs[] = { "rebel_trader_1", "rebel_trader_2", "rebel_trader_3", "rebel_trader_4", "rebel_trader_5", "rebel_trader_6" };
         radius = 8;
@@ -186,6 +191,20 @@ class CfgShops
         shipSpawns[] = { "cartel_ship_spawn_1", "cartel_ship_spawn_2", "cartel_ship_spawn_3" };
     };
 
+    // Cartel Connections (CfgLicences >> cartel): the cartel trader's yes /
+    // no, the same as Rebel Training at the rebel trader.
+    class cartel_connections
+    {
+        type = "licences";
+        name = "Cartel Connections";
+        side = "civ";
+        licences[] = { "cartel" };
+        gate = 1;
+        markers[] = {};
+        npcs[] = { "cartel_trader_1", "cartel_trader_2", "cartel_trader_3", "cartel_trader_4", "cartel_trader_5", "cartel_trader_6" };
+        radius = 8;
+    };
+
     // The Cartel Armoury: the rebel stock.
     class cartel_armoury
     {
@@ -216,10 +235,9 @@ class CfgShops
         npcs[] = { "rebel_trader_1", "rebel_trader_2", "rebel_trader_3", "rebel_trader_4", "rebel_trader_5", "rebel_trader_6" };
         radius = 8;
         vehicleSpawns[] = {};
-        // The rebel base's own markers, shared with its garage (CfgGarage >> rebel_garage).
-        landSpawns[] = { "rebel_land_spawn_1", "rebel_land_spawn_2", "rebel_land_spawn_3" };
-        airSpawns[] = { "rebel_air_spawn_1", "rebel_air_spawn_2", "rebel_air_spawn_3" };
-        shipSpawns[] = { "rebel_ship_spawn_1", "rebel_ship_spawn_2", "rebel_ship_spawn_3" };
+        // The rebel base's markers, shared with its garage (CfgGarage >> rebel_garage).
+        landSpawns[] = { "rebel_vehicle_spawn_1", "rebel_vehicle_spawn_2", "rebel_vehicle_spawn_3" };
+        airSpawns[] = { "rebel_vehicle_spawn_1", "rebel_vehicle_spawn_2", "rebel_vehicle_spawn_3" };
     };
 
     class civ_cars

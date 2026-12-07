@@ -248,6 +248,29 @@ if (_npcName != "") then {
         };
     } forEach ("true" configClasses (missionConfigFile >> "CfgShops"));
 };
+// A trader whose shops need a licence it sells (CfgShops licence entry with
+// gate = 1, the rebel / cartel trader): without it, only a yes / no to buy
+// it; with it, its shops (the licence entry hidden).
+private _gates = _npcShops select { (_x select 1) == "licences" && { getNumber (missionConfigFile >> "CfgShops" >> (_x select 0) >> "gate") > 0 } };
+private _owned = (missionNamespace getVariable ["ALife_phone", createHashMap]) getOrDefault ["licences", []];
+private _toBuy = [];
+{
+    private _place = _x select 0;
+    { if !(_x in _owned) then { _toBuy pushBack [_place, _x]; }; } forEach getArray (missionConfigFile >> "CfgShops" >> _place >> "licences");
+} forEach _gates;
+_npcShops = _npcShops select { !(_x in _gates) };
+if (_toBuy isNotEqualTo []) exitWith {
+    (_toBuy select 0) params ["_place", "_key"];
+    private _lcfg = missionConfigFile >> "CfgLicences" >> _key;
+    private _lname = getText (_lcfg >> "displayName");
+    private _swap = (getArray (_lcfg >> "excludes") select { _x in _owned }) apply { getText (missionConfigFile >> "CfgLicences" >> _x >> "displayName") };
+    ["open", format ["Buy %1?", _lname], [
+        ["Yes", { [player, _this select 0, _this select 1] remoteExecCall ["ALife_fnc_buyLicence", 2]; }, [_place, _key]],
+        ["No", {}, []]
+    ], format ["%1 from your %2%3", "$" + ([getNumber (_lcfg >> "price")] call BIS_fnc_numberText), ["cash", "bank"] select (getText (_lcfg >> "payment") == "bank"),
+        if (_swap isEqualTo []) then { "" } else { format [". You'll lose your %1.", _swap joinString ", "] }]] call ALife_fnc_radial;
+    true
+};
 if (_npcName != "" && { _npcShops isNotEqualTo [] || { _isReception } }) exitWith {
     if (count _npcShops == 1 && { !_isReception }) exitWith { ((_npcShops select 0) select 0) call _openShop; true };
     private _options = [];

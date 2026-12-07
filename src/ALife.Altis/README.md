@@ -130,9 +130,10 @@ buttons ($100 / $500 / $1,000 / $5,000), **Deposit**, **Withdraw**, **Deposit al
 - Shops: `config/CfgShops.hpp`. **Medical Supplies** (medics only) at the three hospital spawn
   markers: Medkit $250, paid by cash or bank. Press **Windows** there and pick the shop.
 - The cartel base mirrors the rebels': Cartel Market, Clothing, Vehicles and Armoury at
-  `cartel_trader_*`, all for the `cartel` licence (Cartel Connections, given by staff).
-- Rebel Training (the `rebel` licence, $75,000 from the bank) is bought at the rebel trader
-  (`rebel_trader_*`: Windows -> Rebel Training); every rebel shop and the rebel garage need it.
+  `cartel_trader_*`, all for the `cartel` licence (Cartel Connections, bought at the trader).
+- Rebel Training (`rebel`) and Cartel Connections (`cartel`), $75,000 each from the bank: without
+  one, the rebel / cartel trader only asks whether to buy it (yes / no); with it, the trader's
+  shops. A player holds one or the other: buying one removes the other (no refund).
 - Armouries: the Rebel Armoury (`rebel_trader_*`, Rebel Training), the Cartel Armoury
   (`cartel_trader_*`, the `cartel` licence) and the Gang Armoury at gang hideouts
   (`gang_trader_*`, anyone in a gang) sell one list: `WeaponShops >> rebel` in
