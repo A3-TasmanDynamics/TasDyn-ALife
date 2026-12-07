@@ -142,6 +142,7 @@ its kinds of vehicle: take out, store and sell those there.
 | Garage | NPCs (`_1` to `_6`) | Keeps | Faction |
 |---|---|---|---|
 | Garage | `civ_vehiclegarage` | cars, trucks, quads | civilian |
+| Truck Garage | `civ_truckgarage` | cars, trucks, quads (at the truck dealership) | civilian |
 | Air Garage | `civ_airgarage` | aircraft | civilian |
 | Boat Garage | `civ_boatgarage` | boats | civilian |
 | Rebel Garage | `rebel_garage` | every vehicle (Rebel Training) | civilian |
