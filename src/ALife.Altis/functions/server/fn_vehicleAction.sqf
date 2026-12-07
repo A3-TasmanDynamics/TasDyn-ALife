@@ -5,6 +5,10 @@
 
         "push"     - an empty vehicle within 10 m, pushed away from the
                      player (where it's local: ALife_fnc_vehicleApply)
+        "unflip"   - an empty land vehicle within 10 m that's on its side or
+                     roof is set back on its wheels where it's local
+                     (ALife_fnc_vehicleApply), in god mode until it's upright
+                     and has settled
         "giveKey"  - the owner gives a key to a player within Keys >> giveRange
                      of them, wherever the vehicle is (also from the phone's
                      Keys app);
@@ -47,6 +51,17 @@ switch (_action) do {
         private _velocity = (vectorNormalized _dir) vectorMultiply ([2.5, 4] select _boat);
         _velocity set [2, [0.4, 0.6] select _boat];
         if (local _vehicle) then { _vehicle setVelocity _velocity; } else { ["push", _vehicle, _velocity] remoteExecCall ["ALife_fnc_vehicleApply", _vehicle]; };
+    };
+
+    case "unflip": {
+        if (crew _vehicle isNotEqualTo []) exitWith { "Someone's in it." call _fnc_reply; };
+        if (!(_vehicle isKindOf "LandVehicle")) exitWith {};
+        if ((vectorUp _vehicle select 2) >= 0.5) exitWith { format ["The %1 isn't flipped.", _name] call _fnc_reply; };
+        if (_vehicle getVariable ["alife_unflipping", false]) exitWith {};
+        if (speed _vehicle > 3) exitWith { "Wait for it to stop moving." call _fnc_reply; };
+        diag_log format ["[ALife] %1 unflipped %2 (%3)", _uid, typeOf _vehicle, _vehicle getVariable ["alife_plate", ""]];
+        if (local _vehicle) then { ["unflip", _vehicle] call ALife_fnc_vehicleApply; } else { ["unflip", _vehicle] remoteExecCall ["ALife_fnc_vehicleApply", _vehicle]; };
+        [format ["Unflipping the %1.", _name], "success"] call _fnc_reply;
     };
 
     case "giveKey": {

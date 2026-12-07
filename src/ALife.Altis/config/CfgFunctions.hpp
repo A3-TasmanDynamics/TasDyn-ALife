@@ -101,7 +101,7 @@ class CfgFunctions
             class useItem {};         // the Use button: progress bar, then the server
             class radial {};          // the Windows-key radial menu
             class vehicleMenu {};     // a vehicle's radial menu
-            class vehicleApply {};    // server -> client: push a vehicle where it's local
+            class vehicleApply {};    // server -> client: push / unflip a vehicle where it's local
             class personMenu {};      // a player's radial menu
             class personAct {};       // timed things done to a player (heal)
             class restrained {};      // server -> client: you're restrained

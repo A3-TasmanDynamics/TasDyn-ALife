@@ -8,6 +8,8 @@
         Trunk           - its storage (the server checks the lock)
         Repair          - with a Toolkit
         Push            - an empty vehicle or boat, away from you
+        Unflip          - an empty land vehicle on its side or roof: back on
+                          its wheels, in god mode until it has settled
         Give Keys       - the owner: to a player within 10 m
         Refuel          - with a Fuel Can
         Lockpick        - with a Lockpick, when it's locked
@@ -52,6 +54,11 @@ switch (_mode) do {
         _options pushBack ["Repair", { ["toolkit", _this] call ALife_fnc_useItem; }, _vehicle];
         if (crew _vehicle isEqualTo []) then {
             _options pushBack ["Push", { [player, "push", _this] remoteExecCall ["ALife_fnc_vehicleAction", 2]; }, _vehicle];
+        };
+        // On its side or roof (tilted past 60 degrees): only then.
+        if (crew _vehicle isEqualTo [] && { _vehicle isKindOf "LandVehicle" } && { (vectorUp _vehicle select 2) < 0.5 }
+            && { !(_vehicle getVariable ["alife_unflipping", false]) }) then {
+            _options pushBack ["Unflip", { [player, "unflip", _this] remoteExecCall ["ALife_fnc_vehicleAction", 2]; }, _vehicle];
         };
         if (_owner) then {
             _options pushBack ["Give Keys", { ["keys", _this] call ALife_fnc_vehicleMenu; }, _vehicle];
