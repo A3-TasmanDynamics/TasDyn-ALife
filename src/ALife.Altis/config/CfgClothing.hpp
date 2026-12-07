@@ -5,12 +5,105 @@
 //   side     -- "civ" / "cop" / "medic": who can use it
 //   licence  -- needed to use the shop at all (CfgLicences key, "" = none)
 //   level    -- minimum cop_level / medic_level to use it (0 = any)
+//   lists[]  -- optional: shared lists it sells too (ClothingLists, below)
 //   uniforms[], headgear[], goggles[], vests[], backpacks[]
 //
 // Each row: {classname, "name" ("" = Arma's own), price,
 //            "licence" ("" = none), level (0 = any)}
 //
 // Where each shop is: CfgShops.
+
+// Shared lists: rows several clothing shops sell, kept in one place. A shop
+// names the ones it wants in lists[] and sells them after its own rows; a
+// class in both keeps the shop's own row (ALife_fnc_clothingRows).
+//   list   -- which of the shop's lists it fills: "uniforms", "headgear",
+//             "goggles", "vests" or "backpacks"
+//   rows[] -- rows, the same as a shop's
+
+class ClothingLists
+{
+    // Civilian headgear: the Clothing Store, Rebel Clothing and Cartel Clothing.
+    class civ_headgear
+    {
+        list = "headgear";
+        rows[] = {
+            {"H_Cap_red"                      , "", 100, "", 0},  // Cap (Red)
+            {"H_Cap_blu"                      , "", 100, "", 0},  // Cap (Blue)
+            {"H_Cap_grn"                      , "", 100, "", 0},  // Cap (Green)
+            {"H_Cap_blk"                      , "", 100, "", 0},  // Cap (Black)
+            {"H_Cap_oli"                      , "", 100, "", 0},  // Cap (Olive)
+            {"H_Cap_tan"                      , "", 100, "", 0},  // Cap (Tan)
+            {"H_Cap_surfer"                   , "", 100, "", 0},  // Cap (Surfer)
+            {"H_Cap_Lyfe"                     , "", 100, "", 0},  // Cap (Lyfe)
+            {"H_Cap_MaldenTours"              , "", 100, "", 0},  // Cap (Malden Tours)
+            {"H_Cap_grn_BI"                   , "", 100, "", 0},  // Cap (BI)
+            {"H_Cap_blk_CMMG"                 , "", 100, "", 0},  // Cap (CMMG)
+            {"H_Cap_blk_ION"                  , "", 100, "", 0},  // Cap (ION)
+            {"H_Cap_press"                    , "", 1000, "", 0},  // Cap (Press)
+            {"H_Bandanna_gry"                 , "", 150, "", 0},  // Bandana (Black)
+            {"H_Bandanna_blu"                 , "", 150, "", 0},  // Bandana (Blue)
+            {"H_Bandanna_sand"                , "", 150, "", 0},  // Bandana (Sand)
+            {"H_Bandanna_surfer"              , "", 150, "", 0},  // Bandana (Surfer)
+            {"H_Bandanna_surfer_blk"          , "", 150, "", 0},  // Bandana (Surfer, Black)
+            {"H_Bandanna_surfer_grn"          , "", 150, "", 0},  // Bandana (Surfer, Green)
+            {"H_Watchcap_blk"                 , "", 100, "", 0},  // Beanie
+            {"H_Watchcap_cbr"                 , "", 100, "", 0},  // Beanie (Coyote)
+            {"H_Watchcap_khk"                 , "", 100, "", 0},  // Beanie (Khaki)
+            {"H_Hat_blue"                     , "", 250, "", 0},  // Hat (Blue)
+            {"H_Hat_brown"                    , "", 250, "", 0},  // Hat (Brown)
+            {"H_Hat_camo"                     , "", 250, "", 0},  // Hat (Camo)
+            {"H_Hat_checker"                  , "", 250, "", 0},  // Hat (Checker)
+            {"H_Hat_grey"                     , "", 250, "", 0},  // Hat (Grey)
+            {"H_Hat_tan"                      , "", 250, "", 0},  // Hat (Tan)
+            {"H_Hat_Safari_olive_F"           , "", 250, "", 0},  // Safari Hat (Olive) -- DLC: Laws of War
+            {"H_Hat_Safari_sand_F"            , "", 250, "", 0},  // Safari Hat (Sand) -- DLC: Laws of War
+            {"H_StrawHat"                     , "", 225, "", 0},  // Straw Hat
+            {"H_StrawHat_dark"                , "", 225, "", 0},  // Straw Hat (Dark)
+            {"H_Booniehat_tan"                , "", 300, "", 0},  // Boonie Hat (Sand)
+            {"H_Construction_basic_yellow_F"  , "", 300, "", 0},  // Hard Hat (Yellow) -- DLC: Laws of War
+            {"H_Construction_basic_orange_F"  , "", 300, "", 0},  // Hard Hat (Orange) -- DLC: Laws of War
+            {"H_Construction_basic_white_F"   , "", 300, "", 0},  // Hard Hat (White) -- DLC: Laws of War
+            {"H_Construction_earprot_yellow_F", "", 300, "", 0},  // Hard Hat (Yellow, Ear Protectors) -- DLC: Laws of War
+            {"H_EarProtectors_yellow_F"       , "", 150, "", 0},  // Ear Protectors (Yellow) -- DLC: Laws of War
+            {"H_RacingHelmet_1_black_F"       , "", 800, "", 0},  // Racing Helmet (Black) -- DLC: Karts
+            {"H_RacingHelmet_1_red_F"         , "", 800, "", 0},  // Racing Helmet (Red) -- DLC: Karts
+            {"H_RacingHelmet_1_white_F"       , "", 800, "", 0},  // Racing Helmet (White) -- DLC: Karts
+            {"H_Helmet_Skate"                 , "", 500, "", 0},  // Skate Helmet -- DLC: Apex
+            {"H_PASGT_basic_blue_press_F"     , "", 1000, "", 0},  // Press Helmet -- DLC: Laws of War
+            {"H_Hat_Tinfoil_F"                , "", 50, "", 0}  // Tin Foil Hat -- DLC: Contact
+        };
+    };
+
+    // Civilian glasses and facewear: the same three shops.
+    class civ_goggles
+    {
+        list = "goggles";
+        rows[] = {
+            {"G_Shades_Black"       , "", 50, "", 0},  // Shades (Black)
+            {"G_Shades_Blue"        , "", 50, "", 0},  // Shades (Blue)
+            {"G_Shades_Green"       , "", 50, "", 0},  // Shades (Green)
+            {"G_Shades_Red"         , "", 50, "", 0},  // Shades (Red)
+            {"G_Sport_Blackred"     , "", 75, "", 0},  // Sport Shades (Vulcan)
+            {"G_Sport_BlackWhite"   , "", 75, "", 0},  // Sport Shades (Shadow)
+            {"G_Sport_Blackyellow"  , "", 75, "", 0},  // Sport Shades (Poison)
+            {"G_Sport_Checkered"    , "", 75, "", 0},  // Sport Shades (Style)
+            {"G_Sport_Greenblack"   , "", 75, "", 0},  // Sport Shades (Yetti)
+            {"G_Sport_Red"          , "", 75, "", 0},  // Sport Shades (Fire)
+            {"G_Squares"            , "", 50, "", 0},  // Square Spectacles
+            {"G_Squares_Tinted"     , "", 50, "", 0},  // Square Shades
+            {"G_Spectacles"         , "", 50, "", 0},  // Spectacle Glasses
+            {"G_Spectacles_Tinted"  , "", 50, "", 0},  // Tinted Spectacles
+            {"G_Aviator"            , "", 100, "", 0},  // Aviator Glasses
+            {"G_Lady_Blue"          , "", 100, "", 0},  // Ladies Shades
+            {"G_Tactical_Clear"     , "", 100, "", 0},  // Tactical Glasses
+            {"G_EyeProtectors_F"    , "", 150, "", 0},  // Safety Goggles -- DLC: Laws of War
+            {"G_Respirator_white_F" , "", 400, "", 0},  // Respirator (White) -- DLC: Laws of War
+            {"G_Respirator_yellow_F", "", 400, "", 0},  // Respirator (Yellow) -- DLC: Laws of War
+            {"G_WirelessEarpiece_F" , "", 300, "", 0},  // Wireless Earpiece -- DLC: Laws of War
+            {"G_I_Diving"           , "", 500, "dive", 0}  // Diving Goggles [AAF] (licence dive)
+        };
+    };
+};
 
 class ClothingShops
 {
@@ -20,6 +113,7 @@ class ClothingShops
         side = "civ";
         licence = "";
         level = 0;
+        lists[] = { "civ_headgear", "civ_goggles" };  // shared: ClothingLists
         uniforms[] = {
             {"U_C_Poloshirt_blue"              , "", 250, "", 0},  // Commoner Clothes (Blue)
             {"U_C_Poloshirt_burgundy"          , "", 275, "", 0},  // Commoner Clothes (Burgundy)
@@ -72,76 +166,6 @@ class ClothingShops
             {"U_C_CBRN_Suit_01_White_F"        , "", 3000, "", 0},  // CBRN Suit (White) -- DLC: Contact
             {"U_I_Wetsuit"                     , "", 2500, "dive", 0}  // Wetsuit [AAF] (licence dive)
         };
-        headgear[] = {
-            {"H_Cap_red"                      , "", 100, "", 0},  // Cap (Red)
-            {"H_Cap_blu"                      , "", 100, "", 0},  // Cap (Blue)
-            {"H_Cap_grn"                      , "", 100, "", 0},  // Cap (Green)
-            {"H_Cap_blk"                      , "", 100, "", 0},  // Cap (Black)
-            {"H_Cap_oli"                      , "", 100, "", 0},  // Cap (Olive)
-            {"H_Cap_tan"                      , "", 100, "", 0},  // Cap (Tan)
-            {"H_Cap_surfer"                   , "", 100, "", 0},  // Cap (Surfer)
-            {"H_Cap_Lyfe"                     , "", 100, "", 0},  // Cap (Lyfe)
-            {"H_Cap_MaldenTours"              , "", 100, "", 0},  // Cap (Malden Tours)
-            {"H_Cap_grn_BI"                   , "", 100, "", 0},  // Cap (BI)
-            {"H_Cap_blk_CMMG"                 , "", 100, "", 0},  // Cap (CMMG)
-            {"H_Cap_blk_ION"                  , "", 100, "", 0},  // Cap (ION)
-            {"H_Cap_press"                    , "", 1000, "", 0},  // Cap (Press)
-            {"H_Bandanna_gry"                 , "", 150, "", 0},  // Bandana (Black)
-            {"H_Bandanna_blu"                 , "", 150, "", 0},  // Bandana (Blue)
-            {"H_Bandanna_sand"                , "", 150, "", 0},  // Bandana (Sand)
-            {"H_Bandanna_surfer"              , "", 150, "", 0},  // Bandana (Surfer)
-            {"H_Bandanna_surfer_blk"          , "", 150, "", 0},  // Bandana (Surfer, Black)
-            {"H_Bandanna_surfer_grn"          , "", 150, "", 0},  // Bandana (Surfer, Green)
-            {"H_Watchcap_blk"                 , "", 100, "", 0},  // Beanie
-            {"H_Watchcap_cbr"                 , "", 100, "", 0},  // Beanie (Coyote)
-            {"H_Watchcap_khk"                 , "", 100, "", 0},  // Beanie (Khaki)
-            {"H_Hat_blue"                     , "", 250, "", 0},  // Hat (Blue)
-            {"H_Hat_brown"                    , "", 250, "", 0},  // Hat (Brown)
-            {"H_Hat_camo"                     , "", 250, "", 0},  // Hat (Camo)
-            {"H_Hat_checker"                  , "", 250, "", 0},  // Hat (Checker)
-            {"H_Hat_grey"                     , "", 250, "", 0},  // Hat (Grey)
-            {"H_Hat_tan"                      , "", 250, "", 0},  // Hat (Tan)
-            {"H_Hat_Safari_olive_F"           , "", 250, "", 0},  // Safari Hat (Olive) -- DLC: Laws of War
-            {"H_Hat_Safari_sand_F"            , "", 250, "", 0},  // Safari Hat (Sand) -- DLC: Laws of War
-            {"H_StrawHat"                     , "", 225, "", 0},  // Straw Hat
-            {"H_StrawHat_dark"                , "", 225, "", 0},  // Straw Hat (Dark)
-            {"H_Booniehat_tan"                , "", 300, "", 0},  // Boonie Hat (Sand)
-            {"H_Construction_basic_yellow_F"  , "", 300, "", 0},  // Hard Hat (Yellow) -- DLC: Laws of War
-            {"H_Construction_basic_orange_F"  , "", 300, "", 0},  // Hard Hat (Orange) -- DLC: Laws of War
-            {"H_Construction_basic_white_F"   , "", 300, "", 0},  // Hard Hat (White) -- DLC: Laws of War
-            {"H_Construction_earprot_yellow_F", "", 300, "", 0},  // Hard Hat (Yellow, Ear Protectors) -- DLC: Laws of War
-            {"H_EarProtectors_yellow_F"       , "", 150, "", 0},  // Ear Protectors (Yellow) -- DLC: Laws of War
-            {"H_RacingHelmet_1_black_F"       , "", 800, "", 0},  // Racing Helmet (Black) -- DLC: Karts
-            {"H_RacingHelmet_1_red_F"         , "", 800, "", 0},  // Racing Helmet (Red) -- DLC: Karts
-            {"H_RacingHelmet_1_white_F"       , "", 800, "", 0},  // Racing Helmet (White) -- DLC: Karts
-            {"H_Helmet_Skate"                 , "", 500, "", 0},  // Skate Helmet -- DLC: Apex
-            {"H_PASGT_basic_blue_press_F"     , "", 1000, "", 0},  // Press Helmet -- DLC: Laws of War
-            {"H_Hat_Tinfoil_F"                , "", 50, "", 0}  // Tin Foil Hat -- DLC: Contact
-        };
-        goggles[] = {
-            {"G_Shades_Black"       , "", 50, "", 0},  // Shades (Black)
-            {"G_Shades_Blue"        , "", 50, "", 0},  // Shades (Blue)
-            {"G_Shades_Green"       , "", 50, "", 0},  // Shades (Green)
-            {"G_Shades_Red"         , "", 50, "", 0},  // Shades (Red)
-            {"G_Sport_Blackred"     , "", 75, "", 0},  // Sport Shades (Vulcan)
-            {"G_Sport_BlackWhite"   , "", 75, "", 0},  // Sport Shades (Shadow)
-            {"G_Sport_Blackyellow"  , "", 75, "", 0},  // Sport Shades (Poison)
-            {"G_Sport_Checkered"    , "", 75, "", 0},  // Sport Shades (Style)
-            {"G_Sport_Greenblack"   , "", 75, "", 0},  // Sport Shades (Yetti)
-            {"G_Sport_Red"          , "", 75, "", 0},  // Sport Shades (Fire)
-            {"G_Squares"            , "", 50, "", 0},  // Square Spectacles
-            {"G_Squares_Tinted"     , "", 50, "", 0},  // Square Shades
-            {"G_Spectacles"         , "", 50, "", 0},  // Spectacle Glasses
-            {"G_Spectacles_Tinted"  , "", 50, "", 0},  // Tinted Spectacles
-            {"G_Aviator"            , "", 100, "", 0},  // Aviator Glasses
-            {"G_Lady_Blue"          , "", 100, "", 0},  // Ladies Shades
-            {"G_Tactical_Clear"     , "", 100, "", 0},  // Tactical Glasses
-            {"G_EyeProtectors_F"    , "", 150, "", 0},  // Safety Goggles -- DLC: Laws of War
-            {"G_Respirator_white_F" , "", 400, "", 0},  // Respirator (White) -- DLC: Laws of War
-            {"G_Respirator_yellow_F", "", 400, "", 0},  // Respirator (Yellow) -- DLC: Laws of War
-            {"G_WirelessEarpiece_F" , "", 300, "", 0},  // Wireless Earpiece -- DLC: Laws of War
-            {"G_I_Diving"           , "", 500, "dive", 0}  // Diving Goggles [AAF] (licence dive)
-        };
         backpacks[] = {
             {"B_Messenger_Black_F"                   , "", 1500, "", 0},  // Messenger Bag (Black) (+4 carry) -- DLC: Laws of War
             {"B_Messenger_Coyote_F"                  , "", 1500, "", 0},  // Messenger Bag (Coyote) (+4 carry) -- DLC: Laws of War
@@ -172,6 +196,7 @@ class ClothingShops
         side = "civ";
         licence = "rebel";
         level = 0;
+        lists[] = { "civ_headgear", "civ_goggles" };  // shared: ClothingLists
         uniforms[] = {
             {"U_BG_Guerilla1_1"             , "", 5000, "", 0},  // Guerilla Garment
             {"U_BG_Guerilla1_2_F"           , "", 5000, "", 0},  // Guerilla Garment (Olive) -- DLC: Laws of War
@@ -294,6 +319,7 @@ class ClothingShops
         side = "civ";
         licence = "cartel";
         level = 0;
+        lists[] = { "civ_headgear", "civ_goggles" };  // shared: ClothingLists
         uniforms[] = {
             {"U_I_C_Soldier_Camo_F"        , "", 11250, "", 0},  // Syndikat Uniform -- DLC: Apex
             {"U_O_CombatUniform_ocamo"     , "", 15000, "", 0},  // Fatigues (Hex) [CSAT]
