@@ -66,7 +66,9 @@
 
 params [["_mode", ""], ["_arg", ""]];
 
-private _display = findDisplay IDD;
+// Kept in uiNamespace: findDisplay doesn't find a dialog until its onLoad
+// has finished (so the rows were only laid out once you typed a search).
+private _display = uiNamespace getVariable ["ALife_adminPanelDisplay", displayNull];
 private _data = missionNamespace getVariable ["ALife_phone", createHashMap];
 private _perms = _data getOrDefault ["perms", []];
 private _owner = (getPlayerUID player) in getArray (missionConfigFile >> "CfgALife" >> "owners");
@@ -89,18 +91,20 @@ private _rows = [
     ["disconnect", "Self Disconnect", "game.admin", "self", []],
     ["players", "Players", "game.admin", "players", []],
     ["reviveNear", "Revive Near Players", "game.heal", "players", []],
+    ["reviveAll", "Revive All Players", "game.heal", "players", []],
     ["message", "Message", "game.admin", "players", ["target", "message"]],
     ["warn", "Warn", "game.warn", "players", ["target", "reason"]],
     ["goto", "Teleport To", "game.teleport", "players", ["target"]],
     ["bring", "Bring", "game.teleport", "players", ["target"]],
     ["spectate", "Spectate", "game.spectate", "players", ["target"]],
+    ["eject", "Eject From Vehicle", "game.teleport", "players", ["target"]],
     ["heal", "Heal / Revive", "game.heal", "players", ["target"]],
     ["freeze", "Freeze / Unfreeze", "game.freeze", "players", ["target"]],
     ["giveArsenal", "Give Virtual Arsenal", "game.spawn", "players", ["target"]],
     ["kick", "Kick", "game.kick", "players", ["target", "reason"]],
     ["ban", "Ban", "bans.issue", "players", ["target", "reason", "ban"]],
     ["banId", "Ban ID", "bans.issue", "players", ["uid", "reason", "ban"]],
-    ["giveCar", "Give Car", "game.spawn", "players", ["target", "car"]],
+    ["giveCar", "Give Vehicle", "game.spawn", "players", ["target", "car", "deliver"]],
     ["giveLicence", "Give License", "game.spawn", "players", ["target", "licence"]],
     ["whitelist", "Give Whitelist", "whitelist", "players", ["target", "dept", "level"]],
     ["giveCash", "Give Cash", "game.spawn", "players", ["target", "amount"]],
@@ -110,9 +114,11 @@ private _rows = [
     ["spawnVehicle", "Vehicle Spawn", "game.spawn", "vehicles", ["vehicle"]],
     ["repair", "Repair Vehicle", "game.vehicles", "vehicles", []],
     ["refuel", "Refuel Vehicle", "game.vehicles", "vehicles", []],
+    ["unflip", "Unflip Vehicle", "game.vehicles", "vehicles", []],
     ["deleteVeh", "Delete Vehicle", "game.vehicles", "vehicles", []],
     ["announce", "Mass Message", "announce.post", "server", ["message"]],
     ["time", "Change Time (GLOBAL)", "server.control", "server", ["hour"]],
+    ["weather", "Change Weather (GLOBAL)", "server.control", "server", ["weather"]],
     ["console", "Admin Console", "dev.tools", "server", ["code", "where"]]
 ];
 private _headings = [["self", "SELF"], ["players", "PLAYERS"], ["vehicles", "VEHICLES"], ["server", "SERVER"]];
@@ -127,7 +133,9 @@ private _inputDefs = createHashMapFromArray [
     ["account", ["Bank account", "combo"]],
     ["licence", ["Licence (taken away if they have it)", "combo"]],
     ["item", ["Item", "combo"]],
-    ["car", ["Vehicle (goes in their garage)", "combo"]],
+    ["car", ["Vehicle", "combo"]],
+    ["deliver", ["Deliver to", "combo"]],
+    ["weather", ["Weather", "combo"]],
     ["vehicle", ["Vehicle (spawns in front of you)", "combo"]],
     ["dept", ["Department", "combo"]],
     ["level", ["Level (0 removes it)", "combo"]],
@@ -214,6 +222,8 @@ private _fnc_choices = {
             [_out, "12"]
         };
         case "where": { [[["Local (your game)", "local"], ["Server", "server"]], "local"] };
+        case "deliver": { [[["Next to them (theirs, locked)", "near"], ["Their garage", "garage"]], "near"] };
+        case "weather": { [[["Clear", "clear"], ["Cloudy", "cloudy"], ["Rain", "rain"], ["Storm", "storm"], ["Fog", "fog"]], "clear"] };
         default { [[], ""] };
     }
 };
@@ -235,8 +245,11 @@ switch (_mode) do {
 
     case "onLoad": {
         _display = _arg;
+        uiNamespace setVariable ["ALife_adminPanelDisplay", _display];
         ALife_adminPanelOpen = true;
         ALife_apInputs = createHashMap;
+        ALife_apCtrls = [];
+        ALife_apSearch = "";
         // Shift + F1 again closes it (this screen takes the keyboard).
         _display displayAddEventHandler ["KeyDown", {
             params ["_d", "_key", "_shift", "_ctrl", "_alt"];
@@ -268,10 +281,15 @@ switch (_mode) do {
         (_display displayCtrl IDC_SEARCH) ctrlAddEventHandler ["KeyUp", {
             params ["_edit"];
             ((ctrlParent _edit) displayCtrl 6208) ctrlShow (ctrlText _edit == ""); // the "Search..." hint
+            // Only when the text changed (not Shift, arrows...).
+            if (ctrlText _edit == (missionNamespace getVariable ["ALife_apSearch", ""])) exitWith {};
+            ALife_apSearch = ctrlText _edit;
             ALife_apOpen = "";
             ["build"] call ALife_fnc_adminPanel;
         }];
         ["build"] call ALife_fnc_adminPanel;
+        // Type to search straight away.
+        ctrlSetFocus (_display displayCtrl IDC_SEARCH);
     };
 
     case "build": {
@@ -502,7 +520,8 @@ switch (_mode) do {
             case "give": { ["item" call _get, _amount] };
             case "giveLicence": { ["licence" call _get] };
             case "giveCash": { ["", _amount] };
-            case "giveCar": { ["car" call _get] };
+            case "giveCar": { ["car" call _get, "deliver" call _get] };
+            case "weather": { ["weather" call _get] };
             case "spawnVehicle": { ["vehicle" call _get] };
             case "whitelist": { ["dept" call _get, parseNumber ("level" call _get)] };
             case "time": { [parseNumber ("hour" call _get)] };

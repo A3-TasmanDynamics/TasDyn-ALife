@@ -31,6 +31,12 @@ CAP = (320, 16, 8, (1024, 64))       # the top / bottom half of a row
 FIELD = (296, 28, 6, (1024, 128))
 SEARCH = (320, 32, 8, (1024, 128))
 BUTTON = (140, 28, 6, (512, 128))
+# The player window (ALife_fnc_admin: WIN_W / WIN_H ...).
+WINDOW = (1240, 760, 16, (1024, 512))
+CARD = (828, 200, 10, (1024, 256))     # the selected player's details
+FORM = (828, 96, 10, (1024, 128))      # the picked action's inputs
+CHIP = (158, 32, 8, (512, 128))        # an action button
+LIST = (340, 572, 10, (256, 512))      # the player list
 
 
 def rounded(w, h, r, outline):
@@ -128,6 +134,13 @@ def main():
         "field": box(FIELD, False),
         "search": box(SEARCH, False),
         "button": box(BUTTON, False),
+        "window_fill": box(WINDOW, False),
+        "window_line": box(WINDOW, True),
+        "card": box(CARD, False),
+        "form": box(FORM, False),
+        "chip_fill": box(CHIP, False),
+        "chip_line": box(CHIP, True),
+        "list_line": box(LIST, True),
         "star_on": star(True),
         "star_off": star(False),
         "chevron_down": chevron(False),

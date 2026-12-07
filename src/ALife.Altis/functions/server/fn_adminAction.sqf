@@ -10,11 +10,11 @@
     Anything without the permission is refused and logged.
 
     Logged to the staff log (source 'game', posted to #staff-log): bring,
-    heal, freeze / unfreeze, warn, kick, ban, ban by ID, compensate, give
-    item, give cash, give car, give / take licence, whitelist, give arsenal,
-    arsenal, god mode, invisibility, free camera, revive near, announce,
-    time of day, admin console (the code in full), spawn vehicle, delete
-    vehicle.
+    eject, heal, freeze / unfreeze, warn, kick, ban, ban by ID, compensate,
+    give item, give cash, give vehicle, give / take licence, whitelist,
+    give arsenal, arsenal, god mode, invisibility, free camera, revive near
+    / all, announce, time of day, weather, admin console (the code in
+    full), spawn vehicle, delete vehicle.
 
     Arguments:
         0: OBJECT - the staff member's unit
@@ -38,9 +38,11 @@ if ((_record getOrDefault ["status", ""]) != "OK") exitWith {};
 private _isOwner = _uid in getArray (missionConfigFile >> "CfgALife" >> "owners");
 
 private _needs = switch (_action) do {
-    case "bring": { "game.teleport" };
+    case "bring";
+    case "eject": { "game.teleport" };
     case "heal";
-    case "reviveNear": { "game.heal" };
+    case "reviveNear";
+    case "reviveAll": { "game.heal" };
     case "freeze": { "game.freeze" };
     case "message";
     case "licences";
@@ -61,12 +63,14 @@ private _needs = switch (_action) do {
     case "invisible": { "game.self" };
     case "announce": { "announce.post" };
     case "freecam": { "game.spectate" };
-    case "time": { "server.control" };
+    case "time";
+    case "weather": { "server.control" };
     case "console": { "dev.tools" };
     // Police or EMS whitelisting: that department's permission.
     case "whitelist": { ["players.edit_medic", "players.edit_police"] select ((_args param [0, ""]) isEqualTo "cop") };
     case "repair";
     case "refuel";
+    case "unflip";
     case "deleteVeh": { "game.vehicles" };
     default { "" };
 };
@@ -99,7 +103,7 @@ private _fnc_info = {
 private _theirUid = if (isNull _target) then { "" } else { getPlayerUID _target };
 private _them = if (isNull _target) then { "" } else { _target getVariable ["alife_name", name _target] };
 private _targeted = _action in ["bring", "heal", "freeze", "message", "warn", "kick", "ban", "compensate", "give", "giveCash", "giveCar", "giveLicence",
-    "giveArsenal", "whitelist", "licences"];
+    "giveArsenal", "whitelist", "eject", "licences"];
 if (_targeted && { _theirUid == "" }) exitWith { "That player has left." call _fnc_reply; };
 // Staff moving people around (bring, teleports): not cheats.
 ["grace", _unit, 30] call ALife_fnc_anticheat;
@@ -317,9 +321,11 @@ switch (_action) do {
     };
 
     case "giveCar": {
-        // A vehicle their side's shops sell, put straight in their garage
-        // (for the faction they're playing), free.
+        // A vehicle their side's shops sell (for the faction they're
+        // playing), free: recorded as theirs, then either put next to them
+        // (locked, like a bought one) or straight into their garage.
         private _class = _args param [0, "", [""]];
+        private _near = (_args param [1, "near", [""]]) != "garage";
         private _faction = _target getVariable ["alife_faction", ""];
         if (_faction == "") exitWith { "They need to be spawned in." call _fnc_reply; };
         private _sold = ("true" configClasses (missionConfigFile >> "CarShops")) findIf {
@@ -330,11 +336,22 @@ switch (_action) do {
         private _added = ["vehicle", ["add", _theirUid, _faction, _class, "0", ""]] call ALife_fnc_extension;
         if (_added select [0, 3] != "OK:") exitWith { diag_log format ["[ALife] admin give car failed: %1", _added]; "That didn't save. Try again." call _fnc_reply; };
         private _parts = _added splitString ":";
-        private _r = ["vehicle", ["status", _parts select 1, "garaged"]] call ALife_fnc_extension;
-        if (_r != "OK") then { diag_log format ["[ALife] admin give car: status garaged failed: %1", _r]; };
-        ["game.give_vehicle", format ["%1 (%2, plate %3)", _name, _faction, _parts param [2, ""]], format ['{"class": "%1", "faction": "%2"}', _class, _faction]] call _fnc_log;
-        if (_target != _unit) then { [format ["Staff gave you a %1. It's in your garage.", _name], "success"] remoteExecCall ["ALife_fnc_notify", owner _target]; };
-        [format ["Gave %1 a %2 (in their garage).", _them, _name], "success"] call _fnc_reply;
+        private _plate = _parts param [2, ""];
+        if (_near) then {
+            // A clear spot near them (the vehicle's size), facing their way.
+            private _spot = (getPosATL _target) findEmptyPosition [6, 60, _class];
+            if (_spot isEqualTo []) then { _spot = _target getRelPos [10, 0]; };
+            [_class, [_spot, getDir _target], _theirUid, _parts select 1, _plate, ""] call ALife_fnc_vehicleSpawn;
+        } else {
+            private _r = ["vehicle", ["status", _parts select 1, "garaged"]] call ALife_fnc_extension;
+            if (_r != "OK") then { diag_log format ["[ALife] admin give car: status garaged failed: %1", _r]; };
+        };
+        private _where = ["in their garage", "next to them"] select _near;
+        ["game.give_vehicle", format ["%1 (%2, plate %3, %4)", _name, _faction, _plate, _where], format ['{"class": "%1", "faction": "%2"}', _class, _faction]] call _fnc_log;
+        if (_target != _unit) then {
+            [format [["Staff gave you a %1. It's in your garage.", "Staff gave you a %1. It's next to you, locked: press U near it to unlock."] select _near, _name], "success"] remoteExecCall ["ALife_fnc_notify", owner _target];
+        };
+        [format ["Gave %1 a %2 (%3).", _them, _name, _where], "success"] call _fnc_reply;
     };
 
     case "whitelist": {
@@ -362,6 +379,39 @@ switch (_action) do {
         ["arsenal", _me, true] remoteExecCall ["ALife_fnc_adminApply", owner _target];
         ["game.give_arsenal"] call _fnc_log;
         [format ["Opened the arsenal for %1.", _them], "success"] call _fnc_reply;
+    };
+
+    case "reviveAll": {
+        // Every downed player on the server, where they fell.
+        private _n = 0;
+        { if ([_x] call _fnc_revive) then { _n = _n + 1; }; } forEach (allPlayers select { _x getVariable ["alife_downed", false] });
+        ["game.revive_all", format ["%1 player(s)", _n]] call _fnc_log;
+        [format ["Revived %1 player(s).", _n], ["info", "success"] select (_n > 0)] call _fnc_reply;
+    };
+
+    case "eject": {
+        if (vehicle _target == _target) exitWith { format ["%1 isn't in a vehicle.", _them] call _fnc_reply; };
+        ["eject", _me, true] remoteExecCall ["ALife_fnc_adminApply", owner _target];
+        ["game.eject", getText (configFile >> "CfgVehicles" >> typeOf vehicle _target >> "displayName")] call _fnc_log;
+        [format ["Ejected %1.", _them], "success"] call _fnc_reply;
+    };
+
+    case "weather": {
+        // For everyone, straight away: [overcast, rain, fog, lightning].
+        private _preset = _args param [0, "", [""]];
+        private _w = switch (_preset) do {
+            case "clear": { [0, 0, 0, 0] };
+            case "cloudy": { [0.6, 0, 0, 0] };
+            case "rain": { [0.85, 0.6, 0.05, 0.2] };
+            case "storm": { [1, 1, 0.1, 1] };
+            case "fog": { [0.4, 0, 0.6, 0] };
+            default { [] };
+        };
+        if (_w isEqualTo []) exitWith {};
+        ["weather", _me, _w] call ALife_fnc_adminApply;
+        ["weather", _me, _w] remoteExecCall ["ALife_fnc_adminApply", -2];
+        ["game.weather", _preset] call _fnc_log;
+        [format ["Weather: %1.", _preset], "success"] call _fnc_reply;
     };
 
     case "reviveNear": {
@@ -450,6 +500,12 @@ switch (_action) do {
         private _name = getText (configFile >> "CfgVehicles" >> typeOf _vehicle >> "displayName");
         switch (_action) do {
             case "repair": { _vehicle setDamage 0; [format ["Repaired the %1.", _name], "success"] call _fnc_reply; };
+            case "unflip": {
+                if (!(_vehicle isKindOf "LandVehicle")) exitWith { "Only cars, trucks and the like can be unflipped." call _fnc_reply; };
+                if ((vectorUp _vehicle select 2) >= 0.5) exitWith { format ["The %1 isn't flipped.", _name] call _fnc_reply; };
+                if (local _vehicle) then { ["unflip", _vehicle] call ALife_fnc_vehicleApply; } else { ["unflip", _vehicle] remoteExecCall ["ALife_fnc_vehicleApply", _vehicle]; };
+                [format ["Unflipping the %1.", _name], "success"] call _fnc_reply;
+            };
             case "refuel": {
                 if (local _vehicle) then { _vehicle setFuel 1; } else { ["fuel", _vehicle, 1] remoteExecCall ["ALife_fnc_itemUsed", _vehicle]; };
                 [format ["Refuelled the %1.", _name], "success"] call _fnc_reply;
