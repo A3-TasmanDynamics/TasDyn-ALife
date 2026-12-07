@@ -211,6 +211,17 @@ class CfgGarage
             vehicleSpawns[] = { "spawn_civ_kavala", "spawn_civ_athira", "spawn_civ_pyrgos", "spawn_civ_sofia" };
             mapMarker = "Garage";
         };
+        class civ_truckgarage
+        {
+            name = "Truck Garage";
+            side = "civ";
+            kinds[] = { "land" };
+            npcs[] = { "civ_truckshop_1" };
+            markers[] = {};
+            radius = 8;
+            vehicleSpawns[] = { "spawn_civ_kavala" };
+            mapMarker = "";
+        };
         class civ_airgarage
         {
             name = "Air Garage";
