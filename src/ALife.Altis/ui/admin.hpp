@@ -1,17 +1,20 @@
-// Admin menu (phone -> Admin -> Open admin menu). Driven by ALife_fnc_admin;
-// control IDs match the #defines there. The action buttons are created by
-// ALife_fnc_admin, only the ones the staff member has permission for.
+// Admin menu (phone -> Admin, or Left Shift + F1). Driven by ALife_fnc_admin;
+// control IDs match the #defines there. The tab buttons, the action buttons
+// and their group headings are created by ALife_fnc_admin -- only the ones
+// the staff member has permission for. docs/ADMIN_MENU.md has the plan.
 //
-//   ADMIN  .  Moderator
-//   PLAYERS (12)        | SELECTED PLAYER              | YOU
-//   Name        Faction | name / faction / UID / ...   | [God mode] [Invisible]
-//   ...                 | Reason / message [........]  | [Markers]  [Map teleport]
-//                       | Amount [....] [Account v]    | [Heal me]  [Stop spectating]
-//                       | Ban length [1 day v]         | SERVER
-//                       | Item [Water v]               | Vehicle class [........]
-//                       | [Teleport to] [Bring here]   | [Announce] [Spawn vehicle]
-//                       | [Spectate]    [Heal/revive]  | [Repair]   [Refuel] [Delete]
-//                       | ...                          |                    [Close]
+//   ADMIN . Owner                         42 online . server up 3h 12m   [x]
+//   [search name / UID ]  [ Player ][ Self ][ World ]
+//   [All players      v]  +-------------------------------------------+
+//   PLAYERS (42)          | name . faction . rank . gang             |
+//   Name    Faction  Flag | UID / health / grid / distance / state   |
+//   ...                   | cash / bank / bounty / jail / licences    |
+//                         | MODERATE  [Message] [Warn] [Freeze] ...  |
+//                         | MOVE      [Go to] [Bring] [Spectate]     |
+//                         | CARE & ECONOMY  [Heal] [Give cash] ...   |
+//                         | -- the picked action's inputs ----------- |
+//                         | Ban Andrew: reason and length            |
+//                         | [reason..........] [1 day v] [Ban][Cancel]|
 
 class ALife_Admin
 {
@@ -26,18 +29,37 @@ class ALife_Admin
         class Panel: ALife_RscBackground
         {
             colorBackground[] = { 0.059, 0.09, 0.165, 0.97 };
-            x = "safezoneX + safezoneW * 0.16";
-            y = "safezoneY + safezoneH * 0.15";
-            w = "safezoneW * 0.68";
-            h = "safezoneH * 0.70";
+            x = "safezoneX + safezoneW * 0.12";
+            y = "safezoneY + safezoneH * 0.1";
+            w = "safezoneW * 0.76";
+            h = "safezoneH * 0.8";
         };
         class Accent: ALife_RscBackground
         {
             colorBackground[] = { 0.984, 0.749, 0.141, 1 };
-            x = "safezoneX + safezoneW * 0.16";
-            y = "safezoneY + safezoneH * 0.15";
-            w = "safezoneW * 0.68";
+            x = "safezoneX + safezoneW * 0.12";
+            y = "safezoneY + safezoneH * 0.1";
+            w = "safezoneW * 0.76";
             h = "safezoneH * 0.004";
+        };
+        // Behind the right-hand side: the tab's page.
+        class Page: ALife_RscBackground
+        {
+            colorBackground[] = { 1, 1, 1, 0.03 };
+            x = "safezoneX + safezoneW * 0.34";
+            y = "safezoneY + safezoneH * 0.2";
+            w = "safezoneW * 0.53";
+            h = "safezoneH * 0.69";
+        };
+        // Behind the picked action's inputs.
+        class FormBack: ALife_RscBackground
+        {
+            idc = 5830;
+            colorBackground[] = { 0.984, 0.749, 0.141, 0.07 };
+            x = "safezoneX + safezoneW * 0.34";
+            y = "safezoneY + safezoneH * 0.79";
+            w = "safezoneW * 0.53";
+            h = "safezoneH * 0.1";
         };
     };
 
@@ -46,141 +68,152 @@ class ALife_Admin
         class Title: ALife_RscStructuredText
         {
             idc = 5801;
-            x = "safezoneX + safezoneW * 0.17";
-            y = "safezoneY + safezoneH * 0.163";
-            w = "safezoneW * 0.66";
+            x = "safezoneX + safezoneW * 0.13";
+            y = "safezoneY + safezoneH * 0.112";
+            w = "safezoneW * 0.36";
             h = "safezoneH * 0.035";
+        };
+        // Players online and how long the server has been up.
+        class Stats: ALife_RscStructuredText
+        {
+            idc = 5804;
+            x = "safezoneX + safezoneW * 0.5";
+            y = "safezoneY + safezoneH * 0.116";
+            w = "safezoneW * 0.33";
+            h = "safezoneH * 0.03";
+        };
+        class Close: ALife_RscButton
+        {
+            text = "X";
+            sizeEx = 0.03;
+            colorBackground[] = { 1, 1, 1, 0.06 };
+            colorBackgroundActive[] = { 0.6, 0.15, 0.15, 0.8 };
+            colorFocused[] = { 1, 1, 1, 0.1 };
+            colorShadow[] = { 0, 0, 0, 0 };
+            action = "closeDialog 0";
+            x = "safezoneX + safezoneW * 0.85";
+            y = "safezoneY + safezoneH * 0.112";
+            w = "safezoneW * 0.02";
+            h = "safezoneH * 0.035";
+        };
+
+        // ---- The player list (every tab) ------------------------------
+        class Search: ALife_RscEdit
+        {
+            idc = 5811;
+            sizeEx = 0.03;
+            tooltip = "Search by name or Steam UID";
+            x = "safezoneX + safezoneW * 0.13";
+            y = "safezoneY + safezoneH * 0.16";
+            w = "safezoneW * 0.2";
+            h = "safezoneH * 0.034";
+        };
+        class Filter: ALife_RscCombo
+        {
+            idc = 5812;
+            sizeEx = 0.03;
+            onLBSelChanged = "['refresh'] call ALife_fnc_admin";
+            x = "safezoneX + safezoneW * 0.13";
+            y = "safezoneY + safezoneH * 0.2";
+            w = "safezoneW * 0.2";
+            h = "safezoneH * 0.032";
         };
         class PlayersLabel: ALife_RscText
         {
             idc = 5802;
             sizeEx = 0.028;
             colorText[] = { 0.545, 0.596, 0.702, 1 };
-            x = "safezoneX + safezoneW * 0.17";
-            y = "safezoneY + safezoneH * 0.205";
+            x = "safezoneX + safezoneW * 0.13";
+            y = "safezoneY + safezoneH * 0.238";
             w = "safezoneW * 0.2";
-            h = "safezoneH * 0.025";
+            h = "safezoneH * 0.03";
         };
         class Players: ALife_RscListNBox
         {
             idc = 5810;
             sizeEx = 0.03;
             rowHeight = 0.04;
-            columns[] = { 0, 0.68 };
+            columns[] = { 0, 0.55, 0.8 };
             onLBSelChanged = "['select'] call ALife_fnc_admin";
-            x = "safezoneX + safezoneW * 0.17";
-            y = "safezoneY + safezoneH * 0.235";
+            onLBDblClick = "['dblclick'] call ALife_fnc_admin";
+            x = "safezoneX + safezoneW * 0.13";
+            y = "safezoneY + safezoneH * 0.27";
             w = "safezoneW * 0.2";
-            h = "safezoneH * 0.595";
+            h = "safezoneH * 0.62";
         };
 
+        // ---- Player tab: who they are ---------------------------------
         class Details: ALife_RscStructuredText
         {
             idc = 5803;
-            x = "safezoneX + safezoneW * 0.385";
+            x = "safezoneX + safezoneW * 0.345";
             y = "safezoneY + safezoneH * 0.205";
-            w = "safezoneW * 0.22";
-            h = "safezoneH * 0.13";
+            w = "safezoneW * 0.52";
+            h = "safezoneH * 0.2";
         };
-        class ReasonLabel: PlayersLabel
+
+        // ---- The picked action's inputs (placed by ALife_fnc_admin) ----
+        class FormLabel: ALife_RscStructuredText
         {
-            idc = -1;
-            text = "Reason / message";
-            x = "safezoneX + safezoneW * 0.385";
-            y = "safezoneY + safezoneH * 0.34";
+            idc = 5827;
+            x = "safezoneX + safezoneW * 0.345";
+            y = "safezoneY + safezoneH * 0.795";
+            w = "safezoneW * 0.52";
+            h = "safezoneH * 0.03";
         };
         class Reason: ALife_RscEdit
         {
             idc = 5820;
             sizeEx = 0.03;
-            x = "safezoneX + safezoneW * 0.385";
-            y = "safezoneY + safezoneH * 0.365";
-            w = "safezoneW * 0.22";
-            h = "safezoneH * 0.034";
-        };
-        class AmountLabel: ReasonLabel
-        {
-            text = "Amount  -  account  -  licence";
-            y = "safezoneY + safezoneH * 0.405";
+            x = "safezoneX + safezoneW * 0.345";
+            y = "safezoneY + safezoneH * 0.835";
+            w = "safezoneW * 0.2";
+            h = "safezoneH * 0.036";
         };
         class Amount: Reason
         {
             idc = 5821;
-            y = "safezoneY + safezoneH * 0.43";
-            w = "safezoneW * 0.05";
+            maxChars = 9;
+            w = "safezoneW * 0.07";
         };
         class Account: ALife_RscCombo
         {
             idc = 5822;
-            x = "safezoneX + safezoneW * 0.438";
-            y = "safezoneY + safezoneH * 0.43";
-            w = "safezoneW * 0.08";
-            h = "safezoneH * 0.034";
-        };
-        class Licence: Account
-        {
-            idc = 5826;
-            x = "safezoneX + safezoneW * 0.521";
-            w = "safezoneW * 0.084";
-        };
-        class BanLabel: ReasonLabel
-        {
-            text = "Ban length  -  item";
-            y = "safezoneY + safezoneH * 0.47";
-        };
-        class BanLength: Account
-        {
-            idc = 5823;
-            x = "safezoneX + safezoneW * 0.385";
-            y = "safezoneY + safezoneH * 0.495";
+            sizeEx = 0.03;
+            x = "safezoneX + safezoneW * 0.345";
+            y = "safezoneY + safezoneH * 0.835";
             w = "safezoneW * 0.09";
+            h = "safezoneH * 0.036";
         };
-        class Item: Account
+        class BanLength: Account { idc = 5823; };
+        class Item: Account { idc = 5824; w = "safezoneW * 0.15"; };
+        class VehicleClass: Reason { idc = 5825; text = "C_Offroad_01_F"; };
+        class Licence: Account { idc = 5826; w = "safezoneW * 0.15"; };
+        class Confirm: ALife_RscButton
         {
-            idc = 5824;
-            x = "safezoneX + safezoneW * 0.48";
-            w = "safezoneW * 0.125";
-            y = "safezoneY + safezoneH * 0.495";
+            idc = 5828;
+            sizeEx = 0.03;
+            colorBackground[] = { 0.984, 0.749, 0.141, 0.85 };
+            colorBackgroundActive[] = { 1, 0.82, 0.3, 1 };
+            colorFocused[] = { 0.984, 0.749, 0.141, 0.85 };
+            colorText[] = { 0.06, 0.09, 0.165, 1 };
+            action = "['confirm'] call ALife_fnc_admin";
+            x = "safezoneX + safezoneW * 0.7";
+            y = "safezoneY + safezoneH * 0.835";
+            w = "safezoneW * 0.09";
+            h = "safezoneH * 0.036";
         };
-
-        class YouLabel: PlayersLabel
+        class Cancel: ALife_RscButton
         {
-            idc = -1;
-            text = "YOU";
-            x = "safezoneX + safezoneW * 0.62";
-        };
-        class ServerLabel: YouLabel
-        {
-            text = "SERVER";
-            y = "safezoneY + safezoneH * 0.425";
-        };
-        class VehicleLabel: YouLabel
-        {
-            text = "Vehicle class (spawn)";
-            y = "safezoneY + safezoneH * 0.455";
-        };
-        class VehicleClass: Reason
-        {
-            idc = 5825;
-            text = "C_Offroad_01_F";
-            x = "safezoneX + safezoneW * 0.62";
-            y = "safezoneY + safezoneH * 0.48";
-            w = "safezoneW * 0.21";
-        };
-
-        class Close: ALife_RscButton
-        {
-            text = "Close";
-            sizeEx = 0.032;
-            colorBackground[] = { 1, 1, 1, 0.06 };
-            colorBackgroundActive[] = { 1, 1, 1, 0.15 };
-            colorFocused[] = { 1, 1, 1, 0.1 };
-            colorShadow[] = { 0, 0, 0, 0 };
-            action = "closeDialog 0";
-            x = "safezoneX + safezoneW * 0.76";
-            y = "safezoneY + safezoneH * 0.8";
-            w = "safezoneW * 0.07";
-            h = "safezoneH * 0.035";
+            idc = 5829;
+            text = "Cancel";
+            sizeEx = 0.03;
+            colorBackground[] = { 1, 1, 1, 0.08 };
+            action = "['cancel'] call ALife_fnc_admin";
+            x = "safezoneX + safezoneW * 0.8";
+            y = "safezoneY + safezoneH * 0.835";
+            w = "safezoneW * 0.06";
+            h = "safezoneH * 0.036";
         };
     };
 };
