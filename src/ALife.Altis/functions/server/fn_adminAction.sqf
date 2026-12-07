@@ -40,7 +40,8 @@ private _needs = switch (_action) do {
     case "heal": { "game.heal" };
     case "freeze": { "game.freeze" };
     case "message";
-    case "licences": { "game.admin" };
+    case "licences";
+    case "staff": { "game.admin" };
     case "warn": { "game.warn" };
     case "kick": { "game.kick" };
     case "ban": { "bans.issue" };
@@ -61,6 +62,26 @@ private _needs = switch (_action) do {
 if (_needs == "" || { !_isOwner && { !(_needs in _perms) } }) exitWith {
     diag_log format ["[ALife] admin: %1 (%2) tried %3 without %4", _uid, _me, _action, _needs];
     "You don't have permission for that." call _fnc_reply;
+};
+
+// What the admin menu shows about a player: [uid, faction, licences,
+// [[key, value], ...]] (cash and bank for the faction they're playing,
+// bounty, jail seconds, gang tag / name, police / EMS rank).
+private _fnc_info = {
+    params ["_who"];
+    private _u = getPlayerUID _who;
+    private _f = _who getVariable ["alife_faction", ""];
+    private _r = ALife_sessions getOrDefault [_u, createHashMap];
+    private _lic = if (_f == "") then { [] } else { (_r getOrDefault [_f + "_licence", []]) select { _x isEqualType "" } };
+    [_u, _f, _lic, [
+        ["cash", _r getOrDefault [([_f, "civ"] select (_f == "")) + "_cash", 0]],
+        ["bank", _r getOrDefault [([_f, "civ"] select (_f == "")) + "_bank", 0]],
+        ["bounty", _r getOrDefault ["civ_bounty", 0]],
+        ["jail", _r getOrDefault ["civ_jail", 0]],
+        ["gang", _r getOrDefault ["gang_tag", ""]],
+        ["gangName", _r getOrDefault ["gang_name", ""]],
+        ["rank", switch (_f) do { case "cop": { _r getOrDefault ["cop_rank", ""] }; case "medic": { _r getOrDefault ["medic_rank", ""] }; default { "" }; }]
+    ]]
 };
 
 // The player it's done to.
@@ -213,12 +234,18 @@ switch (_action) do {
     };
 
     case "licences": {
-        // For the admin panel: their licences for the faction they're playing.
-        private _faction = _target getVariable ["alife_faction", ""];
-        private _list = if (_faction == "") then { [] } else {
-            ((ALife_sessions getOrDefault [_theirUid, createHashMap]) getOrDefault [_faction + "_licence", []]) select { _x isEqualType "" }
+        // For the admin menu: what it shows about them (_fnc_info).
+        ["licences", [_target] call _fnc_info] remoteExecCall ["ALife_fnc_admin", _owner];
+    };
+
+    case "staff": {
+        // For the admin menu: the staff online (active staff with
+        // permissions, and server owners). Only staff are told.
+        private _owners = getArray (missionConfigFile >> "CfgALife" >> "owners");
+        private _uids = (allPlayers apply { getPlayerUID _x }) select {
+            _x in _owners || { (((ALife_sessions getOrDefault [_x, createHashMap]) getOrDefault ["staff_perms", []]) select { _x isEqualType "" }) isNotEqualTo [] }
         };
-        ["licences", [_theirUid, _faction, _list]] remoteExecCall ["ALife_fnc_admin", _owner];
+        ["staff", _uids] remoteExecCall ["ALife_fnc_admin", _owner];
     };
 
     case "giveLicence": {
@@ -240,7 +267,7 @@ switch (_action) do {
         _theirRecord set [_key, _licences];
         [["game.give_licence", "game.take_licence"] select _take, format ["%1 (%2)", _name, _faction], format ['{"licence": "%1", "faction": "%2"}', _licence, _faction]] call _fnc_log;
         [_target] call ALife_fnc_requestPhoneData;
-        ["licences", [_theirUid, _faction, _licences]] remoteExecCall ["ALife_fnc_admin", _owner];
+        ["licences", [_target] call _fnc_info] remoteExecCall ["ALife_fnc_admin", _owner];
         if (_target != _unit) then { [format [["Staff gave you the %1.", "Staff took away your %1."] select _take, _name], ["success", "warning"] select _take] remoteExecCall ["ALife_fnc_notify", owner _target]; };
         [format [["Gave %1 the %2.", "Took the %2 off %1."] select _take, _them, _name], "success"] call _fnc_reply;
     };
