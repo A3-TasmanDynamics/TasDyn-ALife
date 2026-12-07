@@ -219,10 +219,10 @@ One list for all three: the Rebel Armoury (`WeaponShops >> rebel`, `rebel` licen
 | ACO (Green) | `optic_ACO_grn` | optic | $3,500 **now** | $1,750 |
 | ACO (Red) | `optic_Aco` | optic | $3,500 **now** | $1,750 |
 | Mk17 Holosight | `optic_Holosight` | optic | $3,600 **now** | $1,800 |
-| Sound Suppressor (9 mm) | `muzzle_snds_L` | muzzle | $5,000 **now** | $2,500 |
-| Sound Suppressor (.45 ACP) | `muzzle_snds_acp` | muzzle | $5,000 **now** | $2,500 |
+| Sound Suppressor (9 mm) | `muzzle_snds_L` | muzzle | $5,000 | $2,500 |
+| Sound Suppressor (.45 ACP) | `muzzle_snds_acp` | muzzle | $5,000 | $2,500 |
 | MRCO | `optic_MRCO` | optic | $7,500 **now** | $3,750 |
-| Sound Suppressor (5.7 mm) | `muzzle_snds_570` | muzzle | $7,500 **now** | $3,750 |
+| Sound Suppressor (5.7 mm) | `muzzle_snds_570` | muzzle | $7,500 | $3,750 |
 | ARCO | `optic_Arco` | optic | $8,000 **now** | $4,000 |
 | ERCO (Khaki) | `optic_ERCO_khk_F` | optic | $8,000 **now** | $4,000 |
 | ARCO AK (Black) | `optic_Arco_AK_blk_F` | optic | $8,000 **now** | $4,000 |
@@ -234,11 +234,11 @@ One list for all three: the Rebel Armoury (`WeaponShops >> rebel`, `rebel` licen
 | DMS (Green Hex) | `optic_DMS_ghex_F` | optic | $12,000 **now** | $6,000 |
 | Kahlia (Old) | `optic_KHS_old` | optic | $15,000 **now** | $7,500 |
 | Kahlia (Hex) | `optic_KHS_hex` | optic | $15,000 **now** | $7,500 |
-| Stealth Sound Suppressor (5.8 mm, Hex) | `muzzle_snds_58_hex_F` | muzzle | $15,000 **now** | $7,500 |
-| Stealth Sound Suppressor (6.5 mm, Hex) | `muzzle_snds_65_TI_hex_F` | muzzle | $15,000 **now** | $7,500 |
-| Sound Suppressor (7.62 mm) | `muzzle_snds_B` | muzzle | $15,000 **now** | $7,500 |
-| Sound Suppressor (9.3mm, Tan) | `muzzle_snds_93mmg_tan` | muzzle | $15,000 **now** | $7,500 |
-| Sound Suppressor (.338, Sand) | `muzzle_snds_338_sand` | muzzle | $15,000 **now** | $7,500 |
+| Stealth Sound Suppressor (5.8 mm, Hex) | `muzzle_snds_58_hex_F` | muzzle | $15,000 | $7,500 |
+| Stealth Sound Suppressor (6.5 mm, Hex) | `muzzle_snds_65_TI_hex_F` | muzzle | $15,000 | $7,500 |
+| Sound Suppressor (7.62 mm) | `muzzle_snds_B` | muzzle | $15,000 | $7,500 |
+| Sound Suppressor (9.3mm, Tan) | `muzzle_snds_93mmg_tan` | muzzle | $15,000 | $7,500 |
+| Sound Suppressor (.338, Sand) | `muzzle_snds_338_sand` | muzzle | $15,000 | $7,500 |
 | LRPS (Green Hex) | `optic_LRPS_ghex_F` | optic | $20,000 **now** | $10,000 |
 | NVS | `optic_NVS` | optic | $30,000 **now** | $15,000 |
 | Nightstalker | `optic_Nightstalker` | optic | $40,000 **now** | $20,000 |

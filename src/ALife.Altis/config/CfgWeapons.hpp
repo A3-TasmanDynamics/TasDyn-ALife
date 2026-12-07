@@ -199,10 +199,7 @@ class WeaponShops
             {"optic_ACO_grn"            , "", 3500, 1750, "", 0},  // ACO (Green)
             {"optic_Aco"                , "", 3500, 1750, "", 0},  // ACO (Red)
             {"optic_Holosight"          , "", 3600, 1800, "", 0},  // Mk17 Holosight
-            {"muzzle_snds_L"            , "", 5000, 2500, "", 0},  // Sound Suppressor (9 mm)
-            {"muzzle_snds_acp"          , "", 5000, 2500, "", 0},  // Sound Suppressor (.45 ACP)
             {"optic_MRCO"               , "", 7500, 3750, "", 0},  // MRCO
-            {"muzzle_snds_570"          , "", 7500, 3750, "", 0},  // Sound Suppressor (5.7 mm)
             {"optic_Arco"               , "", 8000, 4000, "", 0},  // ARCO
             {"optic_ERCO_khk_F"         , "", 8000, 4000, "", 0},  // ERCO (Khaki)
             {"optic_Arco_AK_blk_F"      , "", 8000, 4000, "", 0},  // ARCO AK (Black)
@@ -214,11 +211,6 @@ class WeaponShops
             {"optic_DMS_ghex_F"         , "", 12000, 6000, "", 0},  // DMS (Green Hex)
             {"optic_KHS_old"            , "", 15000, 7500, "", 0},  // Kahlia (Old)
             {"optic_KHS_hex"            , "", 15000, 7500, "", 0},  // Kahlia (Hex)
-            {"muzzle_snds_58_hex_F"     , "", 15000, 7500, "", 0},  // Stealth Sound Suppressor (5.8 mm, Hex)
-            {"muzzle_snds_65_TI_hex_F"  , "", 15000, 7500, "", 0},  // Stealth Sound Suppressor (6.5 mm, Hex)
-            {"muzzle_snds_B"            , "", 15000, 7500, "", 0},  // Sound Suppressor (7.62 mm)
-            {"muzzle_snds_93mmg_tan"    , "", 15000, 7500, "", 0},  // Sound Suppressor (9.3mm, Tan)
-            {"muzzle_snds_338_sand"     , "", 15000, 7500, "", 0},  // Sound Suppressor (.338, Sand)
             {"optic_LRPS_ghex_F"        , "", 20000, 10000, "", 0},  // LRPS (Green Hex)
             {"optic_NVS"                , "", 30000, 15000, "", 0},  // NVS
             {"optic_Nightstalker"       , "", 40000, 20000, "", 0}  // Nightstalker

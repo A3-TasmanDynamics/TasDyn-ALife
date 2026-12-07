@@ -8,18 +8,18 @@ class EditorData
 	toggles=513;
 	class ItemIDProvider
 	{
-		nextID=130;
+		nextID=158;
 	};
 	class MarkerIDProvider
 	{
-		nextID=23;
+		nextID=29;
 	};
 	class Camera
 	{
-		pos[]={3241.7993,24.62965,12928.845};
-		dir[]={0.16624503,-0.53631091,0.82757235};
-		up[]={0.10563155,0.84399468,0.52583385};
-		aside[]={0.98047465,-7.4389391e-07,-0.19696128};
+		pos[]={9246.3184,84.6353,21563.332};
+		dir[]={-0.55071223,-0.57576275,0.60434455};
+		up[]={-0.38781139,0.81760967,0.42557922};
+		aside[]={0.7391516,2.70491e-07,0.67355603};
 	};
 };
 binarizationWanted=0;
@@ -33,13 +33,14 @@ addons[]=
 	"A3_Structures_F_Households_House_Small01",
 	"A3_Characters_F_Orange",
 	"A3_Characters_F_AoW",
-	"A3_Structures_F_Civ_InfoBoards"
+	"A3_Structures_F_Civ_InfoBoards",
+	"A3_Structures_F_Mil_Helipads"
 };
 class AddonsMetaData
 {
 	class List
 	{
-		items=8;
+		items=9;
 		class Item0
 		{
 			className="A3_Ui_F";
@@ -96,6 +97,13 @@ class AddonsMetaData
 			author="Bohemia Interactive";
 			url="https://www.arma3.com";
 		};
+		class Item8
+		{
+			className="A3_Structures_F_Mil";
+			name="Arma 3 - Military Buildings and Structures";
+			author="Bohemia Interactive";
+			url="https://www.arma3.com";
+		};
 	};
 };
 dlcs[]=
@@ -133,7 +141,7 @@ class Mission
 	};
 	class Entities
 	{
-		items=63;
+		items=88;
 		class Item0
 		{
 			dataType="Marker";
@@ -2394,96 +2402,6 @@ class Mission
 					dataType="Object";
 					class PositionInfo
 					{
-						position[]={3663.895,10.415931,13108.943};
-						angles[]={0,4.7791653,0};
-					};
-					side="Civilian";
-					flags=7;
-					class Attributes
-					{
-						name="licence_vendor_1";
-						disableSimulation=1;
-						ignoreByDynSimulGrid=1;
-					};
-					id=110;
-					type="C_Man_formal_1_F";
-					atlOffset=-9.5367432e-07;
-					class CustomAttributes
-					{
-						class Attribute0
-						{
-							property="allowDamage";
-							expression="_this allowdamage _value;";
-							class Value
-							{
-								class data
-								{
-									singleType="BOOL";
-									value=0;
-								};
-							};
-						};
-						class Attribute1
-						{
-							property="speaker";
-							expression="_this setspeaker _value;";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="Male01GRE";
-								};
-							};
-						};
-						class Attribute2
-						{
-							property="pitch";
-							expression="_this setpitch _value;";
-							class Value
-							{
-								class data
-								{
-									singleType="SCALAR";
-									value=1;
-								};
-							};
-						};
-						class Attribute3
-						{
-							property="enableStamina";
-							expression="_this enablestamina _value;";
-							class Value
-							{
-								class data
-								{
-									singleType="BOOL";
-									value=0;
-								};
-							};
-						};
-						nAttributes=4;
-					};
-				};
-			};
-			class Attributes
-			{
-			};
-			id=109;
-			atlOffset=-9.5367432e-07;
-		};
-		class Item51
-		{
-			dataType="Group";
-			side="Civilian";
-			class Entities
-			{
-				items=1;
-				class Item0
-				{
-					dataType="Object";
-					class PositionInfo
-					{
 						position[]={14032.936,25.726185,18747.516};
 						angles[]={0,2.0542781,0};
 					};
@@ -2560,7 +2478,7 @@ class Mission
 			};
 			id=111;
 		};
-		class Item52
+		class Item51
 		{
 			dataType="Group";
 			side="Civilian";
@@ -2650,7 +2568,7 @@ class Mission
 			id=113;
 			atlOffset=0.16387367;
 		};
-		class Item53
+		class Item52
 		{
 			dataType="Marker";
 			position[]={16696.949,14.161,13594.398};
@@ -2665,7 +2583,7 @@ class Mission
 			id=115;
 			atlOffset=-0.00030994415;
 		};
-		class Item54
+		class Item53
 		{
 			dataType="Marker";
 			position[]={16696.965,14.144,13593.677};
@@ -2676,7 +2594,7 @@ class Mission
 			id=116;
 			atlOffset=-0.00020980835;
 		};
-		class Item55
+		class Item54
 		{
 			dataType="Marker";
 			position[]={16787.543,7.2940001,13580.246};
@@ -2685,7 +2603,7 @@ class Mission
 			id=117;
 			atlOffset=-0.00028324127;
 		};
-		class Item56
+		class Item55
 		{
 			dataType="Group";
 			side="West";
@@ -2749,7 +2667,7 @@ class Mission
 			id=118;
 			atlOffset=0.34599996;
 		};
-		class Item57
+		class Item56
 		{
 			dataType="Object";
 			class PositionInfo
@@ -2766,6 +2684,7 @@ class Mission
 			};
 			id=122;
 			type="Land_InfoStand_V2_F";
+			atlOffset=0.089739799;
 			class CustomAttributes
 			{
 				class Attribute0
@@ -2784,7 +2703,7 @@ class Mission
 				nAttributes=1;
 			};
 		};
-		class Item58
+		class Item57
 		{
 			dataType="Object";
 			class PositionInfo
@@ -2820,7 +2739,7 @@ class Mission
 				nAttributes=1;
 			};
 		};
-		class Item59
+		class Item58
 		{
 			dataType="Object";
 			class PositionInfo
@@ -2856,7 +2775,7 @@ class Mission
 				nAttributes=1;
 			};
 		};
-		class Item60
+		class Item59
 		{
 			dataType="Marker";
 			position[]={3243.7498,2.115,12961.533};
@@ -2864,7 +2783,7 @@ class Mission
 			type="Empty";
 			id=126;
 		};
-		class Item61
+		class Item60
 		{
 			dataType="Marker";
 			position[]={3194.9741,2,12903.734};
@@ -2872,7 +2791,7 @@ class Mission
 			type="Empty";
 			id=127;
 		};
-		class Item62
+		class Item61
 		{
 			dataType="Marker";
 			position[]={3164.7881,0,12856.32};
@@ -2880,6 +2799,685 @@ class Mission
 			type="Empty";
 			id=129;
 			atlOffset=12.22533;
+		};
+		class Item62
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={3666.5264,11.011272,13114.061};
+				angles[]={0.0013372133,1.5707964,0.012000273};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				name="civ_generalstore_1";
+				description="General Store";
+				disableSimulation=1;
+			};
+			id=130;
+			type="Land_InfoStand_V2_F";
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="allowDamage";
+					expression="_this allowdamage _value;";
+					class Value
+					{
+						class data
+						{
+							singleType="BOOL";
+							value=0;
+						};
+					};
+				};
+				nAttributes=1;
+			};
+		};
+		class Item63
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={3666.1055,11.010196,13111.326};
+				angles[]={0.0066682254,1.5707964,0.0066682254};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				name="licence_vendor_1";
+				description="Licence Vendor";
+				disableSimulation=1;
+			};
+			id=131;
+			type="Land_InfoStand_V2_F";
+			atlOffset=-1.335144e-05;
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="allowDamage";
+					expression="_this allowdamage _value;";
+					class Value
+					{
+						class data
+						{
+							singleType="BOOL";
+							value=0;
+						};
+					};
+				};
+				nAttributes=1;
+			};
+		};
+		class Item64
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={3478.9038,9.0386143,12664.316};
+				angles[]={0,5.244627,0};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				name="civ_gunstore_1";
+				description="Gun Store";
+				disableSimulation=1;
+			};
+			id=132;
+			type="Land_InfoStand_V2_F";
+			atlOffset=2.9563904e-05;
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="allowDamage";
+					expression="_this allowdamage _value;";
+					class Value
+					{
+						class data
+						{
+							singleType="BOOL";
+							value=0;
+						};
+					};
+				};
+				nAttributes=1;
+			};
+		};
+		class Item65
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={3665.8875,10.999,13117.514};
+				angles[]={0.0013372133,1.5707964,0.012000273};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				name="civ_vehicleshop_1";
+				description="Kavala Vehicle Shop";
+				disableSimulation=1;
+			};
+			id=133;
+			type="Land_InfoStand_V2_F";
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="allowDamage";
+					expression="_this allowdamage _value;";
+					class Value
+					{
+						class data
+						{
+							singleType="BOOL";
+							value=0;
+						};
+					};
+				};
+				nAttributes=1;
+			};
+		};
+		class Item66
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={3118.9351,2.699096,12569.813};
+				angles[]={6.2822719,0.98761684,0.0013372133};
+			};
+			side="Empty";
+			class Attributes
+			{
+				name="civ_boatshop_1";
+				description="Kavala Boat Shop";
+				disableSimulation=1;
+			};
+			id=134;
+			type="Land_InfoStand_V2_F";
+			atlOffset=3.2984765;
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="allowDamage";
+					expression="_this allowdamage _value;";
+					class Value
+					{
+						class data
+						{
+							singleType="BOOL";
+							value=0;
+						};
+					};
+				};
+				nAttributes=1;
+			};
+		};
+		class Item67
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={3741.5908,13.269795,13271.397};
+				angles[]={6.2791886,1.5707964,0.02666023};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				name="civ_vehiclegarage_1";
+				description="Kavala Vehicle Garage";
+				disableSimulation=1;
+			};
+			id=135;
+			type="Land_InfoStand_V2_F";
+			atlOffset=-9.4413757e-05;
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="allowDamage";
+					expression="_this allowdamage _value;";
+					class Value
+					{
+						class data
+						{
+							singleType="BOOL";
+							value=0;
+						};
+					};
+				};
+				nAttributes=1;
+			};
+		};
+		class Item68
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={3104.6089,2.6992137,12590.763};
+				angles[]={6.2822719,0.97016406,0.0013372133};
+			};
+			side="Empty";
+			class Attributes
+			{
+				name="civ_boatgarage_1";
+				description="Kavala Boat Garage";
+				disableSimulation=1;
+			};
+			id=136;
+			type="Land_InfoStand_V2_F";
+			atlOffset=3.7406237;
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="allowDamage";
+					expression="_this allowdamage _value;";
+					class Value
+					{
+						class data
+						{
+							singleType="BOOL";
+							value=0;
+						};
+					};
+				};
+				nAttributes=1;
+			};
+		};
+		class Item69
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={3630.9746,7.6490774,13362.958};
+				angles[]={0.018657569,3.8397243,0.0026703537};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				name="civ_airgarage_1";
+				description="Kavala Air Garage";
+				disableSimulation=1;
+			};
+			id=137;
+			type="Land_InfoStand_V2_F";
+			atlOffset=-4.3869019e-05;
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="allowDamage";
+					expression="_this allowdamage _value;";
+					class Value
+					{
+						class data
+						{
+							singleType="BOOL";
+							value=0;
+						};
+					};
+				};
+				nAttributes=1;
+			};
+		};
+		class Item70
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={3656.3547,10.894322,13120.288};
+				angles[]={0,1.5707964,0.0093286335};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				disableSimulation=1;
+			};
+			id=140;
+			type="Land_InfoStand_V2_F";
+			atlOffset=-6.6757202e-06;
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="allowDamage";
+					expression="_this allowdamage _value;";
+					class Value
+					{
+						class data
+						{
+							singleType="BOOL";
+							value=0;
+						};
+					};
+				};
+				nAttributes=1;
+			};
+		};
+		class Item71
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={3656.0657,10.891623,13118.923};
+				angles[]={0,1.5707964,0.0093286335};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				disableSimulation=1;
+			};
+			id=141;
+			type="Land_InfoStand_V2_F";
+			atlOffset=-8.5830688e-06;
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="allowDamage";
+					expression="_this allowdamage _value;";
+					class Value
+					{
+						class data
+						{
+							singleType="BOOL";
+							value=0;
+						};
+					};
+				};
+				nAttributes=1;
+			};
+		};
+		class Item72
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={3754.959,34.99984,12379.345};
+				angles[]={6.2751913,5.5214367,6.2805324};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				name="civ_truckshop_1";
+				description="Kavala Truck Shop";
+				disableSimulation=1;
+			};
+			id=142;
+			type="Land_InfoStand_V2_F";
+			atlOffset=-4.5776367e-05;
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="allowDamage";
+					expression="_this allowdamage _value;";
+					class Value
+					{
+						class data
+						{
+							singleType="BOOL";
+							value=0;
+						};
+					};
+				};
+				nAttributes=1;
+			};
+		};
+		class Item73
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={3655.8413,10.890012,13117.43};
+				angles[]={0.0066682254,1.5707964,0.0093286335};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				disableSimulation=1;
+			};
+			id=143;
+			type="Land_InfoStand_V2_F";
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="allowDamage";
+					expression="_this allowdamage _value;";
+					class Value
+					{
+						class data
+						{
+							singleType="BOOL";
+							value=0;
+						};
+					};
+				};
+				nAttributes=1;
+			};
+		};
+		class Item74
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={3653.8315,10.870779,13119.704};
+				angles[]={0,1.5707964,0.0093286335};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				disableSimulation=1;
+			};
+			id=144;
+			type="Land_InfoStand_V2_F";
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="allowDamage";
+					expression="_this allowdamage _value;";
+					class Value
+					{
+						class data
+						{
+							singleType="BOOL";
+							value=0;
+						};
+					};
+				};
+				nAttributes=1;
+			};
+		};
+		class Item75
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={3653.7449,10.869969,13118.625};
+				angles[]={0,1.5707964,0.0093286335};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				disableSimulation=1;
+			};
+			id=145;
+			type="Land_InfoStand_V2_F";
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="allowDamage";
+					expression="_this allowdamage _value;";
+					class Value
+					{
+						class data
+						{
+							singleType="BOOL";
+							value=0;
+						};
+					};
+				};
+				nAttributes=1;
+			};
+		};
+		class Item76
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={3739.2937,19.597383,12979.432};
+				angles[]={0,3.0795984,6.2826962};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				name="medic_receptionist_1";
+				description="Kavala Medic Garage";
+				disableSimulation=1;
+			};
+			id=146;
+			type="Land_InfoStand_V2_F";
+			atlOffset=0.14496803;
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="allowDamage";
+					expression="_this allowdamage _value;";
+					class Value
+					{
+						class data
+						{
+							singleType="BOOL";
+							value=0;
+						};
+					};
+				};
+				nAttributes=1;
+			};
+		};
+		class Item77
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={3767.4624,34.953022,12976.913};
+				angles[]={0,1.5707964,6.2826962};
+			};
+			side="Empty";
+			class Attributes
+			{
+				name="medic_airgarage_1";
+				description="Kavala Medic Air";
+				disableSimulation=1;
+			};
+			id=147;
+			type="Land_InfoStand_V2_F";
+			atlOffset=15.369211;
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="allowDamage";
+					expression="_this allowdamage _value;";
+					class Value
+					{
+						class data
+						{
+							singleType="BOOL";
+							value=0;
+						};
+					};
+				};
+				nAttributes=1;
+			};
+		};
+		class Item78
+		{
+			dataType="Marker";
+			position[]={3732.0459,38.362999,12976.32};
+			name="medic_airshop_spawn_1";
+			type="Empty";
+			id=148;
+			atlOffset=0.00019454956;
+		};
+		class Item79
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={3653.1909,7.0421405,13389.26};
+				angles[]={6.276526,0.69813168,0.043970551};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=149;
+			type="Land_HelipadCivil_F";
+		};
+		class Item80
+		{
+			dataType="Marker";
+			position[]={3653.2241,7.0450001,13389.432};
+			name="kavala_airgarage_spawn";
+			type="Empty";
+			id=150;
+			atlOffset=0.0002412796;
+		};
+		class Item81
+		{
+			dataType="Marker";
+			position[]={3762.8811,34.334,12370.949};
+			name="kavala_truck_spawn";
+			type="Empty";
+			id=151;
+			atlOffset=0.00010299683;
+		};
+		class Item82
+		{
+			dataType="Marker";
+			position[]={3653.2339,10.266529,13128.503};
+			name="kavala_car_spawn";
+			type="Empty";
+			id=152;
+		};
+		class Item83
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={9164.1338,14.987681,21660.48};
+				angles[]={0.0012915437,5.7533383,0};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				name="rebel_trader_1";
+			};
+			id=153;
+			type="Land_InfoStand_V2_F";
+		};
+		class Item84
+		{
+			dataType="Marker";
+			position[]={9166.4941,14.402,21656.422};
+			name="spawn_rebel_base";
+			text="Rebel Base";
+			type="Empty";
+			colorName="ColorEAST";
+			id=154;
+			atlOffset=7.6293945e-06;
+		};
+		class Item85
+		{
+			dataType="Marker";
+			position[]={9194.335,14.707562,21640.906};
+			name="rebel_vehicle_spawn_1";
+			type="Empty";
+			id=155;
+			atlOffset=9.5367432e-07;
+		};
+		class Item86
+		{
+			dataType="Marker";
+			position[]={9183.5986,14.634,21633.785};
+			name="rebel_vehicle_spawn_2";
+			type="Empty";
+			id=156;
+			atlOffset=0.00034236908;
+		};
+		class Item87
+		{
+			dataType="Marker";
+			position[]={9170.9619,14.751081,21626.037};
+			name="rebel_vehicle_spawn_3";
+			type="Empty";
+			id=157;
 		};
 	};
 };

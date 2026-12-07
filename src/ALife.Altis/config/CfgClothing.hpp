@@ -401,6 +401,7 @@ class ClothingShops
         side = "cop";
         licence = "";
         level = 0;
+        lists[] = { "civ_headgear", "civ_goggles" };
         uniforms[] = {
             {"U_Rangemaster"      , "", 25, "", 0},  // Rangemaster Suit
             {"U_B_HeliPilotCoveralls", "", 100, "cAir", 1},  // Heli Pilot Coveralls
@@ -451,6 +452,7 @@ class ClothingShops
         side = "medic";
         licence = "";
         level = 0;
+        lists[] = { "civ_headgear", "civ_goggles" };
         uniforms[] = {
             {"U_C_Paramedic_01_F", "", 25, "", 0},  // Paramedic Outfit -- DLC: Laws of War
             {"U_Rangemaster"     , "", 25, "", 0}  // Rangemaster Suit

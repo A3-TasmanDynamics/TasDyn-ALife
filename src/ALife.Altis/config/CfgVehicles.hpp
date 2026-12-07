@@ -257,14 +257,13 @@ class CfgGarage
             name = "Rebel Garage";
             side = "civ";
             licence = "rebel";
-            kinds[] = { "land", "air", "ship" };
+            kinds[] = { "land", "air" };
             npcs[] = { "rebel_garage_1", "rebel_garage_2", "rebel_garage_3", "rebel_garage_4", "rebel_garage_5", "rebel_garage_6" };
             markers[] = {};
             radius = 8;
             vehicleSpawns[] = {};
-            landSpawns[] = { "rebel_land_spawn_1", "rebel_land_spawn_2", "rebel_land_spawn_3" };
-            airSpawns[] = { "rebel_air_spawn_1", "rebel_air_spawn_2", "rebel_air_spawn_3" };
-            shipSpawns[] = { "rebel_ship_spawn_1", "rebel_ship_spawn_2", "rebel_ship_spawn_3" };
+            landSpawns[] = { "rebel_vehicle_spawn_1", "rebel_vehicle_spawn_2", "rebel_vehicle_spawn_3" };
+            airSpawns[] = { "rebel_vehicle_spawn_1", "rebel_vehicle_spawn_2", "rebel_vehicle_spawn_3" };
         };
         // Cartel base: every vehicle you own (the cartel licence).
         class cartel_garage
