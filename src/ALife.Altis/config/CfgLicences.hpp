@@ -5,11 +5,14 @@
 // Licences with a price can be bought:
 //   - the everyday ones at a licence office (CfgShops type "licences": a
 //     vendor NPC, Windows key -> the licence window), from the bank;
-//   - Rebel Training at the rebel trader (CfgShops >> rebel_training);
+//   - Rebel Training / Cartel Connections at the rebel / cartel trader
+//     (CfgShops >> rebel_training / cartel_connections: a yes / no there);
 //   - processing licences at their processor (the worker's menu).
 // ALife_fnc_buyLicence does both.
 //   price    -- dollars
 //   payment  -- "bank" or "cash" (drugs: cash only)
+//   excludes[] -- optional: licences it replaces -- buying it removes them
+//              (no refund), so a player can't hold both
 // No price = not for sale (staff can still give it from the admin menu).
 
 class CfgLicences
@@ -23,8 +26,9 @@ class CfgLicences
     class gun     { displayName = "Firearms Licence"; price = 10000; payment = "bank"; };
     class hunting { displayName = "Hunting Licence";  price = 5000;  payment = "bank"; };
     class home    { displayName = "Home Owner";       price = 75000; payment = "bank"; };
-    class rebel   { displayName = "Rebel Training"; price = 75000; payment = "bank"; };  // at rebel_trader_*
-    class cartel  { displayName = "Cartel Connections"; };  // the Cartel Armoury and garage
+    // Rebel or cartel, never both: each replaces the other.
+    class rebel   { displayName = "Rebel Training";     price = 75000; payment = "bank"; excludes[] = { "cartel" }; };  // at rebel_trader_*
+    class cartel  { displayName = "Cartel Connections"; price = 75000; payment = "bank"; excludes[] = { "rebel" }; };   // at cartel_trader_*
     // Processing (CfgResources.hpp): free with the licence, a fee per batch without
     class oil     { displayName = "Oil Processing";     price = 10000; payment = "bank"; };
     class copper  { displayName = "Copper Processing";  price = 8000;  payment = "bank"; };

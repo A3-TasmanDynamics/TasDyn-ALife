@@ -9,7 +9,10 @@
       - at a processor (CfgProcessing class): the licence it uses;
         processing there is then free;
       - at a licence office (CfgShops type "licences", for its side): one
-        of the licences[] it sells.
+        of the licences[] it sells (the rebel / cartel trader's yes / no too).
+
+    A licence's excludes[] (CfgLicences) are removed when it's bought: rebel
+    and cartel replace each other.
 
     Arguments:
         0: OBJECT - the player's unit
@@ -60,6 +63,8 @@ if (_paid != "OK") exitWith {
 };
 
 _licences pushBack _licence;
+private _dropped = getArray (_lcfg >> "excludes") select { _x in _licences };
+_licences = _licences - _dropped;
 private _saved = ["save", [_uid, _key, str _licences, "-"]] call ALife_fnc_extension;
 if (_saved != "OK") exitWith {
     diag_log format ["[ALife] %1 paid $%2 for the %3 licence but saving it failed: %4 -- needs a refund or a manual grant", _uid, _price, _licence, _saved];
@@ -67,8 +72,10 @@ if (_saved != "OK") exitWith {
 };
 _record set [_key, _licences];
 
-diag_log format ["[ALife] %1 bought the %2 licence for $%3 (%4)%5", _uid, _licence, _price, _method, [" at a processor", " at the licence office"] select _isOffice];
-["log", _unit, "shop.buy_licence", [["licence", _licence], ["total", _price], ["paid_by", _method]]] call ALife_fnc_anticheat;
-[format ["Bought the %1 for $%2.%3", _name, [_price] call BIS_fnc_numberText, [" Processing here is free now.", ""] select _isOffice], "success"] call _fnc_reply;
+diag_log format ["[ALife] %1 bought the %2 licence for $%3 (%4)%5%6", _uid, _licence, _price, _method, [" at a processor", " at the licence office"] select _isOffice,
+    if (_dropped isEqualTo []) then { "" } else { format [", replacing %1", _dropped] }];
+["log", _unit, "shop.buy_licence", [["licence", _licence], ["total", _price], ["paid_by", _method], ["replaced", _dropped joinString ","]]] call ALife_fnc_anticheat;
+[format ["Bought the %1 for $%2.%3%4", _name, [_price] call BIS_fnc_numberText, [" Processing here is free now.", ""] select _isOffice,
+    if (_dropped isEqualTo []) then { "" } else { format [" It replaces your %1.", (_dropped apply { getText (missionConfigFile >> "CfgLicences" >> _x >> "displayName") }) joinString ", "] }], "success"] call _fnc_reply;
 [_unit] call ALife_fnc_requestPhoneData;
 if (_isOffice) then { ["bought", _licences] remoteExecCall ["ALife_fnc_licenceShop", _owner]; };
